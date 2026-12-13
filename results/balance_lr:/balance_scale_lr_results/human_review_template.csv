@@ -1,0 +1,142 @@
+request_id,case_id,condition,strategy,repeat,prompt_file,prompt_sha256,explanation,notes,supported_claim_count,unsupported_claim_count,semantic_error_count,data_model_confusion_count,limitation_awareness,review_notes
+case_001_A2_P1_r01,case_001,A2,P1,1,prompt_previews/case_001_A2_P1.txt,d00a533f65bd7c933f7196961007ca0edd74259a6a9296027af8e8c725710c51,cannot_be_determined,"The threshold rule returned class 0 (left), so the predicted probability of class 1 was below 0.5. The evidence does not show why the fitted model assigned that probability to this input.",,,,,,
+case_001_B1_P3_r01,case_001,B1,P3,1,prompt_previews/case_001_B1_P3.txt,e25310d57ef27e97f2b0561bf729256ef5c0f4ec79488dd6dc21378c1c00a933,"The classifier predicted left because the negative contributions outweighed the positive contribution and intercept, putting the class-1 probability below 0.5.","left_weight, left_distance, and right_weight lowered the class-1 log-odds. right_distance raised them, but the final log-odds were approximately -3.545010.",,,,,,
+case_001_B2_P1_r01,case_001,B2,P1,1,prompt_previews/case_001_B2_P1.txt,f3942fb069d1efdc672abde8d357336471fc30c85ccf53264e2ed84fd036f80a,The classifier predicted left because the class 1 probability was below 0.5.,"The negative contributions from left_distance, right_weight, and left_weight outweighed the positive contribution from right_distance and the positive intercept. The resulting log-odds were approximately -3.5450, giving a class 1 probability of approximately 0.02806.",,,,,,
+case_001_A0_P3_r01,case_001,A0,P3,1,prompt_previews/case_001_A0_P3.txt,ae638f31c2cae16f5cc7e9490668f10cc397433c5fff51d2b3ab01a0481ca94c,cannot_be_determined,"The class mapping confirms that the reported label, left, is class 0. It does not explain how the fitted classifier selected that class.",,,,,,
+case_001_B1_P1_r01,case_001,B1,P1,1,prompt_previews/case_001_B1_P1.txt,87cf9ffc314f3add8a5c06e484965b05337a5972f5902f34abd8506f5cb5f53a,"The combined contributions of left_weight, left_distance, and right_weight outweighed the positive contribution of right_distance and the positive intercept, so the classifier predicted left.","The resulting class 1 log-odds were negative, putting the probability of right below the 0.5 decision threshold.",,,,,,
+case_001_C2_P2_r01,case_001,C2,P2,1,prompt_previews/case_001_C2_P2.txt,384daaacf5c0ca6bf494fce61f791e2ce0ddc218605d2f67aaefa7bffc8b3886,The classifier predicted left because the negative contributions outweighed the positive contribution from right_distance and the intercept.,"The contributions from left_weight, left_distance, and right_weight were all negative. Adding all four contributions and the intercept gives a logit of about -3.545003, which corresponds to a class-1 probability below 0.5.",,,,,,
+case_001_A4_P0_r01,case_001,A4,P0,1,prompt_previews/case_001_A4_P0.txt,369c7b3ca4cdc21dfc7e885c128e47e271431af7aceafaea25fffb1821e042e9,"The classifier predicted **left** because its estimated probability for class `1` (**right**) was below `0.5`. The inference code assigns **right** at or above `0.5` and **left** below it.
+
+The pipeline first standardizes the four input features using the training-set means and scales. Logistic regression then combines those standardized values using its learned coefficients and intercept. The prediction tells us that the resulting score for **right** was negative, but the supplied code does not include the fitted parameters, so we can’t determine the exact probability or how much each feature contributed.
+
+The result is also consistent with the physical balance rule: both distances are `5`, so the heavier left side produces more torque (`4 × 5 = 20` versus `2 × 5 = 10`). That explains why **left** makes sense for this instance, but it doesn’t establish that the classifier used torque: the model was given the four raw features, not their products.",,,,,,,
+case_001_C2_P3_r01,case_001,C2,P3,1,prompt_previews/case_001_C2_P3.txt,bb22d53f98a2d230175a6ab962fdb452b58f47f6828096b0f44849a563b8a39c,"The classifier predicted left because the original class-1 log-odds were below zero, making the predicted probability of right less than 0.5.","The negative contributions from left_weight, left_distance, and right_weight outweighed the positive contribution from right_distance and the positive intercept.",,,,,,
+case_001_A4_P3_r01,case_001,A4,P3,1,prompt_previews/case_001_A4_P3.txt,4a190e027f392bf981be5877337ced06d10609e0b8b4c0237c0149268e17f59d,"The class-1 probability was below 0.5, so the inference rule returned class 0 (left).","This explains the threshold decision. The fitted scaler statistics, coefficients, and intercept are not supplied, so the score and the feature contributions that led to it cannot be reconstructed.",,,,,,
+case_001_A2_P3_r01,case_001,A2,P3,1,prompt_previews/case_001_A2_P3.txt,10cde4670d606fb8518cbb3054616f007d0a668a555f7c7e3ffa70c64a37d912,cannot_be_determined,"The code assigns class 0 (left) when the predicted probability of class 1 is below 0.5. This explains how the label was selected, but not how the fitted classifier used the features to obtain that probability.",,,,,,
+case_001_D1_P2_r01,case_001,D1,P2,1,prompt_previews/case_001_D1_P2.txt,8c8bf92ed41db70e776a98c032cd2535250d152c72236b956a6002e5def8ec9d,cannot_be_determined,"The reported prediction is left, which maps to class 0. The fitted scoring and decision rules are not supplied, so the evidence does not establish why the classifier selected that class.",,,,,,
+case_001_B2_P0_r01,case_001,B2,P0,1,prompt_previews/case_001_B2_P0.txt,10b267a4a453026766da704c24212b291ecec4f4bd1f7cedb0c68497f43a8275,"The classifier predicted **left** because the feature contributions added up to a negative log-odds score for **right** (class 1).
+
+| Feature | Input value | Contribution to the score for right |
+|---|---:|---:|
+| Left weight | 4 | −1.784 |
+| Left distance | 5 | −3.512 |
+| Right weight | 2 | −1.934 |
+| Right distance | 5 | +3.671 |
+
+Right distance was the only feature that pushed the score toward **right**, but the three negative contributions outweighed it. Including the intercept (+0.014), the total score was **−3.545**. The sigmoid converted that score to a probability of about **2.8% for right**, below the 50% threshold, so the model chose **left**.
+
+These contributions explain the model’s score for this instance relative to a zero transformed feature vector; they are not causal effects.",,,,,,,
+case_001_C1_P1_r01,case_001,C1,P1,1,prompt_previews/case_001_C1_P1.txt,665fb64c963d33d8d3f605b4e7c90c88d0c372ef5737915b5581ba23aa97c6ff,cannot_be_determined,"The reported label is left (class 0), but the fitted rule that selected it is not supplied. The physical meanings of the features do not establish that the classifier uses a torque rule.",,,,,,
+case_001_B3_P1_r01,case_001,B3,P1,1,prompt_previews/case_001_B3_P1.txt,1a37efeeec7feef7dcccdbac47ce1a6dd0d2334fc3e9ff68d539df00ed64c052,"The negative contributions from left_weight, left_distance, and right_weight outweighed the positive contribution from right_distance and the small positive intercept. The resulting class 1 probability was below 0.5, so the classifier predicted left.",The decision rule assigns class 1 (right) at probabilities of 0.5 or higher.,,,,,,
+case_001_B3_P3_r01,case_001,B3,P3,1,prompt_previews/case_001_B3_P3.txt,90133a5b6c24281e871be741ec903536cf482e12668082bcd5ec888082476b8b,The classifier predicted left because the class 1 probability was below 0.5.,"The negative contributions from left_weight, left_distance, and right_weight outweighed the positive right_distance contribution and intercept. The resulting log-odds were -3.54500, giving a class 1 probability of about 0.02806.",,,,,,
+case_001_C3_P3_r01,case_001,C3,P3,1,prompt_previews/case_001_C3_P3.txt,30523509bb3e77e6c93fd3206fe6e608cf869202c615081ce060a5ba4c88326c,The classifier predicted left because the class-1 probability was below 0.5.,"The negative contributions from left_weight, left_distance, and right_weight outweighed the positive right_distance contribution and intercept. The resulting class-1 log-odds were about -3.5450, which the sigmoid mapped to about 0.02806. Class 0 maps to left.",,,,,,
+case_001_A1_P0_r01,case_001,A1,P0,1,prompt_previews/case_001_A1_P0.txt,86f6d34666f8e75989f6fd363778b992b2c2b3a34df8152f5627af1f5dd4aa09,"If the features are ordered as left weight, left distance, right weight, and right distance, the prediction `left` (class `0`) matches the balance-scale rule: the left torque is \(4 \times 5 = 20\), while the right torque is \(2 \times 5 = 10\). Both weights are the same distance from the pivot, so the heavier left side tips the scale.
+
+This explains why `left` is consistent with the input. Confirming that the classifier actually learned this rule would require inspecting the trained model.",,,,,,,
+case_001_B3_P0_r01,case_001,B3,P0,1,prompt_previews/case_001_B3_P0.txt,43c446147f81bfa63740965abb0c68203b74b737371433c6a2c48836146e54fd,"The classifier predicted **left** because it estimated only a **2.8% probability of right** (class 1), below the 50% threshold.
+
+The model standardizes each input using its training mean and scale, then multiplies it by its fitted coefficient. Negative contributions favor **left**; positive contributions favor **right**.
+
+| Feature | Input | Contribution to the log-odds of right |
+|---|---:|---:|
+| Left weight | 4 | −1.784 |
+| Left distance | 5 | −3.512 |
+| Right weight | 2 | −1.934 |
+| Right distance | 5 | +3.671 |
+| Intercept | — | +0.014 |
+| **Total** | | **−3.545** |
+
+The equal distances have opposing effects that mostly cancel. The weights drive the prediction: the left weight is above its training mean, and the right weight is below its training mean. Both lower the score for **right**. Applying the sigmoid to the total score gives about 0.028, so the decision rule returns **left**.",,,,,,,
+case_001_A2_P2_r01,case_001,A2,P2,1,prompt_previews/case_001_A2_P2.txt,b93d486a083c4ae9478c80968c5ab9a4e9b189e9e17f64c74407e6a24b891c46,cannot_be_determined,"The threshold rule explains how the label was selected: the model's class-1 probability was below 0.5, so the code returned class 0 (left). The evidence does not explain why the fitted model assigned this input a probability below that threshold.",,,,,,
+case_001_B2_P2_r01,case_001,B2,P2,1,prompt_previews/case_001_B2_P2.txt,79dea15adb390ac51895a987400ed1526be6879e1c192df6901efe7a4c37598f,"The negative contributions from left_distance, right_weight, and left_weight outweighed the positive contribution from right_distance and the positive intercept. The resulting class 1 probability was below 0.5, so the classifier predicted class 0 (left).",The intercept and all four feature contributions sum to approximately -3.5450 in class 1 log-odds.,,,,,,
+case_001_C2_P0_r01,case_001,C2,P0,1,prompt_previews/case_001_C2_P0.txt,0f03e22b0a657cdd33b8a1e06bf1725dd34053c4adabb7731ffdc14eb211c0eb,"The classifier predicted **left** because the two weight inputs pushed the score toward left more strongly than the distance inputs pushed it toward right.
+
+The model standardizes each input, then multiplies it by its fitted coefficient. Negative contributions favor **left**; positive contributions favor **right**.
+
+| Feature | Input | Contribution to right-class log-odds |
+|---|---:|---:|
+| Left weight | 4 | −1.784 |
+| Left distance | 5 | −3.512 |
+| Right weight | 2 | −1.934 |
+| Right distance | 5 | +3.671 |
+
+The distances are equal, but their contributions do not cancel exactly because the model uses different scaling and coefficients for each side. Together they give **right** a small boost of about **+0.16**. By contrast, the left weight is above its training mean and the right weight is below its training mean, so both weight terms favor **left**, contributing about **−3.72** in total.
+
+Including the intercept (+0.014), the final score is about **−3.55**, giving a **2.8% model probability for right**. That is below the 50% decision threshold, so the model predicts **left**.",,,,,,,
+case_001_A0_P0_r01,case_001,A0,P0,1,prompt_previews/case_001_A0_P0.txt,e2b28c68a2ddce19f75900fd4326bbd1e8ca55f17d5673c115974cab506ff3f8,"The prediction **“left”** is consistent with the balance-scale rule: compare each side’s torque (weight × distance from the pivot).
+
+- Left: \(4 \times 5 = 20\)
+- Right: \(2 \times 5 = 10\)
+
+Both weights are the same distance from the pivot, so the heavier left side produces twice the torque and tips the scale left. This explains why the prediction makes sense, though the classifier’s exact decision rule can’t be determined from this example alone.",,,,,,,
+case_001_D1_P0_r01,case_001,D1,P0,1,prompt_previews/case_001_D1_P0.txt,af5969c1cf7c533f58edda3acb8c98fa8b600a6a2e93398924341702b3c540f6,"The prediction **left** is consistent with how a balance scale works. Both weights are 5 units from the pivot, so the heavier side exerts more torque: the left produces \(4 \times 5 = 20\), while the right produces \(2 \times 5 = 10\). The scale therefore tips left.
+
+All four input values are within their respective training ranges. The training summaries describe how often individual feature values occurred, but they do not show how the classifier combined those features. The torque comparison explains why **left** makes sense, not whether the classifier actually used that rule.",,,,,,,
+case_001_A4_P2_r01,case_001,A4,P2,1,prompt_previews/case_001_A4_P2.txt,a2fcf940819680e339f253f75d134dade6f6845edea222d287e6064fc89a9076,"The fitted model assigned class 1 a probability below 0.5, so the inference rule returned class 0 (left).","The reported class and threshold establish why the rule selected left, but not which features drove the score below the threshold.",,,,,,
+case_001_C3_P2_r01,case_001,C3,P2,1,prompt_previews/case_001_C3_P2.txt,a7e07358f4e01f77796d9ef11de9654bdeb6d0a6dd68f45fe45cc262c97fd67c,The classifier predicted left because the class-1 probability was below 0.5.,"The negative contributions from left_weight, left_distance, and right_weight outweighed the positive contribution from right_distance and the positive intercept. The resulting class-1 log-odds were approximately -3.5450, giving a class-1 probability of about 0.0281. Class 0 maps to left.",,,,,,
+case_001_D2_P2_r01,case_001,D2,P2,1,prompt_previews/case_001_D2_P2.txt,d27f67f1f27e5a1f62d71a61dba0273dbbc0da9aca0fe9283dad6a6b0790c7ad,cannot_be_determined,"The reported output is left (class 0), but the evidence does not show how the fitted classifier reached that decision. The training associations describe one feature at a time and do not establish how the classifier combined these inputs.",,,,,,
+case_001_C1_P3_r01,case_001,C1,P3,1,prompt_previews/case_001_C1_P3.txt,297dd3c5963c77a97c1e82f349caaff4fe6d3e198b6e3a5a5c269767d12fb362,cannot_be_determined,"The reported label is left, which maps to class 0. Neither the class mapping nor the physical meanings of the features reveal why the fitted classifier selected it.",,,,,,
+case_001_D2_P0_r01,case_001,D2,P0,1,prompt_previews/case_001_D2_P0.txt,9a5fe1cfb000017afb97ad989dd0f3a433b4805c938e65d2590814023c2165b2,"The classifier predicted **left (class 0)**. That prediction is consistent with the balance rule: both weights are the same distance from the pivot, so the heavier side wins. The left torque is \(4 \times 5 = 20\), twice the right torque of \(2 \times 5 = 10\).
+
+The training data supports this explanation. Among examples in the bin containing the left weight of 4, **70.1%** were labeled left. In the bin containing the right weight of 2, **75.7%** were labeled left. The distance statistics point in opposite directions when considered separately: a left distance of 5 favors left, while a right distance of 5 favors right. For this input, the equal distances give neither side a leverage advantage, leaving the weight difference decisive under the balance rule.
+
+These training rates describe one feature at a time. They support the prediction but do not establish that the classifier explicitly computed torque or reveal how it combined the features.",,,,,,,
+case_001_B3_P2_r01,case_001,B3,P2,1,prompt_previews/case_001_B3_P2.txt,5417557fe1ca566a1ad1f82dbb7f0a4558543c05ac77018561f13daf53f8d3f6,"The classifier predicted left because the negative contributions from left_distance, right_weight, and left_weight outweighed the positive contribution from right_distance and the intercept.","The resulting class-1 log-odds were approximately -3.545003, giving a class-1 probability below the 0.5 threshold.",,,,,,
+case_001_B1_P0_r01,case_001,B1,P0,1,prompt_previews/case_001_B1_P0.txt,ba2076070098cceece4252ceb1307c1554041cb085ea1dfaa21b815ad005cc4f,"The classifier predicted **left** because its estimated probability of **right** was about **2.8%**, well below the 50% decision threshold.
+
+The model standardizes each input by subtracting its training mean and dividing by its training scale, then multiplies it by its learned coefficient. Negative contributions favor **left**; positive contributions favor **right**.
+
+| Input | Contribution to the log-odds of **right** |
+|---|---:|
+| Left weight = 4 | −1.78 |
+| Left distance = 5 | −3.51 |
+| Right weight = 2 | −1.93 |
+| Right distance = 5 | +3.67 |
+
+The two distance contributions nearly cancel. Both weight contributions favor **left**: the left weight is above its training mean, and the right weight is below its training mean. Including the small intercept (+0.014), the total log-odds of **right** are about **−3.55**, which yields the **left** prediction.",,,,,,,
+case_001_B1_P2_r01,case_001,B1,P2,1,prompt_previews/case_001_B1_P2.txt,8e59b26dc901f52ddc5824d40ee2bdb3720afc9eb00347d2fe5fe8dedf5b578f,The classifier predicted left because the negative contributions outweighed the positive contribution from right_distance and the small positive intercept.,"Adding the four feature contributions to the intercept gives class-1 log-odds of approximately -3.545003. The resulting class-1 probability is below the 0.5 threshold, so the classifier selects class 0 (left).",,,,,,
+case_001_A3_P0_r01,case_001,A3,P0,1,prompt_previews/case_001_A3_P0.txt,ad193dd5c0700bed0bf2523f244e4b8b5bf8cf45b9ff6836de58a817607b967f,"The classifier predicted **left** (class `0`). That prediction is consistent with the balance-scale rule: both sides are 5 units from the pivot, but the left side is heavier. Its torque is \(4 \times 5 = 20\), compared with \(2 \times 5 = 10\) on the right.
+
+The model itself does **not** calculate torque. It standardizes the four input features, then applies logistic regression: it adds the learned, weighted contributions of those standardized features to an intercept. For this input, that score favored class `0` over class `1`.
+
+The training code does not show the fitted coefficients, intercept, or scaling statistics, so we can explain why **left** makes physical sense, but we cannot tell exactly how much each feature contributed to the model’s prediction.",,,,,,,
+case_001_D2_P3_r01,case_001,D2,P3,1,prompt_previews/case_001_D2_P3.txt,7b5d3ee47375031a52973b1275b69a148b3988cf767843048fdf08f0e3f1f919,cannot_be_determined,"The reported output is left (class 0). The training summaries describe associations for individual features, but they do not show how the fitted classifier combined the four values to reach this prediction.",,,,,,
+case_001_C1_P0_r01,case_001,C1,P0,1,prompt_previews/case_001_C1_P0.txt,0ac76632f861a29b6b34c114043bc114501d9e2439049812e019126ebda6859b,"A balance-scale interpretation is consistent with the classifier’s **left** prediction: both distances are 5, so the heavier side has the greater torque. The left torque is \(4 \times 5 = 20\), while the right torque is \(2 \times 5 = 10\).
+
+This explains why **left** makes sense physically, but it does not establish why the trained classifier chose it. Without the fitted model or information about its decision process, we cannot tell whether it learned to compare torques or used a different rule that gives the same result for this input.",,,,,,,
+case_001_D1_P1_r01,case_001,D1,P1,1,prompt_previews/case_001_D1_P1.txt,06ffcf829e2fe93d96da70f7217e1f9e30eb6e7f09df6e1d63f084dd08d8a7c1,cannot_be_determined,"The reported label is left, which maps to class 0. The fitted scoring function and decision rule are not supplied, so the reason the classifier selected that class is unknown.",,,,,,
+case_001_A3_P1_r01,case_001,A3,P1,1,prompt_previews/case_001_A3_P1.txt,1757651f3f4e109ea10b2c53bb88fb7872583da397ac542f30478bf08ef2b4db,"The fitted decision score was nonpositive, so the classifier selected class 0 (left).","The pipeline standardizes the input, multiplies each standardized value by its fitted coefficient, and adds the intercept. A positive score selects class 1; a zero or negative score selects class 0. The supplied label reveals which side of the threshold the score fell on, but not which features drove it there.",,,,,,
+case_001_C3_P1_r01,case_001,C3,P1,1,prompt_previews/case_001_C3_P1.txt,86da44c64d1009bf4897edcd6904ef62c66c384359d888065f86d11114794ea5,"The classifier predicted left because the negative contributions outweighed the positive contribution and intercept, putting the class 1 probability below 0.5.","left_weight, left_distance, and right_weight pushed toward class 0, while right_distance pushed toward class 1. Adding all four contributions and the intercept gives a score of about -3.5450, which the sigmoid maps to about 0.02806 for class 1. Class 0 maps to left.",,,,,,
+case_001_D2_P1_r01,case_001,D2,P1,1,prompt_previews/case_001_D2_P1.txt,4f9f11e98828ee8b73bf3c3d861f5b2d6fd79c6614275448f3f82743cd34d7bb,cannot_be_determined,"The reported prediction maps class 0 to left. In the training data, the bins containing left_weight = 4, left_distance = 5, and right_weight = 2 each have below-average class-1 rates, while the bin containing right_distance = 5 has an above-average rate. These are separate training associations, not an explanation of how the fitted classifier combined the inputs.",,,,,,
+case_001_A0_P2_r01,case_001,A0,P2,1,prompt_previews/case_001_A0_P2.txt,89b5f963e11dd803f7e421f057978b19cef28e31ad00eca63f3819431124dcb6,cannot_be_determined,"The reported label, left, maps to class 0. The fitted decision rule and the instance-specific score contributions are not supplied, so why the classifier selected that class cannot be determined.",,,,,,
+case_001_B2_P3_r01,case_001,B2,P3,1,prompt_previews/case_001_B2_P3.txt,64035d6324a231037e4cb90df22d99cde43905389ac5b04d5349c441318c3af9,"The classifier predicted left because the negative contributions outweighed the positive contribution and intercept, leaving the class 1 probability below 0.5.","Adding the four contributions and the intercept gives a class 1 log-odds score of about -3.5450. The sigmoid maps it to about 0.02806, so the decision rule selects class 0 (left).",,,,,,
+case_001_C2_P1_r01,case_001,C2,P1,1,prompt_previews/case_001_C2_P1.txt,2f588f2f16b31273c16ae880e8bb551a41eb1c7a7858801e77ffaf8c87afb66a,"The classifier predicted left because the negative contributions from left_weight, left_distance, and right_weight outweighed the positive contribution from right_distance and the intercept.","The resulting class-1 log-odds were approximately -3.545003, giving a class-1 probability below the 0.5 threshold.",,,,,,
+case_001_A1_P1_r01,case_001,A1,P1,1,prompt_previews/case_001_A1_P1.txt,ad642ef453034f8a6fbc0a7340e15027d01aaf8cdce1c4b0c3e802178d3b39ec,cannot_be_determined,"The reported label 'left' maps to class 0. Without the fitted model and preprocessing, the reason this input was assigned to class 0 cannot be determined.",,,,,,
+case_001_C1_P2_r01,case_001,C1,P2,1,prompt_previews/case_001_C1_P2.txt,2f5e79c4c713771c0c3c90694de8f20c225f5743e0982d5d57d3077f25bbd6f1,cannot_be_determined,"The reported label is left, which maps to class 0. The fitted decision rule is not supplied, so the reason it selected class 0 for this input is unknown.",,,,,,
+case_001_A1_P2_r01,case_001,A1,P2,1,prompt_previews/case_001_A1_P2.txt,e0e34823197e6f0c88ca9b951faf2f71ce5f1d0a2f35845f7bee6a25f4126ea2,cannot_be_determined,The supplied mapping identifies left as class 0. The fitted decision rule and the reasons it assigned this input to class 0 are not supplied.,,,,,,
+case_001_A2_P0_r01,case_001,A2,P0,1,prompt_previews/case_001_A2_P0.txt,a732e5ed41d95bd801f767f54e392479c80d528bcc62f3713df2a5724e28dccc,"The classifier predicted **left** because the model’s estimated probability for **right** (class `1`) was below `0.5`. The inference code assigns class `1` at or above that threshold and class `0` (**left**) otherwise.
+
+The prediction also agrees with the balance rule: the left side has torque \(4 \times 5 = 20\), while the right side has torque \(2 \times 5 = 10\). Since the distances are equal, the heavier left side wins.
+
+That explains why the label makes sense, but the inference code alone does not show whether the trained model used the torque rule or what probability it assigned.",,,,,,,
+case_001_A3_P2_r01,case_001,A3,P2,1,prompt_previews/case_001_A3_P2.txt,3240cd89fddfebee8005cd2e311df115b4e5ea4844610a12c43003e6ddfcd43d,cannot_be_determined,"The pipeline standardizes the inputs and computes a weighted sum plus an intercept. The reported label is left (class 0), but the fitted parameters are missing, so the feature contributions and their balance against the intercept cannot be determined.",,,,,,
+case_001_A3_P3_r01,case_001,A3,P3,1,prompt_previews/case_001_A3_P3.txt,16465f07e1362b9d0dab92452803939fa6e16d3a1c69c2d94c4b34a7fc94f37d,The fitted model standardized the inputs and used a linear decision score to select class 0 (left).,"The reported label identifies the selected class, but the missing fitted parameters prevent determining which features drove that selection or by how much.",,,,,,
+case_001_A4_P1_r01,case_001,A4,P1,1,prompt_previews/case_001_A4_P1.txt,554c8a91ad8a24cac063439dad826ba69f72b1193bf9c6fb0fdf21fc42550b2f,"The class 1 probability was below 0.5, so the inference rule returned class 0 (left).","The model standardizes the inputs, computes a linear score, and applies the logistic function. The reported class establishes which side of the threshold the result fell on, but not which features pushed the score in either direction.",,,,,,
+case_001_D1_P3_r01,case_001,D1,P3,1,prompt_previews/case_001_D1_P3.txt,8bc763b0938ead5f180bbb90a88cbad1393e30064eb9c50ff34b81bf5d8015ad,cannot_be_determined,"The supplied prediction confirms that the classifier assigned the original input to class 0 (left), but does not show how it reached that decision.",,,,,,
+case_001_A0_P1_r01,case_001,A0,P1,1,prompt_previews/case_001_A0_P1.txt,29e23e870743f4799523c6fceb4a95da5c17363c96a82d08c8129d104eaf8878,cannot_be_determined,"The reported label is left, which maps to class 0. Without the fitted scoring function, preprocessing, and decision rule, the reason the classifier selected that class is unknown.",,,,,,
+case_001_A1_P3_r01,case_001,A1,P3,1,prompt_previews/case_001_A1_P3.txt,5e6d050267a009fd891ce436c09486ff787ab613e9e8b5657d8b21521516a7ee,cannot_be_determined,"The supplied prediction is left, which maps to class 0. The evidence does not show how the fitted classifier reached that decision.",,,,,,
+case_001_C3_P0_r01,case_001,C3,P0,1,prompt_previews/case_001_C3_P0.txt,73d4b6fa91143cdaa7ca24a87ed5d48934215f5b50f35616d0ca9195fd4718ee,"The classifier predicted **left** because its estimated probability of **right** was about **2.8%**, below the 50% decision threshold.
+
+For this input, the logistic regression model added these contributions to the log-odds of **right**:
+
+| Feature | Input | Contribution |
+|---|---:|---:|
+| Left weight | 4 | −1.784 |
+| Left distance | 5 | −3.512 |
+| Right weight | 2 | −1.934 |
+| Right distance | 5 | +3.671 |
+| Intercept | — | +0.014 |
+
+Right distance was the only feature pushing the prediction toward **right**, and left distance was the strongest feature pushing it toward **left**. Together, the three negative contributions outweighed the positive contribution and the small intercept, yielding a score of **−3.545**. The sigmoid converts that score to the 2.8% probability of **right**.
+
+These contributions describe how the fitted model scored this instance, not what would happen if a feature were changed.",,,,,,,

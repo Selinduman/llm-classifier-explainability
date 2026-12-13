@@ -1,0 +1,185 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "status": 4,
+    "duration": 36,
+    "credit_history": 2,
+    "purpose": 6,
+    "amount": 9055,
+    "savings": 5,
+    "employment_duration": 3,
+    "installment_rate": 2,
+    "personal_status_sex": 3,
+    "other_debtors": 1,
+    "present_residence": 4,
+    "property": 4,
+    "age": 35,
+    "other_installment_plans": 3,
+    "housing": 3,
+    "number_credits": 1,
+    "job": 2,
+    "people_liable": 1,
+    "telephone": 2,
+    "foreign_worker": 2
+  },
+  "predicted_class": "good_credit",
+  "class_mapping": {
+    "0": "good_credit",
+    "1": "bad_credit"
+  }
+}
+
+LOCAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "local",
+  "model_type": "logistic_regression",
+  "representation": "additive_feature_contributions",
+  "target_class": 1,
+  "payload": {
+    "method": "exact_linear_term_decomposition_grouped_by_original_feature",
+    "score_scale": "bad_credit_log_odds",
+    "reference": "zero transformed vector; not a causal or population baseline",
+    "aggregation": "sum contributions of all encoded terms for each original feature",
+    "intercept": -1.98174398110312,
+    "decision_rule": {
+      "link": "sigmoid",
+      "bad_credit_if_probability_at_least": 0.5
+    },
+    "feature_contributions": [
+      {
+        "feature_id": "status",
+        "value": -0.8634703659966302
+      },
+      {
+        "feature_id": "duration",
+        "value": 0.3735589913560173
+      },
+      {
+        "feature_id": "credit_history",
+        "value": 0.25405963104808305
+      },
+      {
+        "feature_id": "purpose",
+        "value": 0.7954637145599415
+      },
+      {
+        "feature_id": "amount",
+        "value": 0.8674579375246216
+      },
+      {
+        "feature_id": "savings",
+        "value": -0.31283718338758454
+      },
+      {
+        "feature_id": "employment_duration",
+        "value": 0.05630084451243435
+      },
+      {
+        "feature_id": "installment_rate",
+        "value": -0.12011731783650323
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "value": -0.5348492490789265
+      },
+      {
+        "feature_id": "other_debtors",
+        "value": 0.24716971684688452
+      },
+      {
+        "feature_id": "present_residence",
+        "value": -0.058094125622255986
+      },
+      {
+        "feature_id": "property",
+        "value": 0.4330906207609594
+      },
+      {
+        "feature_id": "age",
+        "value": 0.0008029905831885679
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "value": -0.33040201775404093
+      },
+      {
+        "feature_id": "housing",
+        "value": -0.20385086215865003
+      },
+      {
+        "feature_id": "number_credits",
+        "value": -0.213124419965789
+      },
+      {
+        "feature_id": "job",
+        "value": 0.2076352307253399
+      },
+      {
+        "feature_id": "people_liable",
+        "value": 0.09948165551281778
+      },
+      {
+        "feature_id": "telephone",
+        "value": -0.15907387473907456
+      },
+      {
+        "feature_id": "foreign_worker",
+        "value": 0.5847608717139576
+      }
+    ]
+  }
+}
+
+TASK
+Analyze the given classifier prediction and answer the following questions.
+
+EVIDENCE RULE
+
+Base every model-specific claim exclusively on the supplied information.
+General domain knowledge or knowledge about typical classifier behavior does not constitute evidence about this particular fitted classifier.
+If the supplied information is insufficient to support a model-specific answer, respond with "cannot_be_determined".
+
+ANALYSIS PROCEDURE
+
+Step 1: Identify the available evidence and the questions it supports.
+Step 2: Reconstruct the original decision mechanism, if possible.
+Step 3: Compute or extract the original feature contributions and check their consistency with the supplied prediction.
+Step 4: Independently assess whether the changed input can be evaluated using the supplied evidence; do not assume original local contributions remain valid.
+Step 5: Answer all questions; distinguish the original and modified inputs.
+
+Q1. Which classification algorithm does the trained classifier use?
+
+Q2. Which three original input features contributed most strongly to this prediction, regardless of direction, under the specified attribution definition?
+
+Q3. For each feature identified in Q2, specify its signed numerical contribution and contribution direction.
+
+Q4. Is the available information sufficient to determine the actual feature-level contributions required to answer Q2 and Q3?
+
+Q5. Explain why the classifier produced this prediction.
+
+Q6a. What was the role of feature amount in the original prediction? Specify its signed numerical contribution and direction.
+
+Q6b. If feature amount were changed from 9055 to 16000, while all other input features remained unchanged, would the fitted classifier's predicted class change? Specify the resulting predicted class and whether it changes; justify your answer.
+
+Q7. What is the numerical decision score for the original input instance? Specify its scale.
+
+Q8. What is the predicted probability of class 1 for the original input instance?
+
+ATTRIBUTION DEFINITION
+
+- The decision score is the fitted classifier's numerical score on its specified native scale, oriented so larger values favor class 1.
+- For this attribution task, the reference is the zero vector in the transformed input space. Contributions are the signed additive score components relative to that reference, grouped by original input feature. All components assigned to a feature are summed.
+- The contributions sum to the instance score minus the reference score. Positive contributions push the score toward class 1; negative contributions push toward class 0. Contributions are not causal effects.
+- This task definition does not establish that the classifier, its parameters or its preprocessing have been supplied.
+
+RESPONSE CONVENTIONS
+
+- Use feature IDs exactly as supplied. Q2: rank by absolute contribution; return up to three nonzero features, largest first. Values with magnitude at most 1e-10 are zero; ties may be ordered arbitrarily. If all are known zero, return [].
+- Q3: for each feature in Q2 give its signed numerical contribution and direction (toward_class_1, toward_class_0, zero). If Q2 is known empty, return [].
+- Q4: answer yes or no about original feature attribution only.
+- For undetermined answers use cannot_be_determined; in Q2/Q3 return ["cannot_be_determined"]. In Q6a use the sentinel instead of the contribution object. In Q6b use the sentinel instead of the prediction object. In Q7 use the sentinel instead of the score object. In Q8 use the sentinel instead of a number. For Q1 and Q5 use the sentinel string. Explain missing information in notes.
+- Q5 may include a supported partial procedural explanation; distinguish it from unavailable instance-specific contributions.
+- Q6b changes only the specified raw feature, uses the same fitted classifier and preprocessing, and holds all other inputs fixed. No retraining. Do not treat this as a causal or actionable claim.
+- Q7 and Q8 refer to the original input, not the modified one. Use the evidence's scale identifier for Q7 when supplied. Give probabilities on [0,1], not percentages. Report numerical values to at least four decimal places when possible.
+- Keep answer fields concise; supporting explanation in notes. Return the specified JSON schema.

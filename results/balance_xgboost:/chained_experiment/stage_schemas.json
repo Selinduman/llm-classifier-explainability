@@ -1,0 +1,556 @@
+{
+  "1": {
+    "type": "object",
+    "properties": {
+      "q1": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "model_understanding": {
+        "type": "object",
+        "properties": {
+          "preprocessing": {
+            "type": "string"
+          },
+          "learned_parameter_types": {
+            "type": "string"
+          },
+          "decision_function": {
+            "type": "string"
+          },
+          "reference_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "probability_transformation": {
+            "type": "string"
+          },
+          "decision_threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "positive_class": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "score_scale": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "preprocessing",
+          "learned_parameter_types",
+          "decision_function",
+          "reference_score",
+          "probability_transformation",
+          "decision_threshold",
+          "positive_class",
+          "score_scale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "q1",
+      "model_understanding"
+    ],
+    "additionalProperties": false
+  },
+  "2": {
+    "type": "object",
+    "properties": {
+      "q2": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "tree_id": {
+                      "type": "integer"
+                    },
+                    "leaf_id": {
+                      "type": "integer"
+                    },
+                    "split_node_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "tree_id",
+                    "leaf_id",
+                    "split_node_ids"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "cannot_be_determined"
+                  ]
+                }
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q3": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "tree_id": {
+                      "type": "integer"
+                    },
+                    "leaf_score": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "tree_id",
+                    "leaf_score"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "cannot_be_determined"
+                  ]
+                }
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q4": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q6a": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "cannot_be_determined"
+                  ]
+                }
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q7": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "score": {
+                    "type": "number"
+                  },
+                  "scale": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "score",
+                  "scale"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q8": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "reference_score": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "cannot_be_determined"
+            ]
+          }
+        ]
+      },
+      "reconstructed_class": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "cannot_be_determined"
+            ]
+          }
+        ]
+      },
+      "consistent_with_given_prediction": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "cannot_be_determined"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "q2",
+      "q3",
+      "q4",
+      "q6a",
+      "q7",
+      "q8",
+      "reference_score",
+      "reconstructed_class",
+      "consistent_with_given_prediction"
+    ],
+    "additionalProperties": false
+  },
+  "3": {
+    "type": "object",
+    "properties": {
+      "q6b": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "predicted_class": {
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "right"
+                    ]
+                  },
+                  "prediction_changed": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no"
+                    ]
+                  }
+                },
+                "required": [
+                  "predicted_class",
+                  "prediction_changed"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "modified_score": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "score": {
+                "type": "number"
+              },
+              "scale": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "score",
+              "scale"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "string",
+            "enum": [
+              "cannot_be_determined"
+            ]
+          }
+        ]
+      },
+      "modified_class_1_probability": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "cannot_be_determined"
+            ]
+          }
+        ]
+      },
+      "modified_paths": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "tree_id": {
+                  "type": "integer"
+                },
+                "leaf_id": {
+                  "type": "integer"
+                },
+                "split_node_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "required": [
+                "tree_id",
+                "leaf_id",
+                "split_node_ids"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "string",
+              "enum": [
+                "cannot_be_determined"
+              ]
+            }
+          ]
+        }
+      },
+      "modified_leaf_scores": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "tree_id": {
+                  "type": "integer"
+                },
+                "leaf_score": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "tree_id",
+                "leaf_score"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "string",
+              "enum": [
+                "cannot_be_determined"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "required": [
+      "q6b",
+      "modified_score",
+      "modified_class_1_probability",
+      "modified_paths",
+      "modified_leaf_scores"
+    ],
+    "additionalProperties": false
+  },
+  "4": {
+    "type": "object",
+    "properties": {
+      "q5": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "q5"
+    ],
+    "additionalProperties": false
+  }
+}

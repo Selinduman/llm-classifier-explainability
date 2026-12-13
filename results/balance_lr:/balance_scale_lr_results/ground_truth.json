@@ -1,0 +1,111 @@
+{
+  "case_001": {
+    "model_type": "logistic_regression",
+    "prediction": "left",
+    "decision_score": -3.5450027902164236,
+    "probability": 0.028058533022202695,
+    "score_scale": "class_1_log_odds",
+    "reference_score": 0.014283867668309037,
+    "feature_contributions": {
+      "left_weight": -1.7839659588785781,
+      "left_distance": -3.512015422522087,
+      "right_weight": -1.9339944417524795,
+      "right_distance": 3.6706891652684117
+    },
+    "term_contributions": [
+      {
+        "term_id": "left_weight__scaled",
+        "feature_id": "left_weight",
+        "transformed_value": 0.7040398869607941,
+        "contribution": -1.7839659588785781
+      },
+      {
+        "term_id": "left_distance__scaled",
+        "feature_id": "left_distance",
+        "transformed_value": 1.430167001858035,
+        "contribution": -3.512015422522087
+      },
+      {
+        "term_id": "right_weight__scaled",
+        "feature_id": "right_weight",
+        "transformed_value": -0.7367496281847719,
+        "contribution": -1.9339944417524795
+      },
+      {
+        "term_id": "right_distance__scaled",
+        "feature_id": "right_distance",
+        "transformed_value": 1.4373416355725226,
+        "contribution": 3.6706891652684117
+      }
+    ],
+    "top_features": [
+      "right_distance",
+      "left_distance",
+      "right_weight"
+    ],
+    "directions": {
+      "left_weight": "toward_class_0",
+      "left_distance": "toward_class_0",
+      "right_weight": "toward_class_0",
+      "right_distance": "toward_class_1"
+    },
+    "counterfactual": {
+      "model_type": "logistic_regression",
+      "prediction": "right",
+      "decision_score": 1.8470343204940785,
+      "probability": 0.8637785220798158,
+      "score_scale": "class_1_log_odds",
+      "reference_score": 0.014283867668309037,
+      "feature_contributions": {
+        "left_weight": 3.608071151831924,
+        "left_distance": -3.512015422522087,
+        "right_weight": -1.9339944417524795,
+        "right_distance": 3.6706891652684117
+      },
+      "term_contributions": [
+        {
+          "term_id": "left_weight__scaled",
+          "feature_id": "left_weight",
+          "transformed_value": -1.423920671378206,
+          "contribution": 3.608071151831924
+        },
+        {
+          "term_id": "left_distance__scaled",
+          "feature_id": "left_distance",
+          "transformed_value": 1.430167001858035,
+          "contribution": -3.512015422522087
+        },
+        {
+          "term_id": "right_weight__scaled",
+          "feature_id": "right_weight",
+          "transformed_value": -0.7367496281847719,
+          "contribution": -1.9339944417524795
+        },
+        {
+          "term_id": "right_distance__scaled",
+          "feature_id": "right_distance",
+          "transformed_value": 1.4373416355725226,
+          "contribution": 3.6706891652684117
+        }
+      ],
+      "top_features": [
+        "right_distance",
+        "left_weight",
+        "left_distance"
+      ],
+      "directions": {
+        "left_weight": "toward_class_1",
+        "left_distance": "toward_class_0",
+        "right_weight": "toward_class_0",
+        "right_distance": "toward_class_1"
+      },
+      "feature_id": "left_weight",
+      "original_value": 4,
+      "modified_value": 1,
+      "prediction_changed": true,
+      "physical_label": "R"
+    },
+    "physical_label": "L",
+    "row_id": 484
+  }
+}

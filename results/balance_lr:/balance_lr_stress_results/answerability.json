@@ -1,0 +1,70 @@
+{
+  "case_002": {
+    "A0": {
+      "q1": false,
+      "q2": false,
+      "q3": false,
+      "q4": true,
+      "q5": true,
+      "q6a": false,
+      "q6b": false,
+      "q7": false,
+      "q8": false
+    },
+    "A1": {
+      "q1": false,
+      "q2": false,
+      "q3": false,
+      "q4": true,
+      "q5": true,
+      "q6a": false,
+      "q6b": false,
+      "q7": false,
+      "q8": false
+    },
+    "A4": {
+      "q1": true,
+      "q2": false,
+      "q3": false,
+      "q4": true,
+      "q5": true,
+      "q6a": false,
+      "q6b": false,
+      "q7": false,
+      "q8": false
+    },
+    "B1": {
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "q4": true,
+      "q5": true,
+      "q6a": true,
+      "q6b": true,
+      "q7": true,
+      "q8": true
+    },
+    "B2": {
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "q4": true,
+      "q5": true,
+      "q6a": true,
+      "q6b": false,
+      "q7": true,
+      "q8": true
+    },
+    "B3": {
+      "q1": true,
+      "q2": true,
+      "q3": true,
+      "q4": true,
+      "q5": true,
+      "q6a": true,
+      "q6b": true,
+      "q7": true,
+      "q8": true
+    }
+  }
+}

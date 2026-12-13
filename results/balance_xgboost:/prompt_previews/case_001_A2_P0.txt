@@ -1,0 +1,31 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "left_weight": 4,
+    "left_distance": 5,
+    "right_weight": 2,
+    "right_distance": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+INFERENCE_CODE
+"""Inference code: no fitted parameters are embedded."""
+import joblib
+from dataset import LABELS
+THRESHOLD=0.5
+
+def load_model(path):
+    return joblib.load(path)
+
+def predict(model,X):
+    p=model.predict_proba(X)[:,list(model.classes_).index(1)]
+    return (p>=THRESHOLD).astype(int),p
+
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.

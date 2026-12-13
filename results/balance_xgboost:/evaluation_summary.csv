@@ -1,0 +1,4 @@
+actual_model,category,sum,count,mean
+gpt-6.2-sol,answerable,88,105,0.8380952380952381
+gpt-6.2-sol,sufficiency,39,39,1.0
+gpt-6.2-sol,underdetermined,168,168,1.0

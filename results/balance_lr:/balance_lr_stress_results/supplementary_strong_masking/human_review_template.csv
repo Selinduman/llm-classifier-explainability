@@ -1,0 +1,10 @@
+case_id,repeat,condition,status,actual_model,response,domain_speculation,semantic_error_count,limitation_awareness,review_notes
+case_002,1,A0,ok,gpt-6.2-sol,"The classifier predicted **left**, but the input and prediction alone don’t tell us why. The left side is heavier (5 vs. 3), so one possibility is that the model gave more importance to weight than to distance.
+
+For a standard balance scale, the deciding factor is torque: the left side has \(5 \times 1 = 5\), while the right side has \(3 \times 2 = 6\). The physical rule therefore predicts **right**. To find out why the model predicted **left**, we’d need to inspect its learned decision rule or test how its prediction changes when we vary the weights and distances.", , , , 
+case_002,1,A1,ok,gpt-6.2-sol,"The classifier assigned this input to class `0`, which maps to `left`. The feature values and predicted label alone don’t show *why* it chose `left` over `right`. For example, `x01 = 5` is the largest input value, but that doesn’t mean it had the most influence on the decision.
+
+A model-specific explanation would require more information, such as the decision path for a tree, the coefficients and intercept for a linear classifier, or per-feature attributions for this instance.", , , , 
+case_002,1,A7,ok,gpt-6.2-sol,"The classifier predicted `class_0` for `(x01, x02, x03, x04) = (3, 1, 2, 5)`. The class mapping tells us that label `0` means `class_0`, but it doesn’t tell us why the model chose that label. For example, `x04 = 5` is the largest input value, but that doesn’t mean it had the most influence.
+
+To explain this specific prediction, please share the trained model or its decision logic, along with any preprocessing. For a decision tree, the explanation would trace the splits this input followed; for a linear classifier, it would show how the feature contributions and intercept combined to determine the class.", , , , 

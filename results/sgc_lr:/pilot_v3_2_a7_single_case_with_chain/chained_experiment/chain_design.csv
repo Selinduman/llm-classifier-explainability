@@ -1,0 +1,5 @@
+request_id,case_id,condition,repeat,paired_p3_id,stage,stage_name,stage_id,depends_on
+case_001_B3_P4_r01,case_001,B3,1,case_001_B3_P3_r01,1,understand,case_001_B3_P4_r01_s1,
+case_001_B3_P4_r01,case_001,B3,1,case_001_B3_P3_r01,2,calculate,case_001_B3_P4_r01_s2,case_001_B3_P4_r01_s1
+case_001_B3_P4_r01,case_001,B3,1,case_001_B3_P3_r01,3,counterfactual,case_001_B3_P4_r01_s3,case_001_B3_P4_r01_s2
+case_001_B3_P4_r01,case_001,B3,1,case_001_B3_P3_r01,4,explain,case_001_B3_P4_r01_s4,case_001_B3_P4_r01_s3

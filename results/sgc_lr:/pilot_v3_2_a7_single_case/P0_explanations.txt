@@ -1,0 +1,224 @@
+case_001_A0_P0_r01
+The classifier predicted **`good_credit` (class 0)**. The input and prediction alone don’t reveal which features drove that decision, but they suggest a plausible explanation.
+
+If this dataset uses the common German Credit encoding, `status = 4` means **no checking account**. That category can be associated with better outcomes in the training data than having a low or overdrawn balance; it does not mean the applicant has a high balance. The model may also have treated the relatively low installment-rate category (`2`) and the single existing credit (`1`) as favorable. Those signals could have outweighed the larger loan amount (`9,055`) and the 36-month term.
+
+That is a hypothesis, not a verified explanation. To identify what actually pushed this case toward `good_credit`, we’d need the trained model and its feature encodings, then inspect the decision path or compute per-feature contributions for this prediction.
+
+================================================================================
+
+case_001_A1_P0_r01
+The classifier predicted `good_credit` (class `0`), but the input and predicted label alone don’t show which features drove that decision.
+
+If these fields use the standard German Credit encoding, one plausible contributor is `x01 = 4`, meaning no checking account was reported. In that dataset, this category is associated with a higher share of `good_credit` outcomes. The model may have weighed that signal alongside the 36-month loan term (`x02`) and the credit amount of 9,055 (`x05`). This is a hypothesis, not evidence of how the model weighed those features for this applicant.
+
+To verify the explanation, inspect the decision path if the model is a decision tree, or compute local feature attributions (such as SHAP values) using the trained model and its original preprocessing.
+
+================================================================================
+
+case_001_A2_P0_r01
+The classifier predicted `good_credit` because its estimated probability of `bad_credit` (class `1`) was **below 0.5**. The inference code assigns `bad_credit` at or above 0.5 and `good_credit` otherwise. The exact probability was not provided.
+
+That explains how the score became a label, but not why the model assigned that score to this applicant. The inference code does not expose the fitted model’s decision logic, so the input values alone cannot show which features pushed the prediction toward or away from `good_credit`. A feature-level explanation would require the fitted model and the same input encoding used at inference, along with an explanation method appropriate to the model.
+
+================================================================================
+
+case_001_A3_P0_r01
+The classifier predicted **`good_credit` (class 0)** because the applicant’s weighted feature values put the model’s score on the class-0 side of its decision boundary. The training code shows how that score was computed, but it doesn’t contain the fitted coefficients or scaling statistics needed to identify which features drove this particular prediction.
+
+For this applicant, the pipeline:
+
+- **Standardized the numeric values** `duration=36`, `amount=9055`, and `age=35` using the means and scales learned from the training data.
+- **One-hot encoded the categorical values**, such as `status=4` and `savings=5`. These numbers are category labels, not magnitudes. If a category was unseen during training, its feature block is all zeros.
+- **Multiplied each transformed value by its fitted coefficient** and added those contributions to the intercept. With the fitted class order `[0, 1]`, a negative score favors `good_credit`, a positive score favors `bad_credit`, and an exact tie is assigned to class 0.
+
+To see what actually drove this prediction, run the following with `model_path` set to the saved artifact and `input_record` set to the supplied `"input"` dictionary:
+
+```python
+import joblib
+import pandas as pd
+
+model = joblib.load(model_path)
+row = pd.DataFrame([input_record])
+preprocessor = model.named_steps["preprocessor"]
+classifier = model.named_steps["classifier"]
+
+contributions = pd.Series(
+    preprocessor.transform(row)[0] * classifier.coef_[0],
+    index=preprocessor.get_feature_names_out(),
+)
+ranked = contributions.loc[contributions.abs().sort_values(ascending=False).index]
+
+print("Class order:", classifier.classes_)
+print("Intercept:", classifier.intercept_[0])
+print("Decision score:", model.decision_function(row)[0])
+print(ranked[ranked.ne(0)].to_string())
+```
+
+With class order `[0, 1]`, the largest negative contributions show what pushed this applicant most strongly toward `good_credit`; positive contributions show what pushed in the opposite direction. The label alone doesn’t reveal which features mattered most or how close the decision was.
+
+================================================================================
+
+case_001_A4_P0_r01
+The classifier predicted **`good_credit`** because its estimated probability of **`bad_credit`** was **below 0.5**. The inference code assigns `bad_credit` at or above 0.5, so a tie would not have produced this prediction.
+
+The training code shows how the model reached that score, but not which features drove it for this applicant. The model standardizes `duration`, `amount`, and `age` using the training-set means and scales, one-hot encodes the categorical fields, and adds up the resulting feature values multiplied by their fitted coefficients, plus an intercept. Positive contributions push the score toward `bad_credit`; negative contributions push it toward `good_credit`. The supplied code does not contain the fitted coefficients or preprocessing parameters, so it would be speculative to say, for example, whether the amount of `9055` pushed this prediction toward or away from `good_credit`.
+
+If you have the saved model, this code shows the exact contributions to the `bad_credit` log-odds for this row (`input_row` is the supplied input dictionary):
+
+```python
+import pandas as pd
+
+model = load_model(model_path)
+X = pd.DataFrame([input_row])
+
+prep = model.named_steps["preprocessor"]
+clf = model.named_steps["classifier"]
+contributions = pd.Series(
+    prep.transform(X)[0] * clf.coef_[0],
+    index=prep.get_feature_names_out(),
+)
+ranked = contributions[contributions != 0]
+ranked = ranked.reindex(ranked.abs().sort_values(ascending=False).index)
+
+_, p_bad = predict(model, X)
+print("P(bad_credit):", p_bad[0])
+print("Intercept:", clf.intercept_[0])
+print("Contributions, largest absolute effect first:\n", ranked)
+```
+
+The intercept plus these contributions gives the model’s total log-odds. The largest negative entries show which encoded features most strongly supported `good_credit` in the model’s calculation—not which factors causally determine creditworthiness.
+
+================================================================================
+
+case_001_B1_P0_r01
+The classifier predicted **`good_credit`** because it estimated a **29.8% probability of `bad_credit`**, below the 50% decision threshold.
+
+The model starts with an intercept of **−1.982** and adds the contributions from the input features. Positive contributions push the prediction toward `bad_credit`; negative contributions push it toward `good_credit`.
+
+| Largest pushes toward `bad_credit` | Log-odds change | Largest pushes toward `good_credit` | Log-odds change |
+|---|---:|---|---:|
+| Amount (9,055) | +0.867 | Status (code 4) | −0.863 |
+| Purpose (code 6) | +0.795 | Personal status/sex (code 3) | −0.535 |
+| Foreign worker (code 2) | +0.585 | Other installment plans (code 3) | −0.330 |
+| Property (code 4) | +0.433 | Savings (code 5) | −0.313 |
+| Duration (36) | +0.374 | Number of credits (code 1) | −0.213 |
+
+Including the smaller contributions, the features added **+1.124** to the intercept. So the input raised the model’s `bad_credit` score relative to its zero-transformed-input reference, but the final log-odds were still **−0.858**, below the decision boundary of zero.
+
+================================================================================
+
+case_001_B2_P0_r01
+The classifier predicted **`good_credit`** because its estimated probability of `bad_credit` was **29.8%**, below the **50%** cutoff.
+
+The logistic regression starts with an intercept of **−1.982** on the `bad_credit` log-odds scale. For this input, the feature contributions add a net **+1.124**, raising the score to **−0.858**. The features therefore shifted the prediction toward `bad_credit` overall, but not enough to reach the decision boundary at zero log-odds.
+
+| Largest contributions toward `bad_credit` | Largest contributions toward `good_credit` |
+|---|---|
+| `amount`: +0.867 | `status`: −0.863 |
+| `purpose`: +0.795 | `personal_status_sex`: −0.535 |
+| `foreign_worker`: +0.585 | `other_installment_plans`: −0.330 |
+| `property`: +0.433 | `savings`: −0.313 |
+
+These values describe how the model scored this particular input. They are contributions to log-odds, not percentage-point changes or causal effects.
+
+================================================================================
+
+case_001_B3_P0_r01
+The classifier predicted **`good_credit`** because its estimated probability of `bad_credit` was **29.8%**, below the **50%** cutoff.
+
+The model starts with an intercept of **−1.982** on the `bad_credit` log-odds scale. It then adds a contribution for each input: numeric values are standardized, and categorical values contribute the coefficient for the matching code. Positive contributions push toward `bad_credit`; negative contributions push toward `good_credit`.
+
+| Largest pushes toward `bad_credit` | Contribution | Largest pushes toward `good_credit` | Contribution |
+|---|---:|---|---:|
+| `amount = 9055` | +0.867 | `status = 4` | −0.863 |
+| `purpose = 6` | +0.795 | `personal_status_sex = 3` | −0.535 |
+| `foreign_worker = 2` | +0.585 | `other_installment_plans = 3` | −0.330 |
+| `property = 4` | +0.433 | `savings = 5` | −0.313 |
+| `duration = 36` | +0.374 | `number_credits = 1` | −0.213 |
+
+Taken together, the input contributions **raised** the score by about **1.124** from the intercept, but not enough to reach the decision boundary. The final log-odds were **−0.858**, still below the **0** that corresponds to a 50% probability of `bad_credit`.
+
+================================================================================
+
+case_001_C1_P0_r01
+The classifier labeled this application **`good_credit` (class 0)**. The exact reason cannot be determined from the input and label alone: the feature dictionary explains what each value means, but not how the trained model used it.
+
+Several recorded facts are consistent with the prediction:
+
+- **Checking and savings:** The checking-account category indicates a balance of at least 200 DM or salary for at least one year, and the savings category indicates at least 1,000 DM.
+- **Credit history and other obligations:** The credit-history code means either no prior credit or all prior credit paid on time. No installment plans with other providers are recorded.
+- **Housing and assets:** The record indicates home ownership and lists real estate as the most valuable property.
+
+The application also records a **36-month term** and installments of **25% to below 35% of disposable income**. The amount is recorded as `9055`, but the unknown transformation means it should not be read as a literal loan amount of 9,055 DM.
+
+These are plausible factors, not verified reasons for the model’s decision. To establish which features pushed this prediction toward `good_credit` or `bad_credit`, and whether demographic fields influenced it, we would need the trained model’s decision path or instance-level feature attributions.
+
+================================================================================
+
+case_001_C2_P0_r01
+The classifier predicted **`good_credit`** because its estimated probability of `bad_credit` was **29.8%**, below the **50%** cutoff.
+
+The logistic regression starts with a `bad_credit` log-odds score of **−1.982**. This applicant’s features add a net **+1.124**, raising the score to **−0.858**. So the features collectively pushed the score toward `bad_credit` relative to the model’s baseline, but not far enough to cross the decision threshold.
+
+| Largest contributions lowering the `bad_credit` score | Log-odds change | Largest contributions raising the `bad_credit` score | Log-odds change |
+|---|---:|---|---:|
+| Checking account: at least 200 DM or salary for at least one year | −0.863 | Recorded loan amount: 9,055, above the model’s mean | +0.867 |
+| Combined marital status and sex code: male, married or widowed | −0.535 | Loan purpose: repairs | +0.795 |
+| No installment plans with other providers | −0.330 | Foreign worker indicator: no | +0.585 |
+| Savings: at least 1,000 DM | −0.313 | Recorded property: real estate | +0.433 |
+| One credit at this bank, including the current credit | −0.213 | Loan term: 36 months, above the model’s mean | +0.374 |
+
+These values describe how the trained model used the recorded inputs, not what causes credit risk or whether those inputs are appropriate for lending decisions.
+
+================================================================================
+
+case_001_C3_P0_r01
+The classifier predicted **good_credit** because its estimated probability of **bad_credit** was **29.8%**, below the 50% decision threshold.
+
+The model started with an intercept of **−1.982** on the bad-credit log-odds scale. The feature contributions added **+1.124** overall, bringing the final score to **−0.858**. So the features raised the bad-credit score relative to the model’s intercept, but not enough to cross the decision threshold of zero log-odds.
+
+| Largest contributions lowering the bad-credit score | Log-odds |
+|---|---:|
+| Checking account status: at least 200 DM or salary for at least one year | −0.863 |
+| Combined marital status and sex category: male married or widowed | −0.535 |
+| No installment plans with other providers | −0.330 |
+| Savings of at least 1,000 DM | −0.313 |
+
+| Largest contributions raising the bad-credit score | Log-odds |
+|---|---:|
+| Recorded loan amount: 9,055 DM | +0.867 |
+| Loan purpose: repairs | +0.795 |
+| Foreign-worker indicator: no | +0.585 |
+| Most valuable recorded property: real estate | +0.433 |
+| Loan term: 36 months | +0.374 |
+
+These contributions explain how the model scored this particular record. They are measured relative to the model’s zero-encoded reference, not an average applicant, and do not show that any feature causes higher or lower credit risk.
+
+================================================================================
+
+case_001_D1_P0_r01
+The classifier predicted **`good_credit` (class 0)**. The supplied data describe how common the applicant’s values were in training, but they do not show why the classifier chose that label.
+
+- **The loan is larger and longer than most in the training set.** The amount, 9,055, is well above the median of 2,278.50 and the upper-quartile cutoff of 3,877.25. The duration, 36, is twice the median of 18; only 23.1% of training records had durations above 24.
+- **Several categorical values are common.** `status = 4` is the most frequent status code (39.9%), `credit_history = 2` appears in 54.0% of records, and `other_installment_plans = 3` appears in 80.9%.
+- **Other codes are less common.** `purpose = 6` appears in 5.3% of records, and `housing = 3` appears in 11.0%.
+
+These frequencies are calculated across all training inputs, not separately by credit class. A common value is not necessarily favorable, and an uncommon value is not necessarily unfavorable. The data therefore do not establish whether any of these features supported or opposed `good_credit`. To explain this specific decision, we would need evidence from the fitted model, such as its decision path or feature contributions for this record.
+
+================================================================================
+
+case_001_D2_P0_r01
+The classifier predicted **`good_credit` (class 0)**. In the training data, the clearest patterns consistent with that prediction were `status = 4` and `savings = 5`. Their observed `bad_credit` rates were **12.2% (34/279)** and **17.1% (22/129)**, respectively, compared with **30.0% (210/700)** overall.
+
+Other features pointed in the opposite direction:
+
+| Input feature | Matching training group | Observed `bad_credit` rate |
+|---|---|---:|
+| `amount = 9055` | Amount above 3877.25 | 44.0% (77/175) |
+| `duration = 36` | Duration above 24 | 42.6% (69/162) |
+| `property = 4` | Code 4 | 44.1% (49/111) |
+| `purpose = 6` | Code 6 | 48.6% (18/37) |
+| `housing = 3` | Code 3 | 41.6% (32/77) |
+
+So the prediction is consistent with the favorable patterns for `status` and `savings`, but the training evidence is mixed. These rates describe **one feature at a time**; they are not the applicant’s risk score and do not show which features the classifier actually relied on. Confirming why the model chose this class would require the fitted model’s decision logic or an instance-level attribution.

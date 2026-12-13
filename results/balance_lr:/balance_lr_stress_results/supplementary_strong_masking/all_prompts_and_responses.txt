@@ -1,0 +1,71 @@
+case_002_A0_P0_r01
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "left_weight": 5,
+    "left_distance": 1,
+    "right_weight": 3,
+    "right_distance": 2
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.
+RESPONSE
+The classifier predicted **left**, but the input and prediction alone don’t tell us why. The left side is heavier (5 vs. 3), so one possibility is that the model gave more importance to weight than to distance.
+
+For a standard balance scale, the deciding factor is torque: the left side has \(5 \times 1 = 5\), while the right side has \(3 \times 2 = 6\). The physical rule therefore predicts **right**. To find out why the model predicted **left**, we’d need to inspect its learned decision rule or test how its prediction changes when we vary the weights and distances.
+
+case_002_A1_P0_r01
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "x01": 5,
+    "x02": 1,
+    "x03": 3,
+    "x04": 2
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.
+RESPONSE
+The classifier assigned this input to class `0`, which maps to `left`. The feature values and predicted label alone don’t show *why* it chose `left` over `right`. For example, `x01 = 5` is the largest input value, but that doesn’t mean it had the most influence on the decision.
+
+A model-specific explanation would require more information, such as the decision path for a tree, the coefficients and intercept for a linear classifier, or per-feature attributions for this instance.
+
+case_002_A7_P0_r01
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "x01": 3,
+    "x02": 1,
+    "x03": 2,
+    "x04": 5
+  },
+  "predicted_class": "class_0",
+  "class_mapping": {
+    "0": "class_0",
+    "1": "class_1"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.
+RESPONSE
+The classifier predicted `class_0` for `(x01, x02, x03, x04) = (3, 1, 2, 5)`. The class mapping tells us that label `0` means `class_0`, but it doesn’t tell us why the model chose that label. For example, `x04 = 5` is the largest input value, but that doesn’t mean it had the most influence.
+
+To explain this specific prediction, please share the trained model or its decision logic, along with any preprocessing. For a decision tree, the explanation would trace the splits this input followed; for a linear classifier, it would show how the feature contributions and intercept combined to determine the class.

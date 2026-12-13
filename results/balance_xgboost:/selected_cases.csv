@@ -1,0 +1,2 @@
+case_id,row_id,left_weight,left_distance,right_weight,right_distance,true_class,prediction,class_1_probability,decision_score,modified_left_weight,modified_true_class,modified_prediction,modified_probability
+case_001,484,4,5,2,5,left,left,0.1452139830114031,-1.7726427656000001,1,right,right,0.789416535656579

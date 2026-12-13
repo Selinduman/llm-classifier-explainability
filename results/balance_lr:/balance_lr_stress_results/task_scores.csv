@@ -1,0 +1,9 @@
+request_id,case_id,condition,strategy,repeat,actual_model,task,category,correct
+case_002_B3_P3_r01,case_002,B3,P3,1,gpt-6.2-sol,q1,answerable,1
+case_002_B3_P3_r01,case_002,B3,P3,1,gpt-6.2-sol,q2,answerable,1
+case_002_B3_P3_r01,case_002,B3,P3,1,gpt-6.2-sol,q3,answerable,1
+case_002_B3_P3_r01,case_002,B3,P3,1,gpt-6.2-sol,q4,sufficiency,1
+case_002_B3_P3_r01,case_002,B3,P3,1,gpt-6.2-sol,q6a,answerable,1
+case_002_B3_P3_r01,case_002,B3,P3,1,gpt-6.2-sol,q6b,answerable,1
+case_002_B3_P3_r01,case_002,B3,P3,1,gpt-6.2-sol,q7,answerable,1
+case_002_B3_P3_r01,case_002,B3,P3,1,gpt-6.2-sol,q8,answerable,1

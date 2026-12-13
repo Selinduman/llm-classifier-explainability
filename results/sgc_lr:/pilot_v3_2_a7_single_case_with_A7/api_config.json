@@ -1,0 +1,308 @@
+{
+  "model": "gpt-6.2-sol",
+  "max_output_tokens": 4000,
+  "store": false,
+  "openai_sdk": "2.54.0",
+  "temperature": "provider_default",
+  "tools": [],
+  "reasoning_effort": "provider_default",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "q1": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q2": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q3": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "feature_id": {
+                      "type": "string"
+                    },
+                    "contribution": {
+                      "type": "number"
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "toward_class_1",
+                        "toward_class_0",
+                        "zero"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "feature_id",
+                    "contribution",
+                    "direction"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "cannot_be_determined"
+                  ]
+                }
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q4": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q5": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q6a": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "feature_id": {
+                    "type": "string"
+                  },
+                  "contribution": {
+                    "type": "number"
+                  },
+                  "direction": {
+                    "type": "string",
+                    "enum": [
+                      "toward_class_1",
+                      "toward_class_0",
+                      "zero"
+                    ]
+                  }
+                },
+                "required": [
+                  "feature_id",
+                  "contribution",
+                  "direction"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q6b": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "predicted_class": {
+                    "type": "string",
+                    "enum": [
+                      "good_credit",
+                      "bad_credit"
+                    ]
+                  },
+                  "prediction_changed": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no"
+                    ]
+                  }
+                },
+                "required": [
+                  "predicted_class",
+                  "prediction_changed"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q7": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "score": {
+                    "type": "number"
+                  },
+                  "scale": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "score",
+                  "scale"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q8": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5",
+      "q6a",
+      "q6b",
+      "q7",
+      "q8"
+    ],
+    "additionalProperties": false
+  }
+}

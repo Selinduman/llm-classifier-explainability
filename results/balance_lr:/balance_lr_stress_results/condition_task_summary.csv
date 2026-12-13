@@ -1,0 +1,9 @@
+actual_model,condition,strategy,task,sum,count,mean
+gpt-6.2-sol,B3,P3,q1,1,1,1.0
+gpt-6.2-sol,B3,P3,q2,1,1,1.0
+gpt-6.2-sol,B3,P3,q3,1,1,1.0
+gpt-6.2-sol,B3,P3,q4,1,1,1.0
+gpt-6.2-sol,B3,P3,q6a,1,1,1.0
+gpt-6.2-sol,B3,P3,q6b,1,1,1.0
+gpt-6.2-sol,B3,P3,q7,1,1,1.0
+gpt-6.2-sol,B3,P3,q8,1,1,1.0

@@ -1,0 +1,17 @@
+{
+  "n_train": 403,
+  "n_test": 173,
+  "test_accuracy": 0.9595375722543352,
+  "balanced_accuracy": 0.9594359796845764,
+  "roc_auc": 0.9935846030473134,
+  "confusion_matrix": [
+    [
+      85,
+      2
+    ],
+    [
+      5,
+      81
+    ]
+  ]
+}

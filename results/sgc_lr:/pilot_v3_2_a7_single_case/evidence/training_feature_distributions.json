@@ -1,0 +1,608 @@
+{
+  "schema_version": "1.0",
+  "evidence_type": "training_feature_distributions",
+  "source": "training inputs only",
+  "n_train": 700,
+  "grouping": "Numeric intervals use training quartiles (duplicate/end-point cuts removed), lower-exclusive and upper-inclusive; null bound is unbounded. Categorical groups use observed raw codes. Proportions exclude missing feature values. Standard deviation uses ddof=0.",
+  "features": [
+    {
+      "feature_id": "status",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 193,
+          "proportion_of_nonmissing": 0.2757142857142857
+        },
+        {
+          "value": 2,
+          "count": 187,
+          "proportion_of_nonmissing": 0.2671428571428571
+        },
+        {
+          "value": 3,
+          "count": 41,
+          "proportion_of_nonmissing": 0.05857142857142857
+        },
+        {
+          "value": 4,
+          "count": 279,
+          "proportion_of_nonmissing": 0.3985714285714286
+        }
+      ]
+    },
+    {
+      "feature_id": "duration",
+      "feature_type": "numerical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "summary": {
+        "mean": 20.76142857142857,
+        "std_population": 12.047119310169926,
+        "median": 18.0,
+        "min": 4.0,
+        "max": 72.0,
+        "q1": 12.0,
+        "q3": 24.0
+      },
+      "groups": [
+        {
+          "lower_exclusive": null,
+          "upper_inclusive": 12.0,
+          "count": 259,
+          "proportion_of_nonmissing": 0.37
+        },
+        {
+          "lower_exclusive": 12.0,
+          "upper_inclusive": 18.0,
+          "count": 124,
+          "proportion_of_nonmissing": 0.17714285714285713
+        },
+        {
+          "lower_exclusive": 18.0,
+          "upper_inclusive": 24.0,
+          "count": 155,
+          "proportion_of_nonmissing": 0.22142857142857142
+        },
+        {
+          "lower_exclusive": 24.0,
+          "upper_inclusive": null,
+          "count": 162,
+          "proportion_of_nonmissing": 0.23142857142857143
+        }
+      ]
+    },
+    {
+      "feature_id": "credit_history",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 0,
+          "count": 28,
+          "proportion_of_nonmissing": 0.04
+        },
+        {
+          "value": 1,
+          "count": 38,
+          "proportion_of_nonmissing": 0.054285714285714284
+        },
+        {
+          "value": 2,
+          "count": 378,
+          "proportion_of_nonmissing": 0.54
+        },
+        {
+          "value": 3,
+          "count": 57,
+          "proportion_of_nonmissing": 0.08142857142857143
+        },
+        {
+          "value": 4,
+          "count": 199,
+          "proportion_of_nonmissing": 0.2842857142857143
+        }
+      ]
+    },
+    {
+      "feature_id": "purpose",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 0,
+          "count": 160,
+          "proportion_of_nonmissing": 0.22857142857142856
+        },
+        {
+          "value": 1,
+          "count": 77,
+          "proportion_of_nonmissing": 0.11
+        },
+        {
+          "value": 2,
+          "count": 126,
+          "proportion_of_nonmissing": 0.18
+        },
+        {
+          "value": 3,
+          "count": 204,
+          "proportion_of_nonmissing": 0.2914285714285714
+        },
+        {
+          "value": 4,
+          "count": 10,
+          "proportion_of_nonmissing": 0.014285714285714285
+        },
+        {
+          "value": 5,
+          "count": 16,
+          "proportion_of_nonmissing": 0.022857142857142857
+        },
+        {
+          "value": 6,
+          "count": 37,
+          "proportion_of_nonmissing": 0.05285714285714286
+        },
+        {
+          "value": 8,
+          "count": 6,
+          "proportion_of_nonmissing": 0.008571428571428572
+        },
+        {
+          "value": 9,
+          "count": 56,
+          "proportion_of_nonmissing": 0.08
+        },
+        {
+          "value": 10,
+          "count": 8,
+          "proportion_of_nonmissing": 0.011428571428571429
+        }
+      ]
+    },
+    {
+      "feature_id": "amount",
+      "feature_type": "numerical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "summary": {
+        "mean": 3212.212857142857,
+        "std_population": 2797.1376735319686,
+        "median": 2278.5,
+        "min": 250.0,
+        "max": 18424.0,
+        "q1": 1373.5,
+        "q3": 3877.25
+      },
+      "groups": [
+        {
+          "lower_exclusive": null,
+          "upper_inclusive": 1373.5,
+          "count": 175,
+          "proportion_of_nonmissing": 0.25
+        },
+        {
+          "lower_exclusive": 1373.5,
+          "upper_inclusive": 2278.5,
+          "count": 175,
+          "proportion_of_nonmissing": 0.25
+        },
+        {
+          "lower_exclusive": 2278.5,
+          "upper_inclusive": 3877.25,
+          "count": 175,
+          "proportion_of_nonmissing": 0.25
+        },
+        {
+          "lower_exclusive": 3877.25,
+          "upper_inclusive": null,
+          "count": 175,
+          "proportion_of_nonmissing": 0.25
+        }
+      ]
+    },
+    {
+      "feature_id": "savings",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 415,
+          "proportion_of_nonmissing": 0.5928571428571429
+        },
+        {
+          "value": 2,
+          "count": 76,
+          "proportion_of_nonmissing": 0.10857142857142857
+        },
+        {
+          "value": 3,
+          "count": 47,
+          "proportion_of_nonmissing": 0.06714285714285714
+        },
+        {
+          "value": 4,
+          "count": 33,
+          "proportion_of_nonmissing": 0.047142857142857146
+        },
+        {
+          "value": 5,
+          "count": 129,
+          "proportion_of_nonmissing": 0.18428571428571427
+        }
+      ]
+    },
+    {
+      "feature_id": "employment_duration",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 46,
+          "proportion_of_nonmissing": 0.06571428571428571
+        },
+        {
+          "value": 2,
+          "count": 115,
+          "proportion_of_nonmissing": 0.16428571428571428
+        },
+        {
+          "value": 3,
+          "count": 222,
+          "proportion_of_nonmissing": 0.3171428571428571
+        },
+        {
+          "value": 4,
+          "count": 123,
+          "proportion_of_nonmissing": 0.1757142857142857
+        },
+        {
+          "value": 5,
+          "count": 194,
+          "proportion_of_nonmissing": 0.27714285714285714
+        }
+      ]
+    },
+    {
+      "feature_id": "installment_rate",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 102,
+          "proportion_of_nonmissing": 0.1457142857142857
+        },
+        {
+          "value": 2,
+          "count": 148,
+          "proportion_of_nonmissing": 0.21142857142857144
+        },
+        {
+          "value": 3,
+          "count": 114,
+          "proportion_of_nonmissing": 0.16285714285714287
+        },
+        {
+          "value": 4,
+          "count": 336,
+          "proportion_of_nonmissing": 0.48
+        }
+      ]
+    },
+    {
+      "feature_id": "personal_status_sex",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 38,
+          "proportion_of_nonmissing": 0.054285714285714284
+        },
+        {
+          "value": 2,
+          "count": 220,
+          "proportion_of_nonmissing": 0.3142857142857143
+        },
+        {
+          "value": 3,
+          "count": 381,
+          "proportion_of_nonmissing": 0.5442857142857143
+        },
+        {
+          "value": 4,
+          "count": 61,
+          "proportion_of_nonmissing": 0.08714285714285715
+        }
+      ]
+    },
+    {
+      "feature_id": "other_debtors",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 639,
+          "proportion_of_nonmissing": 0.9128571428571428
+        },
+        {
+          "value": 2,
+          "count": 29,
+          "proportion_of_nonmissing": 0.041428571428571426
+        },
+        {
+          "value": 3,
+          "count": 32,
+          "proportion_of_nonmissing": 0.045714285714285714
+        }
+      ]
+    },
+    {
+      "feature_id": "present_residence",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 87,
+          "proportion_of_nonmissing": 0.12428571428571429
+        },
+        {
+          "value": 2,
+          "count": 207,
+          "proportion_of_nonmissing": 0.2957142857142857
+        },
+        {
+          "value": 3,
+          "count": 108,
+          "proportion_of_nonmissing": 0.15428571428571428
+        },
+        {
+          "value": 4,
+          "count": 298,
+          "proportion_of_nonmissing": 0.4257142857142857
+        }
+      ]
+    },
+    {
+      "feature_id": "property",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 204,
+          "proportion_of_nonmissing": 0.2914285714285714
+        },
+        {
+          "value": 2,
+          "count": 154,
+          "proportion_of_nonmissing": 0.22
+        },
+        {
+          "value": 3,
+          "count": 231,
+          "proportion_of_nonmissing": 0.33
+        },
+        {
+          "value": 4,
+          "count": 111,
+          "proportion_of_nonmissing": 0.15857142857142856
+        }
+      ]
+    },
+    {
+      "feature_id": "age",
+      "feature_type": "numerical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "summary": {
+        "mean": 35.792857142857144,
+        "std_population": 11.097037203410537,
+        "median": 34.0,
+        "min": 19.0,
+        "max": 75.0,
+        "q1": 27.0,
+        "q3": 42.0
+      },
+      "groups": [
+        {
+          "lower_exclusive": null,
+          "upper_inclusive": 27.0,
+          "count": 192,
+          "proportion_of_nonmissing": 0.2742857142857143
+        },
+        {
+          "lower_exclusive": 27.0,
+          "upper_inclusive": 34.0,
+          "count": 181,
+          "proportion_of_nonmissing": 0.25857142857142856
+        },
+        {
+          "lower_exclusive": 34.0,
+          "upper_inclusive": 42.0,
+          "count": 158,
+          "proportion_of_nonmissing": 0.2257142857142857
+        },
+        {
+          "lower_exclusive": 42.0,
+          "upper_inclusive": null,
+          "count": 169,
+          "proportion_of_nonmissing": 0.24142857142857144
+        }
+      ]
+    },
+    {
+      "feature_id": "other_installment_plans",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 96,
+          "proportion_of_nonmissing": 0.13714285714285715
+        },
+        {
+          "value": 2,
+          "count": 38,
+          "proportion_of_nonmissing": 0.054285714285714284
+        },
+        {
+          "value": 3,
+          "count": 566,
+          "proportion_of_nonmissing": 0.8085714285714286
+        }
+      ]
+    },
+    {
+      "feature_id": "housing",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 125,
+          "proportion_of_nonmissing": 0.17857142857142858
+        },
+        {
+          "value": 2,
+          "count": 498,
+          "proportion_of_nonmissing": 0.7114285714285714
+        },
+        {
+          "value": 3,
+          "count": 77,
+          "proportion_of_nonmissing": 0.11
+        }
+      ]
+    },
+    {
+      "feature_id": "number_credits",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 445,
+          "proportion_of_nonmissing": 0.6357142857142857
+        },
+        {
+          "value": 2,
+          "count": 235,
+          "proportion_of_nonmissing": 0.3357142857142857
+        },
+        {
+          "value": 3,
+          "count": 16,
+          "proportion_of_nonmissing": 0.022857142857142857
+        },
+        {
+          "value": 4,
+          "count": 4,
+          "proportion_of_nonmissing": 0.005714285714285714
+        }
+      ]
+    },
+    {
+      "feature_id": "job",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 16,
+          "proportion_of_nonmissing": 0.022857142857142857
+        },
+        {
+          "value": 2,
+          "count": 137,
+          "proportion_of_nonmissing": 0.1957142857142857
+        },
+        {
+          "value": 3,
+          "count": 440,
+          "proportion_of_nonmissing": 0.6285714285714286
+        },
+        {
+          "value": 4,
+          "count": 107,
+          "proportion_of_nonmissing": 0.15285714285714286
+        }
+      ]
+    },
+    {
+      "feature_id": "people_liable",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 113,
+          "proportion_of_nonmissing": 0.16142857142857142
+        },
+        {
+          "value": 2,
+          "count": 587,
+          "proportion_of_nonmissing": 0.8385714285714285
+        }
+      ]
+    },
+    {
+      "feature_id": "telephone",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 413,
+          "proportion_of_nonmissing": 0.59
+        },
+        {
+          "value": 2,
+          "count": 287,
+          "proportion_of_nonmissing": 0.41
+        }
+      ]
+    },
+    {
+      "feature_id": "foreign_worker",
+      "feature_type": "categorical",
+      "nonmissing_count": 700,
+      "missing_count": 0,
+      "groups": [
+        {
+          "value": 1,
+          "count": 28,
+          "proportion_of_nonmissing": 0.04
+        },
+        {
+          "value": 2,
+          "count": 672,
+          "proportion_of_nonmissing": 0.96
+        }
+      ]
+    }
+  ]
+}

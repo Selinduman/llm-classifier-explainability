@@ -1,0 +1,43 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "left_weight": 4,
+    "left_distance": 5,
+    "right_weight": 2,
+    "right_distance": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+TRAINING_CODE
+"""Training code used to fit the XGBoost experiment model."""
+import joblib
+from xgboost import XGBClassifier
+
+def train(X_train,y_train,model_path):
+    model=XGBClassifier(objective='binary:logistic',booster='gbtree',n_estimators=10,max_depth=2,learning_rate=0.3,base_score=0.5,tree_method='hist',subsample=1,colsample_bytree=1,random_state=42,n_jobs=1,eval_metric='logloss')
+    model.fit(X_train,y_train)
+    joblib.dump(model,model_path)
+    return model
+
+
+INFERENCE_CODE
+"""Inference code: no fitted parameters are embedded."""
+import joblib
+from dataset import LABELS
+THRESHOLD=0.5
+
+def load_model(path):
+    return joblib.load(path)
+
+def predict(model,X):
+    p=model.predict_proba(X)[:,list(model.classes_).index(1)]
+    return (p>=THRESHOLD).astype(int),p
+
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.

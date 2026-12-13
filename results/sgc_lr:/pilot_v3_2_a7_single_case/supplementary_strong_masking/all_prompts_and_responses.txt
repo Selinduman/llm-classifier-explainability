@@ -1,0 +1,133 @@
+case_001_A0_P0_r01 | ok
+
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "status": 4,
+    "duration": 36,
+    "credit_history": 2,
+    "purpose": 6,
+    "amount": 9055,
+    "savings": 5,
+    "employment_duration": 3,
+    "installment_rate": 2,
+    "personal_status_sex": 3,
+    "other_debtors": 1,
+    "present_residence": 4,
+    "property": 4,
+    "age": 35,
+    "other_installment_plans": 3,
+    "housing": 3,
+    "number_credits": 1,
+    "job": 2,
+    "people_liable": 1,
+    "telephone": 2,
+    "foreign_worker": 2
+  },
+  "predicted_class": "good_credit",
+  "class_mapping": {
+    "0": "good_credit",
+    "1": "bad_credit"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.
+
+RESPONSE
+The classifier predicted **`good_credit` (class 0)**. The input and prediction alone don’t reveal which features drove that decision, but they suggest a plausible explanation.
+
+If this dataset uses the common German Credit encoding, `status = 4` means **no checking account**. That category can be associated with better outcomes in the training data than having a low or overdrawn balance; it does not mean the applicant has a high balance. The model may also have treated the relatively low installment-rate category (`2`) and the single existing credit (`1`) as favorable. Those signals could have outweighed the larger loan amount (`9,055`) and the 36-month term.
+
+That is a hypothesis, not a verified explanation. To identify what actually pushed this case toward `good_credit`, we’d need the trained model and its feature encodings, then inspect the decision path or compute per-feature contributions for this prediction.
+
+================================================================================
+
+case_001_A1_P0_r01 | ok
+
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "x01": 4,
+    "x02": 36,
+    "x03": 2,
+    "x04": 6,
+    "x05": 9055,
+    "x06": 5,
+    "x07": 3,
+    "x08": 2,
+    "x09": 3,
+    "x10": 1,
+    "x11": 4,
+    "x12": 4,
+    "x13": 35,
+    "x14": 3,
+    "x15": 3,
+    "x16": 1,
+    "x17": 2,
+    "x18": 1,
+    "x19": 2,
+    "x20": 2
+  },
+  "predicted_class": "good_credit",
+  "class_mapping": {
+    "0": "good_credit",
+    "1": "bad_credit"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.
+
+RESPONSE
+The classifier predicted `good_credit` (class `0`), but the input and predicted label alone don’t show which features drove that decision.
+
+If these fields use the standard German Credit encoding, one plausible contributor is `x01 = 4`, meaning no checking account was reported. In that dataset, this category is associated with a higher share of `good_credit` outcomes. The model may have weighed that signal alongside the 36-month loan term (`x02`) and the credit amount of 9,055 (`x05`). This is a hypothesis, not evidence of how the model weighed those features for this applicant.
+
+To verify the explanation, inspect the decision path if the model is a decision tree, or compute local feature attributions (such as SHAP values) using the trained model and its original preprocessing.
+
+================================================================================
+
+case_001_A7_P0_r01 | ok
+
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "x01": 2,
+    "x02": 5,
+    "x03": 3,
+    "x04": 9055,
+    "x05": 1,
+    "x06": 3,
+    "x07": 1,
+    "x08": 2,
+    "x09": 3,
+    "x10": 35,
+    "x11": 1,
+    "x12": 4,
+    "x13": 36,
+    "x14": 4,
+    "x15": 2,
+    "x16": 2,
+    "x17": 2,
+    "x18": 3,
+    "x19": 4,
+    "x20": 6
+  },
+  "predicted_class": "class_0",
+  "class_mapping": {
+    "0": "class_0",
+    "1": "class_1"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.
+
+RESPONSE
+The model assigned this instance to `class_0`, but the input values and class label alone don’t reveal why. The class mapping tells us how the output is named; it doesn’t tell us which features drove the decision or how close the model was to predicting `class_1`. For example, `x04 = 9055` is the largest raw value, but that doesn’t mean it had the most influence.
+
+To explain this specific prediction, please share the trained model and any preprocessing steps, or an existing explanation for this instance. For a decision tree, the relevant explanation is the sequence of splits this input followed. For a linear classifier, it’s how the transformed feature values and learned weights combined to put the score on the `class_0` side of the decision threshold. Feature descriptions would also help translate those model mechanics into plain language.

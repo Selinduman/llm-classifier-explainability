@@ -1,0 +1,72 @@
+case_001_A0_P0_r01
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "left_weight": 4,
+    "left_distance": 5,
+    "right_weight": 2,
+    "right_distance": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.
+RESPONSE
+The prediction **“left”** is consistent with the balance-scale rule: compare each side’s torque (weight × distance from the pivot).
+
+- Left: \(4 \times 5 = 20\)
+- Right: \(2 \times 5 = 10\)
+
+Both weights are the same distance from the pivot, so the heavier left side produces twice the torque and tips the scale left. This explains why the prediction makes sense, though the classifier’s exact decision rule can’t be determined from this example alone.
+
+case_001_A1_P0_r01
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "x01": 4,
+    "x02": 5,
+    "x03": 2,
+    "x04": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.
+RESPONSE
+If the features are ordered as left weight, left distance, right weight, and right distance, the prediction `left` (class `0`) matches the balance-scale rule: the left torque is \(4 \times 5 = 20\), while the right torque is \(2 \times 5 = 10\). Both weights are the same distance from the pivot, so the heavier left side tips the scale.
+
+This explains why `left` is consistent with the input. Confirming that the classifier actually learned this rule would require inspecting the trained model.
+
+case_001_A7_P0_r01
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "x01": 2,
+    "x02": 5,
+    "x03": 5,
+    "x04": 4
+  },
+  "predicted_class": "class_0",
+  "class_mapping": {
+    "0": "class_0",
+    "1": "class_1"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.
+RESPONSE
+[pending]

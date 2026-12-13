@@ -1,0 +1,2 @@
+case_id,feature_id,original_value,modified_value,prediction,prediction_changed,decision_score,bad_credit_probability
+case_001,amount,9055,16000,bad_credit,True,0.17331838871326655,0.5432214562471956

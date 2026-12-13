@@ -1,0 +1,53 @@
+{
+  "supplement_version": "3.2-a7.1",
+  "mask_seed": 42,
+  "feature_mapping_original_to_anonymous": {
+    "foreign_worker": "x01",
+    "savings": "x02",
+    "housing": "x03",
+    "amount": "x04",
+    "other_debtors": "x05",
+    "other_installment_plans": "x06",
+    "number_credits": "x07",
+    "telephone": "x08",
+    "employment_duration": "x09",
+    "age": "x10",
+    "people_liable": "x11",
+    "present_residence": "x12",
+    "duration": "x13",
+    "property": "x14",
+    "credit_history": "x15",
+    "job": "x16",
+    "installment_rate": "x17",
+    "personal_status_sex": "x18",
+    "status": "x19",
+    "purpose": "x20"
+  },
+  "feature_order_original_names": [
+    "foreign_worker",
+    "savings",
+    "housing",
+    "amount",
+    "other_debtors",
+    "other_installment_plans",
+    "number_credits",
+    "telephone",
+    "employment_duration",
+    "age",
+    "people_liable",
+    "present_residence",
+    "duration",
+    "property",
+    "credit_history",
+    "job",
+    "installment_rate",
+    "personal_status_sex",
+    "status",
+    "purpose"
+  ],
+  "class_mapping_original_to_anonymous": {
+    "good_credit": "class_0",
+    "bad_credit": "class_1"
+  },
+  "note": "Private evaluation artifact. Never included in any API input."
+}

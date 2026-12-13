@@ -1,0 +1,17 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "x01": 5,
+    "x02": 1,
+    "x03": 3,
+    "x04": 2
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.

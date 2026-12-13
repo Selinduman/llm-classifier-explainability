@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "feature_mapping": {
+    "right_weight": "x01",
+    "left_distance": "x02",
+    "right_distance": "x03",
+    "left_weight": "x04"
+  },
+  "label_mapping": {
+    "left": "class_0",
+    "right": "class_1"
+  }
+}

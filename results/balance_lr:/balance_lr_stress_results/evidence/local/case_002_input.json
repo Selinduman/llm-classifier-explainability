@@ -1,0 +1,13 @@
+{
+  "input": {
+    "left_weight": 5,
+    "left_distance": 1,
+    "right_weight": 3,
+    "right_distance": 2
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}

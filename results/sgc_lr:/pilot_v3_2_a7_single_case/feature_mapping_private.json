@@ -1,0 +1,22 @@
+{
+  "status": "x01",
+  "duration": "x02",
+  "credit_history": "x03",
+  "purpose": "x04",
+  "amount": "x05",
+  "savings": "x06",
+  "employment_duration": "x07",
+  "installment_rate": "x08",
+  "personal_status_sex": "x09",
+  "other_debtors": "x10",
+  "present_residence": "x11",
+  "property": "x12",
+  "age": "x13",
+  "other_installment_plans": "x14",
+  "housing": "x15",
+  "number_credits": "x16",
+  "job": "x17",
+  "people_liable": "x18",
+  "telephone": "x19",
+  "foreign_worker": "x20"
+}

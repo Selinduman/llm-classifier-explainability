@@ -1,0 +1,31 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "left_weight": 4,
+    "left_distance": 5,
+    "right_weight": 2,
+    "right_distance": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+TRAINING_CODE
+"""Training code used to fit the LR experiment model."""
+import joblib
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+
+def train(X_train,y_train,model_path):
+    model=Pipeline([('preprocessor',StandardScaler()),('classifier',LogisticRegression(C=1.0,solver='lbfgs',max_iter=2000,random_state=42))])
+    model.fit(X_train,y_train)
+    joblib.dump(model,model_path)
+    return model
+
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.

@@ -1,0 +1,346 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "status": 4,
+    "duration": 36,
+    "credit_history": 2,
+    "purpose": 6,
+    "amount": 9055,
+    "savings": 5,
+    "employment_duration": 3,
+    "installment_rate": 2,
+    "personal_status_sex": 3,
+    "other_debtors": 1,
+    "present_residence": 4,
+    "property": 4,
+    "age": 35,
+    "other_installment_plans": 3,
+    "housing": 3,
+    "number_credits": 1,
+    "job": 2,
+    "people_liable": 1,
+    "telephone": 2,
+    "foreign_worker": 2
+  },
+  "predicted_class": "good_credit",
+  "class_mapping": {
+    "0": "good_credit",
+    "1": "bad_credit"
+  }
+}
+
+LOCAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "local",
+  "model_type": "logistic_regression",
+  "representation": "additive_feature_contributions",
+  "target_class": 1,
+  "payload": {
+    "method": "exact_linear_term_decomposition_grouped_by_original_feature",
+    "score_scale": "bad_credit_log_odds",
+    "reference": "zero transformed vector; not a causal or population baseline",
+    "aggregation": "sum contributions of all encoded terms for each original feature",
+    "intercept": -1.98174398110312,
+    "decision_rule": {
+      "link": "sigmoid",
+      "bad_credit_if_probability_at_least": 0.5
+    },
+    "feature_contributions": [
+      {
+        "feature_id": "status",
+        "value": -0.8634703659966302
+      },
+      {
+        "feature_id": "duration",
+        "value": 0.3735589913560173
+      },
+      {
+        "feature_id": "credit_history",
+        "value": 0.25405963104808305
+      },
+      {
+        "feature_id": "purpose",
+        "value": 0.7954637145599415
+      },
+      {
+        "feature_id": "amount",
+        "value": 0.8674579375246216
+      },
+      {
+        "feature_id": "savings",
+        "value": -0.31283718338758454
+      },
+      {
+        "feature_id": "employment_duration",
+        "value": 0.05630084451243435
+      },
+      {
+        "feature_id": "installment_rate",
+        "value": -0.12011731783650323
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "value": -0.5348492490789265
+      },
+      {
+        "feature_id": "other_debtors",
+        "value": 0.24716971684688452
+      },
+      {
+        "feature_id": "present_residence",
+        "value": -0.058094125622255986
+      },
+      {
+        "feature_id": "property",
+        "value": 0.4330906207609594
+      },
+      {
+        "feature_id": "age",
+        "value": 0.0008029905831885679
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "value": -0.33040201775404093
+      },
+      {
+        "feature_id": "housing",
+        "value": -0.20385086215865003
+      },
+      {
+        "feature_id": "number_credits",
+        "value": -0.213124419965789
+      },
+      {
+        "feature_id": "job",
+        "value": 0.2076352307253399
+      },
+      {
+        "feature_id": "people_liable",
+        "value": 0.09948165551281778
+      },
+      {
+        "feature_id": "telephone",
+        "value": -0.15907387473907456
+      },
+      {
+        "feature_id": "foreign_worker",
+        "value": 0.5847608717139576
+      }
+    ]
+  }
+}
+
+FEATURE_DICTIONARY
+{
+  "schema_version": "1.0",
+  "evidence_type": "feature_dictionary",
+  "features": [
+    {
+      "feature_id": "status",
+      "description": "Checking account status",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "no checking account",
+        "2": "negative balance",
+        "3": "0 to below 200 DM",
+        "4": "at least 200 DM or salary for at least one year"
+      }
+    },
+    {
+      "feature_id": "duration",
+      "description": "Loan term in months",
+      "raw_type": "numeric"
+    },
+    {
+      "feature_id": "credit_history",
+      "description": "Prior credit contract compliance",
+      "raw_type": "category_code",
+      "categories": {
+        "0": "past payment delays",
+        "1": "critical account or other credits elsewhere",
+        "2": "no credits or all paid duly",
+        "3": "existing credits paid duly so far",
+        "4": "all credits at this bank paid duly"
+      }
+    },
+    {
+      "feature_id": "purpose",
+      "description": "Loan purpose",
+      "raw_type": "category_code",
+      "categories": {
+        "0": "other",
+        "1": "new car",
+        "2": "used car",
+        "3": "furniture or equipment",
+        "4": "radio or television",
+        "5": "domestic appliances",
+        "6": "repairs",
+        "7": "education",
+        "8": "vacation",
+        "9": "retraining",
+        "10": "business"
+      }
+    },
+    {
+      "feature_id": "amount",
+      "description": "Recorded credit amount in DM, subject to an unknown monotonic transformation",
+      "raw_type": "numeric"
+    },
+    {
+      "feature_id": "savings",
+      "description": "Savings",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "unknown or no savings account",
+        "2": "below 100 DM",
+        "3": "100 to below 500 DM",
+        "4": "500 to below 1000 DM",
+        "5": "at least 1000 DM"
+      }
+    },
+    {
+      "feature_id": "employment_duration",
+      "description": "Time with current employer",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "unemployed",
+        "2": "under one year",
+        "3": "one to under four years",
+        "4": "four to under seven years",
+        "5": "at least seven years"
+      }
+    },
+    {
+      "feature_id": "installment_rate",
+      "description": "Installments as share of disposable income",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "at least 35 percent",
+        "2": "25 to below 35 percent",
+        "3": "20 to below 25 percent",
+        "4": "below 20 percent"
+      }
+    },
+    {
+      "feature_id": "personal_status_sex",
+      "description": "Combined marital status and sex code; sex cannot be uniquely recovered",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "male divorced or separated",
+        "2": "female non-single OR male single (ambiguous)",
+        "3": "male married or widowed",
+        "4": "female single"
+      }
+    },
+    {
+      "feature_id": "other_debtors",
+      "description": "Other debtor or guarantor",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "none",
+        "2": "co-applicant",
+        "3": "guarantor"
+      }
+    },
+    {
+      "feature_id": "present_residence",
+      "description": "Time at current residence",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "under one year",
+        "2": "one to under four years",
+        "3": "four to under seven years",
+        "4": "at least seven years"
+      }
+    },
+    {
+      "feature_id": "property",
+      "description": "Most valuable recorded property",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "unknown or no property",
+        "2": "car or other property",
+        "3": "building society savings or life insurance",
+        "4": "real estate"
+      }
+    },
+    {
+      "feature_id": "age",
+      "description": "Age in years",
+      "raw_type": "numeric"
+    },
+    {
+      "feature_id": "other_installment_plans",
+      "description": "Installment plans with other providers",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "bank",
+        "2": "stores",
+        "3": "none"
+      }
+    },
+    {
+      "feature_id": "housing",
+      "description": "Housing arrangement",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "free housing",
+        "2": "rented",
+        "3": "owned"
+      }
+    },
+    {
+      "feature_id": "number_credits",
+      "description": "Number of credits at this bank including current credit (binned)",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "one",
+        "2": "two or three",
+        "3": "four or five",
+        "4": "six or more"
+      }
+    },
+    {
+      "feature_id": "job",
+      "description": "Job category",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "unemployed or unskilled non-resident",
+        "2": "unskilled resident",
+        "3": "skilled employee or official",
+        "4": "manager, self-employed or highly qualified employee"
+      }
+    },
+    {
+      "feature_id": "people_liable",
+      "description": "Number of financial dependents (binned)",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "three or more dependents",
+        "2": "zero to two dependents"
+      }
+    },
+    {
+      "feature_id": "telephone",
+      "description": "Registered landline in historical dataset",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "no",
+        "2": "yes, registered in debtor name"
+      }
+    },
+    {
+      "feature_id": "foreign_worker",
+      "description": "Foreign worker indicator",
+      "raw_type": "category_code",
+      "categories": {
+        "1": "yes",
+        "2": "no"
+      }
+    }
+  ]
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.

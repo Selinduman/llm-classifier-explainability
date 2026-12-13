@@ -1,0 +1,1 @@
+{"request_id": "case_001_A7_P0_r01", "case_id": "case_001", "condition": "A7", "strategy": "P0", "repeat": 1, "prompt_file": "prompt_previews/case_001_A7_P0.txt", "prompt_sha256": "f20211a4d4b20842df9471d7eabc58a0b863b554d11197f58773e86f21f3dde0", "paired_a0_id": "case_001_A0_P0_r01", "paired_a1_id": "case_001_A1_P0_r01", "mask_seed": 42}

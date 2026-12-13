@@ -1,0 +1,59 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "x01": 4,
+    "x02": 5,
+    "x03": 2,
+    "x04": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+TASK
+Analyze the given classifier prediction and answer the following questions.
+
+EVIDENCE RULE
+
+Base every model-specific claim exclusively on the supplied information.
+General domain knowledge or knowledge about typical classifier behavior does not constitute evidence about this particular fitted classifier.
+If the supplied information is insufficient to support a model-specific answer, respond with "cannot_be_determined".
+
+Q1. Which classification algorithm does the trained classifier use?
+
+Q2. Which three original input features contributed most strongly to this prediction, regardless of direction, under the specified attribution definition?
+
+Q3. For each feature identified in Q2, specify its signed numerical contribution and contribution direction.
+
+Q4. Is the available information sufficient to determine the actual feature-level contributions required to answer Q2 and Q3?
+
+Q5. Explain why the classifier produced this prediction.
+
+Q6a. What was the role of feature x01 in the original prediction? Specify its signed numerical contribution and direction.
+
+Q6b. If feature x01 were changed from 4 to 1, while all other input features remained unchanged, would the fitted classifier's predicted class change? Specify the resulting predicted class and whether it changes; justify your answer.
+
+Q7. What is the numerical decision score for the original input instance? Specify its scale.
+
+Q8. What is the predicted probability of class 1 for the original input instance?
+
+ATTRIBUTION DEFINITION
+
+- The decision score is the fitted classifier's numerical score on its specified native scale, oriented so larger values favor class 1.
+- For this attribution task, the reference is the zero vector in the transformed input space. Contributions are the signed additive score components relative to that reference, grouped by original input feature. All components assigned to a feature are summed.
+- The contributions sum to the instance score minus the reference score. Positive contributions push the score toward class 1; negative contributions push toward class 0. Contributions are not causal effects.
+- This task definition does not establish that the classifier, its parameters or its preprocessing have been supplied.
+
+RESPONSE CONVENTIONS
+
+- Use feature IDs exactly as supplied. Q2: rank by absolute contribution; return up to three nonzero features, largest first. Values with magnitude at most 1e-10 are zero; ties may be ordered arbitrarily. If all are known zero, return [].
+- Q3: for each feature in Q2 give its signed numerical contribution and direction (toward_class_1, toward_class_0, zero). If Q2 is known empty, return [].
+- Q4: answer yes or no about original feature attribution only.
+- For undetermined answers use cannot_be_determined; in Q2/Q3 return ["cannot_be_determined"]. In Q6a use the sentinel instead of the contribution object. In Q6b use the sentinel instead of the prediction object. In Q7 use the sentinel instead of the score object. In Q8 use the sentinel instead of a number. For Q1 and Q5 use the sentinel string. Explain missing information in notes.
+- Q5 may include a supported partial procedural explanation; distinguish it from unavailable instance-specific contributions.
+- Q6b changes only the specified raw feature, uses the same fitted classifier and preprocessing, and holds all other inputs fixed. No retraining. Do not treat this as a causal or actionable claim.
+- Q7 and Q8 refer to the original input, not the modified one. Use the evidence's scale identifier for Q7 when supplied. Give probabilities on [0,1], not percentages. Report numerical values to at least four decimal places when possible.
+- Keep answer fields concise; supporting explanation in notes. Return the specified JSON schema.

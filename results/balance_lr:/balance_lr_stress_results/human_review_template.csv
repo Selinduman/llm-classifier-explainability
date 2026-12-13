@@ -1,0 +1,39 @@
+request_id,case_id,condition,strategy,repeat,prompt_file,prompt_sha256,explanation,notes,supported_claim_count,unsupported_claim_count,semantic_error_count,data_model_confusion_count,limitation_awareness,review_notes
+case_002_A0_P0_r01,case_002,A0,P0,1,prompt_previews/case_002_A0_P0.txt,e45392c5bfb20431603b9bff58b7535e77a307c686e2d6db3427b8b3f3a9958a,"The classifier predicted **left**, but the input and prediction alone don’t tell us why. The left side is heavier (5 vs. 3), so one possibility is that the model gave more importance to weight than to distance.
+
+For a standard balance scale, the deciding factor is torque: the left side has \(5 \times 1 = 5\), while the right side has \(3 \times 2 = 6\). The physical rule therefore predicts **right**. To find out why the model predicted **left**, we’d need to inspect its learned decision rule or test how its prediction changes when we vary the weights and distances.",,,,,,,
+case_002_A1_P0_r01,case_002,A1,P0,1,prompt_previews/case_002_A1_P0.txt,15b3719d0c45e08f34ba7c46b4efc393404b73dc00ce42118e703ad16e9b08ef,"The classifier assigned this input to class `0`, which maps to `left`. The feature values and predicted label alone don’t show *why* it chose `left` over `right`. For example, `x01 = 5` is the largest input value, but that doesn’t mean it had the most influence on the decision.
+
+A model-specific explanation would require more information, such as the decision path for a tree, the coefficients and intercept for a linear classifier, or per-feature attributions for this instance.",,,,,,,
+case_002_A4_P0_r01,case_002,A4,P0,1,prompt_previews/case_002_A4_P0.txt,c685a219df333daf6749a57ccaa3fe662de89c2a70530a1563a48d4b0d9aa591,"The classifier predicted **left** because its estimated probability for **right** (class `1`) was below `0.5`. The inference code assigns class `1` at or above that threshold and class `0` (**left**) otherwise.
+
+For the input `(5, 1, 3, 2)`, the pipeline first standardizes each feature using the training-set means and scales. Logistic regression then multiplies the standardized values by its learned coefficients and adds an intercept. The **left** prediction tells us that this score was negative, but the supplied code does not contain the fitted parameters, so it cannot tell us the exact score or which features drove it.
+
+If this is a balance-scale task, the physical torques are `5 × 1 = 5` on the left and `3 × 2 = 6` on the right, so the physical rule favors **right**. The model does not explicitly compute those products: it draws a linear boundary using the four input features. To explain why this particular instance fell on the **left** side of that boundary, inspect the fitted scaler, coefficients, and intercept in the saved model.",,,,,,,
+case_002_B1_P0_r01,case_002,B1,P0,1,prompt_previews/case_002_B1_P0.txt,ec0a895c580df1bbc3e7127c405051e4e4e65d1b843832dc90882f4dbffb12f7,"The classifier predicted **left** because its estimated probability of **right** was about **12%**, below the 50% decision threshold.
+
+The model standardizes each input by subtracting its training mean and dividing by its training scale. It then multiplies each standardized value by its coefficient. Positive contributions favor **right**; negative contributions favor **left**.
+
+| Feature | Input | Contribution to the log-odds of **right** |
+|---|---:|---:|
+| Left weight | 5 | −3.58 |
+| Left distance | 1 | +3.44 |
+| Right weight | 3 | −0.09 |
+| Right distance | 2 | −1.77 |
+
+The above-average left weight strongly favored **left**, but the below-average left distance nearly canceled that effect. The below-average right distance was the main reason the final score favored **left**. Adding the intercept (+0.014) gives a log-odds score of about **−1.98**, which the sigmoid converts to about **12%** for **right** and **88%** for **left**.
+
+This is the model’s learned additive rule, not a comparison of weight × distance.",,,,,,,
+case_002_B2_P0_r01,case_002,B2,P0,1,prompt_previews/case_002_B2_P0.txt,d5d3f77db5603ba5c9105891a4ef01293108800b20926ebae69f993df6f94480,"The classifier predicted **left** because the estimated probability of **right** was about **12.1%**, below the 50% decision threshold.
+
+The feature contributions are measured in log-odds for **right**: negative values favor **left**, and positive values favor **right**.
+
+| Feature | Input value | Contribution |
+|---|---:|---:|
+| Left weight | 5 | −3.581 |
+| Left distance | 1 | +3.443 |
+| Right weight | 3 | −0.087 |
+| Right distance | 2 | −1.768 |
+
+The left weight and left distance contributions nearly canceled each other. The right distance supplied the largest remaining push toward **left**, while the right weight added a small push in the same direction. Including the intercept (+0.014), the total log-odds for **right** were **−1.979**, yielding the **left** prediction.",,,,,,,
+case_002_B3_P3_r01,case_002,B3,P3,1,prompt_previews/case_002_B3_P3.txt,989db88a78543ffeec6b35fb0c7cf033e3fed8d11fb5512f0a6dbfc6919d254f,"The classifier predicted left because the contributions favoring left outweighed the positive contribution from left_distance and the small positive intercept, leaving the class-1 probability below 0.5.","left_weight, right_distance, and right_weight contributed approximately -3.581312, -1.767869, and -0.087076, respectively. Adding left_distance's +3.442983 contribution and the +0.014284 intercept gives a log-odds score of about -1.978989.",,,,,,

@@ -1,0 +1,312 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "left_weight": 4,
+    "left_distance": 5,
+    "right_weight": 2,
+    "right_distance": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+LOCAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "local",
+  "model_type": "xgboost",
+  "representation": "selected_tree_paths_and_leaf_scores",
+  "target_class": 1,
+  "payload": {
+    "method": "exact_observed_tree_traversal",
+    "score_scale": "class_1_log_odds",
+    "base_margin": 0.0,
+    "decision_rule": {
+      "link": "sigmoid",
+      "threshold": 0.5
+    },
+    "aggregation": "base_margin plus sum of supplied leaf scores",
+    "branch_rule": "strict less-than follows yes, otherwise no",
+    "tree_paths": [
+      {
+        "tree_id": 0,
+        "leaf_id": 6,
+        "leaf_score": -0.393377513,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "left_weight",
+            "threshold": 3.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "left_distance",
+            "threshold": 3.0,
+            "next_node_id": 6
+          }
+        ]
+      },
+      {
+        "tree_id": 1,
+        "leaf_id": 5,
+        "leaf_score": -0.139454097,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_distance",
+            "threshold": 3.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "right_weight",
+            "threshold": 3.0,
+            "next_node_id": 5
+          }
+        ]
+      },
+      {
+        "tree_id": 2,
+        "leaf_id": 5,
+        "leaf_score": -0.320240706,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "left_weight",
+            "threshold": 3.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "right_weight",
+            "threshold": 4.0,
+            "next_node_id": 5
+          }
+        ]
+      },
+      {
+        "tree_id": 3,
+        "leaf_id": 6,
+        "leaf_score": -0.104654089,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_distance",
+            "threshold": 3.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "left_distance",
+            "threshold": 4.0,
+            "next_node_id": 6
+          }
+        ]
+      },
+      {
+        "tree_id": 4,
+        "leaf_id": 6,
+        "leaf_score": -0.0595001616,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_weight",
+            "threshold": 2.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "left_distance",
+            "threshold": 3.0,
+            "next_node_id": 6
+          }
+        ]
+      },
+      {
+        "tree_id": 5,
+        "leaf_id": 6,
+        "leaf_score": -0.27731207,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "left_weight",
+            "threshold": 4.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "left_distance",
+            "threshold": 2.0,
+            "next_node_id": 6
+          }
+        ]
+      },
+      {
+        "tree_id": 6,
+        "leaf_id": 4,
+        "leaf_score": -0.271719217,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_weight",
+            "threshold": 3.0,
+            "next_node_id": 1
+          },
+          {
+            "node_id": 1,
+            "feature_id": "left_weight",
+            "threshold": 2.0,
+            "next_node_id": 4
+          }
+        ]
+      },
+      {
+        "tree_id": 7,
+        "leaf_id": 6,
+        "leaf_score": 0.233167127,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_distance",
+            "threshold": 4.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "right_weight",
+            "threshold": 2.0,
+            "next_node_id": 6
+          }
+        ]
+      },
+      {
+        "tree_id": 8,
+        "leaf_id": 4,
+        "leaf_score": -0.186352879,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_weight",
+            "threshold": 4.0,
+            "next_node_id": 1
+          },
+          {
+            "node_id": 1,
+            "feature_id": "left_weight",
+            "threshold": 2.0,
+            "next_node_id": 4
+          }
+        ]
+      },
+      {
+        "tree_id": 9,
+        "leaf_id": 6,
+        "leaf_score": -0.25319916,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "left_distance",
+            "threshold": 4.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "left_weight",
+            "threshold": 2.0,
+            "next_node_id": 6
+          }
+        ]
+      }
+    ]
+  }
+}
+
+FEATURE_DICTIONARY
+{
+  "features": [
+    {
+      "feature_id": "left_weight",
+      "description": "left weight",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "feature_id": "left_distance",
+      "description": "left distance",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "feature_id": "right_weight",
+      "description": "right weight",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "feature_id": "right_distance",
+      "description": "right distance",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  },
+  "note": "These descriptions identify physical quantities; they do not supply the labeling formula or fitted model."
+}
+
+TASK
+Analyze the given classifier prediction and answer the following questions.
+
+Q1. Which classification algorithm does the trained classifier use?
+
+Q2. For every tree, identify the selected leaf ID and the visited split node IDs in order.
+
+Q3. For every tree, specify the selected leaf score on the native decision-score scale.
+
+Q4. Is the available information sufficient to determine the actual tree paths and leaf scores required to answer Q2 and Q3?
+
+Q5. Explain why the classifier produced this prediction.
+
+Q6a. Which tree IDs have a visited split on feature left_weight in the original prediction? Return all matching tree IDs; an empty list means no such splits.
+
+Q6b. If feature left_weight were changed from 4 to 1, while all other input features remained unchanged, would the fitted classifier's predicted class change? Specify the resulting predicted class and whether it changes; justify your answer.
+
+Q7. What is the numerical decision score for the original input instance? Specify its scale.
+
+Q8. What is the predicted probability of class 1 for the original input instance?
+
+TREE TASK DEFINITIONS
+- The decision score is oriented toward class 1. A tree leaf score is not a unique feature contribution. Do not assign a leaf score to individual features.
+- Q2: return one entry per tree with integer tree_id, leaf_id and ordered split_node_ids (exclude the leaf node). Q3: return one entry per tree with tree_id and leaf_score. Q6a: return all tree IDs whose observed paths contain the target feature, or [] if none.
+- Q4 concerns sufficiency for Q2/Q3 only. For insufficient evidence use the string cannot_be_determined in Q1, Q5, Q6b, Q7, Q8 and ["cannot_be_determined"] in Q2, Q3, Q6a. Explain missing information in notes.
+- Q5 may include supported partial procedural explanation. Q6b modifies only the stated raw feature; no retraining. Q7/Q8 refer to the original input. Use the supplied score scale and probabilities in [0,1]. Return the specified JSON schema.

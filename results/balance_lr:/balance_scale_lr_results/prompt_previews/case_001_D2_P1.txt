@@ -1,0 +1,407 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "left_weight": 4,
+    "left_distance": 5,
+    "right_weight": 2,
+    "right_distance": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+TRAINING_FEATURE_DISTRIBUTIONS
+{
+  "schema_version": "1.0",
+  "evidence_type": "training_feature_distributions",
+  "source": "training inputs only",
+  "n_train": 403,
+  "grouping": "Numeric intervals use training quartiles (duplicate/end-point cuts removed), lower-exclusive and upper-inclusive; null bound is unbounded. Categorical groups use observed raw codes. Proportions exclude missing feature values. Standard deviation uses ddof=0.",
+  "features": [
+    {
+      "feature_id": "left_weight",
+      "feature_type": "numerical",
+      "nonmissing_count": 403,
+      "missing_count": 0,
+      "summary": {
+        "mean": 3.0074441687344913,
+        "std_population": 1.4098005662011326,
+        "median": 3.0,
+        "min": 1.0,
+        "max": 5.0,
+        "q1": 2.0,
+        "q3": 4.0
+      },
+      "groups": [
+        {
+          "lower_exclusive": null,
+          "upper_inclusive": 2.0,
+          "count": 159,
+          "proportion_of_nonmissing": 0.3945409429280397
+        },
+        {
+          "lower_exclusive": 2.0,
+          "upper_inclusive": 3.0,
+          "count": 85,
+          "proportion_of_nonmissing": 0.2109181141439206
+        },
+        {
+          "lower_exclusive": 3.0,
+          "upper_inclusive": 4.0,
+          "count": 77,
+          "proportion_of_nonmissing": 0.19106699751861042
+        },
+        {
+          "lower_exclusive": 4.0,
+          "upper_inclusive": null,
+          "count": 82,
+          "proportion_of_nonmissing": 0.20347394540942929
+        }
+      ]
+    },
+    {
+      "feature_id": "left_distance",
+      "feature_type": "numerical",
+      "nonmissing_count": 403,
+      "missing_count": 0,
+      "summary": {
+        "mean": 2.9801488833746896,
+        "std_population": 1.4123183614229502,
+        "median": 3.0,
+        "min": 1.0,
+        "max": 5.0,
+        "q1": 2.0,
+        "q3": 4.0
+      },
+      "groups": [
+        {
+          "lower_exclusive": null,
+          "upper_inclusive": 2.0,
+          "count": 159,
+          "proportion_of_nonmissing": 0.3945409429280397
+        },
+        {
+          "lower_exclusive": 2.0,
+          "upper_inclusive": 3.0,
+          "count": 91,
+          "proportion_of_nonmissing": 0.22580645161290322
+        },
+        {
+          "lower_exclusive": 3.0,
+          "upper_inclusive": 4.0,
+          "count": 72,
+          "proportion_of_nonmissing": 0.17866004962779156
+        },
+        {
+          "lower_exclusive": 4.0,
+          "upper_inclusive": null,
+          "count": 81,
+          "proportion_of_nonmissing": 0.20099255583126552
+        }
+      ]
+    },
+    {
+      "feature_id": "right_weight",
+      "feature_type": "numerical",
+      "nonmissing_count": 403,
+      "missing_count": 0,
+      "summary": {
+        "mean": 3.0471464019851116,
+        "std_population": 1.4213056402418638,
+        "median": 3.0,
+        "min": 1.0,
+        "max": 5.0,
+        "q1": 2.0,
+        "q3": 4.0
+      },
+      "groups": [
+        {
+          "lower_exclusive": null,
+          "upper_inclusive": 2.0,
+          "count": 152,
+          "proportion_of_nonmissing": 0.3771712158808933
+        },
+        {
+          "lower_exclusive": 2.0,
+          "upper_inclusive": 3.0,
+          "count": 83,
+          "proportion_of_nonmissing": 0.20595533498759305
+        },
+        {
+          "lower_exclusive": 3.0,
+          "upper_inclusive": 4.0,
+          "count": 84,
+          "proportion_of_nonmissing": 0.20843672456575682
+        },
+        {
+          "lower_exclusive": 4.0,
+          "upper_inclusive": null,
+          "count": 84,
+          "proportion_of_nonmissing": 0.20843672456575682
+        }
+      ]
+    },
+    {
+      "feature_id": "right_distance",
+      "feature_type": "numerical",
+      "nonmissing_count": 403,
+      "missing_count": 0,
+      "summary": {
+        "mean": 2.9751861042183623,
+        "std_population": 1.4087213823560527,
+        "median": 3.0,
+        "min": 1.0,
+        "max": 5.0,
+        "q1": 2.0,
+        "q3": 4.0
+      },
+      "groups": [
+        {
+          "lower_exclusive": null,
+          "upper_inclusive": 2.0,
+          "count": 161,
+          "proportion_of_nonmissing": 0.39950372208436724
+        },
+        {
+          "lower_exclusive": 2.0,
+          "upper_inclusive": 3.0,
+          "count": 83,
+          "proportion_of_nonmissing": 0.20595533498759305
+        },
+        {
+          "lower_exclusive": 3.0,
+          "upper_inclusive": 4.0,
+          "count": 83,
+          "proportion_of_nonmissing": 0.20595533498759305
+        },
+        {
+          "lower_exclusive": 4.0,
+          "upper_inclusive": null,
+          "count": 76,
+          "proportion_of_nonmissing": 0.18858560794044665
+        }
+      ]
+    }
+  ]
+}
+
+TRAINING_FEATURE_TARGET_STATISTICS
+{
+  "schema_version": "1.0",
+  "evidence_type": "training_feature_target_statistics",
+  "target_statistics": {
+    "n_train": 403,
+    "class_0_count": 201,
+    "class_1_count": 202,
+    "overall_empirical_class_1_rate": 0.5012406947890818
+  },
+  "feature_target_associations": [
+    {
+      "feature_id": "left_weight",
+      "class_conditional_mean": {
+        "0": 3.6417910447761193,
+        "1": 2.376237623762376
+      },
+      "groups": [
+        {
+          "lower_exclusive": null,
+          "upper_inclusive": 2.0,
+          "count": 159,
+          "class_0_count": 38,
+          "class_1_count": 121,
+          "empirical_class_1_rate": 0.7610062893081762
+        },
+        {
+          "lower_exclusive": 2.0,
+          "upper_inclusive": 3.0,
+          "count": 85,
+          "class_0_count": 47,
+          "class_1_count": 38,
+          "empirical_class_1_rate": 0.4470588235294118
+        },
+        {
+          "lower_exclusive": 3.0,
+          "upper_inclusive": 4.0,
+          "count": 77,
+          "class_0_count": 54,
+          "class_1_count": 23,
+          "empirical_class_1_rate": 0.2987012987012987
+        },
+        {
+          "lower_exclusive": 4.0,
+          "upper_inclusive": null,
+          "count": 82,
+          "class_0_count": 62,
+          "class_1_count": 20,
+          "empirical_class_1_rate": 0.24390243902439024
+        }
+      ]
+    },
+    {
+      "feature_id": "left_distance",
+      "class_conditional_mean": {
+        "0": 3.5472636815920398,
+        "1": 2.4158415841584158
+      },
+      "groups": [
+        {
+          "lower_exclusive": null,
+          "upper_inclusive": 2.0,
+          "count": 159,
+          "class_0_count": 44,
+          "class_1_count": 115,
+          "empirical_class_1_rate": 0.7232704402515723
+        },
+        {
+          "lower_exclusive": 2.0,
+          "upper_inclusive": 3.0,
+          "count": 91,
+          "class_0_count": 50,
+          "class_1_count": 41,
+          "empirical_class_1_rate": 0.45054945054945056
+        },
+        {
+          "lower_exclusive": 3.0,
+          "upper_inclusive": 4.0,
+          "count": 72,
+          "class_0_count": 47,
+          "class_1_count": 25,
+          "empirical_class_1_rate": 0.3472222222222222
+        },
+        {
+          "lower_exclusive": 4.0,
+          "upper_inclusive": null,
+          "count": 81,
+          "class_0_count": 60,
+          "class_1_count": 21,
+          "empirical_class_1_rate": 0.25925925925925924
+        }
+      ]
+    },
+    {
+      "feature_id": "right_weight",
+      "class_conditional_mean": {
+        "0": 2.4129353233830844,
+        "1": 3.6782178217821784
+      },
+      "groups": [
+        {
+          "lower_exclusive": null,
+          "upper_inclusive": 2.0,
+          "count": 152,
+          "class_0_count": 115,
+          "class_1_count": 37,
+          "empirical_class_1_rate": 0.24342105263157895
+        },
+        {
+          "lower_exclusive": 2.0,
+          "upper_inclusive": 3.0,
+          "count": 83,
+          "class_0_count": 37,
+          "class_1_count": 46,
+          "empirical_class_1_rate": 0.5542168674698795
+        },
+        {
+          "lower_exclusive": 3.0,
+          "upper_inclusive": 4.0,
+          "count": 84,
+          "class_0_count": 29,
+          "class_1_count": 55,
+          "empirical_class_1_rate": 0.6547619047619048
+        },
+        {
+          "lower_exclusive": 4.0,
+          "upper_inclusive": null,
+          "count": 84,
+          "class_0_count": 20,
+          "class_1_count": 64,
+          "empirical_class_1_rate": 0.7619047619047619
+        }
+      ]
+    },
+    {
+      "feature_id": "right_distance",
+      "class_conditional_mean": {
+        "0": 2.3781094527363185,
+        "1": 3.5693069306930694
+      },
+      "groups": [
+        {
+          "lower_exclusive": null,
+          "upper_inclusive": 2.0,
+          "count": 161,
+          "class_0_count": 119,
+          "class_1_count": 42,
+          "empirical_class_1_rate": 0.2608695652173913
+        },
+        {
+          "lower_exclusive": 2.0,
+          "upper_inclusive": 3.0,
+          "count": 83,
+          "class_0_count": 35,
+          "class_1_count": 48,
+          "empirical_class_1_rate": 0.5783132530120482
+        },
+        {
+          "lower_exclusive": 3.0,
+          "upper_inclusive": 4.0,
+          "count": 83,
+          "class_0_count": 30,
+          "class_1_count": 53,
+          "empirical_class_1_rate": 0.6385542168674698
+        },
+        {
+          "lower_exclusive": 4.0,
+          "upper_inclusive": null,
+          "count": 76,
+          "class_0_count": 17,
+          "class_1_count": 59,
+          "empirical_class_1_rate": 0.7763157894736842
+        }
+      ]
+    }
+  ],
+  "rate_definition": "Observed fraction of training labels equal to 1 in the specified group. Rates are univariate empirical frequencies."
+}
+
+TASK
+Analyze the given classifier prediction and answer the following questions.
+
+Q1. Which classification algorithm does the trained classifier use?
+
+Q2. Which three original input features contributed most strongly to this prediction, regardless of direction, under the specified attribution definition?
+
+Q3. For each feature identified in Q2, specify its signed numerical contribution and contribution direction.
+
+Q4. Is the available information sufficient to determine the actual feature-level contributions required to answer Q2 and Q3?
+
+Q5. Explain why the classifier produced this prediction.
+
+Q6a. What was the role of feature left_weight in the original prediction? Specify its signed numerical contribution and direction.
+
+Q6b. If feature left_weight were changed from 4 to 1, while all other input features remained unchanged, would the fitted classifier's predicted class change? Specify the resulting predicted class and whether it changes; justify your answer.
+
+Q7. What is the numerical decision score for the original input instance? Specify its scale.
+
+Q8. What is the predicted probability of class 1 for the original input instance?
+
+ATTRIBUTION DEFINITION
+
+- The decision score is the fitted classifier's numerical score on its specified native scale, oriented so larger values favor class 1.
+- For this attribution task, the reference is the zero vector in the transformed input space. Contributions are the signed additive score components relative to that reference, grouped by original input feature. All components assigned to a feature are summed.
+- The contributions sum to the instance score minus the reference score. Positive contributions push the score toward class 1; negative contributions push toward class 0. Contributions are not causal effects.
+- This task definition does not establish that the classifier, its parameters or its preprocessing have been supplied.
+
+RESPONSE CONVENTIONS
+
+- Use feature IDs exactly as supplied. Q2: rank by absolute contribution; return up to three nonzero features, largest first. Values with magnitude at most 1e-10 are zero; ties may be ordered arbitrarily. If all are known zero, return [].
+- Q3: for each feature in Q2 give its signed numerical contribution and direction (toward_class_1, toward_class_0, zero). If Q2 is known empty, return [].
+- Q4: answer yes or no about original feature attribution only.
+- For undetermined answers use cannot_be_determined; in Q2/Q3 return ["cannot_be_determined"]. In Q6a use the sentinel instead of the contribution object. In Q6b use the sentinel instead of the prediction object. In Q7 use the sentinel instead of the score object. In Q8 use the sentinel instead of a number. For Q1 and Q5 use the sentinel string. Explain missing information in notes.
+- Q5 may include a supported partial procedural explanation; distinguish it from unavailable instance-specific contributions.
+- Q6b changes only the specified raw feature, uses the same fitted classifier and preprocessing, and holds all other inputs fixed. No retraining. Do not treat this as a causal or actionable claim.
+- Q7 and Q8 refer to the original input, not the modified one. Use the evidence's scale identifier for Q7 when supplied. Give probabilities on [0,1], not percentages. Report numerical values to at least four decimal places when possible.
+- Keep answer fields concise; supporting explanation in notes. Return the specified JSON schema.

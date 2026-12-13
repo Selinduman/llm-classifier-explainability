@@ -1,0 +1,231 @@
+case_001_A0_P1_r01
+cannot_be_determined
+Notes: The supplied prediction identifies the selected label as class 0 (good_credit). It does not reveal how the fitted classifier reached that decision or which features supported or opposed it.
+
+================================================================================
+
+case_001_A0_P2_r01
+cannot_be_determined
+Notes: The reported label, good_credit, maps to class 0. The model's decision rule and the instance-specific contributions that explain this outcome are not supplied.
+
+================================================================================
+
+case_001_A0_P3_r01
+cannot_be_determined
+Notes: The supplied prediction is good_credit, which maps to class 0. The fitted decision rule and the feature contributions that would explain this result are not supplied.
+
+================================================================================
+
+case_001_A1_P1_r01
+cannot_be_determined
+Notes: The class mapping confirms that the reported output is class 0 (good_credit). It does not explain why the fitted classifier selected that class for this input.
+
+================================================================================
+
+case_001_A1_P2_r01
+cannot_be_determined
+Notes: The reported output is good_credit, which maps to class 0. This identifies the result, but not why the fitted classifier selected it.
+
+================================================================================
+
+case_001_A1_P3_r01
+cannot_be_determined
+Notes: The reported prediction is good_credit, which maps to class 0. The fitted decision rule and the feature-level reasons for that output are not supplied.
+
+================================================================================
+
+case_001_A2_P1_r01
+cannot_be_determined
+Notes: The code assigns good_credit because the model's class-1 probability was below 0.5. The evidence does not show how the input features produced that probability.
+
+================================================================================
+
+case_001_A2_P2_r01
+cannot_be_determined
+Notes: The threshold rule explains the label procedurally: good_credit is class 0, so the class-1 probability was strictly below 0.5. The supplied information does not explain which features drove the model's output below that threshold.
+
+================================================================================
+
+case_001_A2_P3_r01
+cannot_be_determined
+Notes: The threshold rule assigns good_credit when the predicted probability of class 1 is strictly below 0.5. The evidence does not show how the original features led to that probability.
+
+================================================================================
+
+case_001_A3_P1_r01
+The fitted pipeline assigned this input to class 0 (good_credit).
+Notes: The pipeline standardizes the numerical inputs and one-hot encodes the categorical inputs, then adds the weighted transformed values to the intercept. Class 0 is selected when the resulting class-1 log-odds score is at or below zero. The label identifies which side of the threshold the score was on, but not which features drove the result.
+
+================================================================================
+
+case_001_A3_P2_r01
+The fitted pipeline assigned the input to the class-0 decision region, yielding good_credit.
+Notes: The pipeline standardizes numeric features and one-hot encodes categorical features, then applies a linear score with an intercept. The reported label identifies the decision region, but the fitted parameters are missing, so the score and the features that drove it cannot be determined.
+
+================================================================================
+
+case_001_A3_P3_r01
+The model classified the input as good_credit because its transformed-input score fell on the class-0 side of the decision rule.
+Notes: The pipeline standardizes numeric features and one-hot encodes categorical features, then applies a weighted sum plus an intercept. The supplied label identifies the outcome of that rule, but the missing fitted parameters prevent determining which features drove it.
+
+================================================================================
+
+case_001_A4_P1_r01
+The fitted model assigned class 1 a probability below 0.5, so the inference rule returned good_credit.
+Notes: Logistic regression adds the intercept and weighted transformed feature values to obtain a decision score, then applies the sigmoid to compute the class-1 probability. The reported label establishes that the probability was below the threshold, but it does not reveal which features drove the score below it.
+
+================================================================================
+
+case_001_A4_P2_r01
+cannot_be_determined
+Notes: The threshold rule explains the label: the classifier returned good_credit because its estimated probability of bad_credit was below 0.5. The supplied information does not show which features pushed the score below the threshold or by how much.
+
+================================================================================
+
+case_001_A4_P3_r01
+The fitted pipeline assigned class 1 a probability below 0.5, so the inference rule returned class 0 (good_credit).
+Notes: This explains the threshold decision. Which features pushed the score toward either class, and by how much, cannot be determined.
+
+================================================================================
+
+case_001_B1_P1_r01
+The classifier predicted good_credit because the final bad-credit log-odds were below zero.
+Notes: The feature contributions summed to approximately +1.1240, raising the score from the intercept of -1.9817 to -0.8578. Although amount and purpose pushed toward bad_credit, status provided the largest push toward good_credit, and the final class 1 probability of 0.2978 remained below the 0.5 threshold.
+
+================================================================================
+
+case_001_B1_P2_r01
+The classifier predicted good_credit because the final bad-credit log-odds score was below zero.
+Notes: The feature contributions summed to approximately +1.123963, raising the score from the intercept of −1.981744 to −0.857781. That corresponds to a bad-credit probability of about 0.297803, below the 0.5 threshold.
+
+================================================================================
+
+case_001_B1_P3_r01
+The classifier predicted good_credit because the original score was -0.857781, below the bad_credit threshold of 0.
+Notes: The feature contributions sum to +1.123963. They raise the score from the intercept of -1.981744, but not enough to reach the threshold. Among the strongest contributions, amount and purpose raise the score, while status lowers it.
+
+================================================================================
+
+case_001_B2_P1_r01
+The classifier predicted good_credit because the bad-credit probability was approximately 0.2978, below the 0.5 threshold.
+Notes: The feature contributions sum to +1.1239627886. That net push toward bad_credit did not offset the intercept of -1.9817439811, leaving the final log-odds below zero.
+
+================================================================================
+
+case_001_B2_P2_r01
+The classifier predicted good_credit because the bad-credit probability was 0.2978, below the 0.5 threshold.
+Notes: The feature contributions summed to +1.1240, which was not enough to offset the intercept of -1.9817. The resulting bad-credit log-odds were -0.8578.
+
+================================================================================
+
+case_001_B2_P3_r01
+The classifier predicted good_credit because the class-1 probability was below 0.5.
+Notes: The feature contributions sum to approximately +1.1239627886, which does not offset the intercept of −1.9817439811. The resulting log-odds of −0.8577811925 give a bad-credit probability of about 0.297803, consistent with the supplied prediction.
+
+================================================================================
+
+case_001_B3_P1_r01
+The classifier predicted good_credit because the final bad-credit log-odds were below zero, giving a class-1 probability below 0.5.
+Notes: The feature contributions raised the score by about 1.1240 from the intercept of -1.9817. Amount and purpose pushed toward bad_credit, while status pushed strongly toward good_credit. After adding all contributions, the score was still negative.
+
+================================================================================
+
+case_001_B3_P2_r01
+The classifier predicted good_credit because the class-1 log-odds were below zero, giving a bad_credit probability below 0.5.
+Notes: The feature contributions sum to about +1.123963, which raises the intercept of -1.981744 to -0.857781. Amount and purpose were the largest pushes toward bad_credit, while status was the largest push toward good_credit.
+
+================================================================================
+
+case_001_B3_P3_r01
+The classifier predicted good_credit because the original bad_credit probability was below 0.5.
+Notes: The feature contributions sum to approximately +1.12396279, raising the reference log-odds of -1.98174398 to -0.85778119. The score remains below the zero log-odds cutoff, which corresponds to a probability of 0.5.
+
+================================================================================
+
+case_001_C1_P1_r01
+cannot_be_determined
+Notes: The reported prediction is class 0, which maps to good_credit. The fitted decision rule and the instance-specific evidence behind that choice are not supplied.
+
+================================================================================
+
+case_001_C1_P2_r01
+cannot_be_determined
+Notes: The reported label maps to class 0 (good_credit). The fitted scoring function and class decision rule are not supplied, so the evidence does not explain why this input received that label.
+
+================================================================================
+
+case_001_C1_P3_r01
+cannot_be_determined
+Notes: The supplied prediction is good_credit, which maps to class 0. The fitted decision rule and instance-specific contributions are not supplied, so the reason for that prediction cannot be established.
+
+================================================================================
+
+case_001_C2_P1_r01
+The classifier predicted good_credit because the final bad-credit log-odds score was below zero, corresponding to a class-1 probability below 0.5.
+Notes: The feature contributions raised the score by about 1.123963 from the intercept of -1.981744. Although amount and purpose pushed toward bad_credit and status pushed toward good_credit, the combined contributions left the score at -0.857781.
+
+================================================================================
+
+case_001_C2_P2_r01
+The classifier predicted good_credit because the final bad_credit log-odds score was below 0, corresponding to a bad_credit probability below 0.5.
+Notes: The feature contributions raised the score by about 1.1240 from the intercept of -1.9817, but that increase was not enough to cross the threshold. Amount and purpose were the largest upward contributions, and status was the largest downward contribution.
+
+================================================================================
+
+case_001_C2_P3_r01
+The classifier predicted good_credit because the original bad-credit log-odds score was −0.857781, below the decision cutoff of zero.
+Notes: The feature contributions summed to about +1.123963. They raised the score from the intercept of −1.981744, but not enough to reach the cutoff. Amount and purpose were the strongest pushes toward bad_credit, while status was the strongest push toward good_credit.
+
+================================================================================
+
+case_001_C3_P1_r01
+The classifier predicted good_credit because the bad_credit probability was about 0.2978, below the 0.5 threshold.
+Notes: The feature contributions summed to +1.1240, which did not offset the −1.9817 intercept. The largest push toward good_credit came from status, while amount and purpose pushed toward bad_credit. The final log-odds remained negative.
+
+================================================================================
+
+case_001_C3_P2_r01
+The classifier predicted good_credit because the final bad-credit probability was 0.2978, below the 0.5 threshold.
+Notes: The feature contributions increased the score by 1.1239627886 overall. Although amount and purpose pushed toward bad_credit and status pushed toward good_credit, the net increase was not enough to offset the negative intercept. The final log-odds score was -0.8577811925.
+
+================================================================================
+
+case_001_C3_P3_r01
+The classifier predicted good_credit because the intercept plus all feature contributions gave a negative bad-credit log-odds score, below the decision threshold of zero.
+Notes: The feature contributions netted to +1.1239627886, which did not offset the intercept of -1.9817439811. The resulting bad-credit probability was about 0.2978, below the 0.5 cutoff.
+
+================================================================================
+
+case_001_D1_P1_r01
+cannot_be_determined
+Notes: The fitted classifier assigned class 0, which maps to good_credit. The label alone does not reveal the decision rule or which features drove the result.
+
+================================================================================
+
+case_001_D1_P2_r01
+cannot_be_determined
+Notes: The reported label is good_credit, which maps to class 0. The fitted decision rule and the instance-specific factors behind that label are not supplied.
+
+================================================================================
+
+case_001_D1_P3_r01
+cannot_be_determined
+Notes: The reported label is good_credit, which maps to class 0. The evidence does not show how the fitted classifier used this instance's feature values to assign that label.
+
+================================================================================
+
+case_001_D2_P1_r01
+cannot_be_determined
+Notes: The reported prediction is class 0 (good_credit). In the training data, status = 4 had a 12.1864% class-1 rate, below the overall 30.0000% rate. That is a training association, not evidence of how the fitted classifier used status or why it selected class 0 for this input.
+
+================================================================================
+
+case_001_D2_P2_r01
+cannot_be_determined
+Notes: The reported prediction is good_credit (class 0), but the fitted decision rule and its evaluation for this input are not supplied. Training-group label rates describe observed associations, not why this classifier predicted class 0.
+
+================================================================================
+
+case_001_D2_P3_r01
+cannot_be_determined
+Notes: The supplied prediction establishes that the classifier assigned class 0 (good_credit). It does not show how the fitted classifier reached that decision or which features drove it.

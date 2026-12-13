@@ -1,0 +1,2 @@
+case_id,repeat,same_returned_model,p3_model,p4_models,p3_accuracy,p4_accuracy,p3_total_tokens,p4_total_tokens,p3_elapsed_seconds,p4_elapsed_seconds
+case_002,1,True,gpt-6.2-sol,gpt-6.2-sol,1.0,1.0,3558,12263,18.649,44.272999999999996

@@ -1,0 +1,11 @@
+case_id,tree_id,leaf_id,leaf_score,path
+case_001,0,6,-0.393377513,"[{""node_id"": 0, ""feature_id"": ""left_weight"", ""threshold"": 3.0, ""next_node_id"": 2}, {""node_id"": 2, ""feature_id"": ""left_distance"", ""threshold"": 3.0, ""next_node_id"": 6}]"
+case_001,1,5,-0.139454097,"[{""node_id"": 0, ""feature_id"": ""right_distance"", ""threshold"": 3.0, ""next_node_id"": 2}, {""node_id"": 2, ""feature_id"": ""right_weight"", ""threshold"": 3.0, ""next_node_id"": 5}]"
+case_001,2,5,-0.320240706,"[{""node_id"": 0, ""feature_id"": ""left_weight"", ""threshold"": 3.0, ""next_node_id"": 2}, {""node_id"": 2, ""feature_id"": ""right_weight"", ""threshold"": 4.0, ""next_node_id"": 5}]"
+case_001,3,6,-0.104654089,"[{""node_id"": 0, ""feature_id"": ""right_distance"", ""threshold"": 3.0, ""next_node_id"": 2}, {""node_id"": 2, ""feature_id"": ""left_distance"", ""threshold"": 4.0, ""next_node_id"": 6}]"
+case_001,4,6,-0.0595001616,"[{""node_id"": 0, ""feature_id"": ""right_weight"", ""threshold"": 2.0, ""next_node_id"": 2}, {""node_id"": 2, ""feature_id"": ""left_distance"", ""threshold"": 3.0, ""next_node_id"": 6}]"
+case_001,5,6,-0.27731207,"[{""node_id"": 0, ""feature_id"": ""left_weight"", ""threshold"": 4.0, ""next_node_id"": 2}, {""node_id"": 2, ""feature_id"": ""left_distance"", ""threshold"": 2.0, ""next_node_id"": 6}]"
+case_001,6,4,-0.271719217,"[{""node_id"": 0, ""feature_id"": ""right_weight"", ""threshold"": 3.0, ""next_node_id"": 1}, {""node_id"": 1, ""feature_id"": ""left_weight"", ""threshold"": 2.0, ""next_node_id"": 4}]"
+case_001,7,6,0.233167127,"[{""node_id"": 0, ""feature_id"": ""right_distance"", ""threshold"": 4.0, ""next_node_id"": 2}, {""node_id"": 2, ""feature_id"": ""right_weight"", ""threshold"": 2.0, ""next_node_id"": 6}]"
+case_001,8,4,-0.186352879,"[{""node_id"": 0, ""feature_id"": ""right_weight"", ""threshold"": 4.0, ""next_node_id"": 1}, {""node_id"": 1, ""feature_id"": ""left_weight"", ""threshold"": 2.0, ""next_node_id"": 4}]"
+case_001,9,6,-0.25319916,"[{""node_id"": 0, ""feature_id"": ""left_distance"", ""threshold"": 4.0, ""next_node_id"": 2}, {""node_id"": 2, ""feature_id"": ""left_weight"", ""threshold"": 2.0, ""next_node_id"": 6}]"

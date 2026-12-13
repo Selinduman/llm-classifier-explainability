@@ -1,0 +1,5 @@
+case_id,term_id,feature_id,transformed_value,contribution
+case_001,left_weight__scaled,left_weight,0.7040398869607941,-1.7839659588785781
+case_001,left_distance__scaled,left_distance,1.430167001858035,-3.512015422522087
+case_001,right_weight__scaled,right_weight,-0.7367496281847719,-1.9339944417524795
+case_001,right_distance__scaled,right_distance,1.4373416355725226,3.6706891652684117

@@ -1,0 +1,2 @@
+case_id,prediction,p_bad,decision_score,intercept,top_features
+case_001,good_credit,0.2978031264873008,-0.8577811924983294,-1.98174398110312,amount|status|purpose

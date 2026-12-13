@@ -1,0 +1,111 @@
+TRAINING_CODE
+"""Training code used to fit the LR experiment model."""
+import joblib
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+
+def train(X_train,y_train,model_path):
+    model=Pipeline([('preprocessor',StandardScaler()),('classifier',LogisticRegression(C=1.0,solver='lbfgs',max_iter=2000,random_state=42))])
+    model.fit(X_train,y_train)
+    joblib.dump(model,model_path)
+    return model
+
+
+INFERENCE_CODE
+"""Inference code: no fitted parameters are embedded."""
+import joblib
+from dataset import LABELS
+THRESHOLD=0.5
+
+def load_model(path):
+    return joblib.load(path)
+
+def predict(model,X):
+    p=model.predict_proba(X)[:,list(model.classes_).index(1)]
+    return (p>=THRESHOLD).astype(int),p
+
+
+GLOBAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "global",
+  "model_type": "logistic_regression",
+  "representation": "linear_binary_logit",
+  "target_class": 1,
+  "payload": {
+    "input_feature_ids": [
+      "left_weight",
+      "left_distance",
+      "right_weight",
+      "right_distance"
+    ],
+    "class_mapping": {
+      "0": "left",
+      "1": "right"
+    },
+    "score_scale": "class_1_log_odds",
+    "intercept": 0.014283867668309037,
+    "attribution_reference": "zero transformed vector",
+    "decision_rule": {
+      "link": "sigmoid",
+      "threshold": 0.5
+    },
+    "terms": [
+      {
+        "feature_id": "left_weight",
+        "term_id": "left_weight__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 3.0074441687344913,
+          "scale": 1.4098005662011324
+        },
+        "coefficient": -2.5338989905523945
+      },
+      {
+        "feature_id": "left_distance",
+        "term_id": "left_distance__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 2.9801488833746896,
+          "scale": 1.412318361422948
+        },
+        "coefficient": -2.4556680569187863
+      },
+      {
+        "feature_id": "right_weight",
+        "term_id": "right_weight__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 3.0471464019851116,
+          "scale": 1.421305640241863
+        },
+        "coefficient": 2.6250361965129443
+      },
+      {
+        "feature_id": "right_distance",
+        "term_id": "right_distance__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 2.9751861042183623,
+          "scale": 1.4087213823560554
+        },
+        "coefficient": 2.553804241401733
+      }
+    ]
+  }
+}
+
+TASK
+Identify the classifier and describe fitted preprocessing, learned parameter types, decision function, reference score (intercept/base margin), probability transformation, threshold, positive class and score scale. No customer is supplied.
+
+Q1. Which classification algorithm does the trained classifier use?
+Treat prior outputs as unverified. Correct errors where evidence permits.
+
+EVIDENCE RULE
+
+Base every model-specific claim exclusively on the supplied information.
+General domain knowledge or knowledge about typical classifier behavior does not constitute evidence about this particular fitted classifier.
+If the supplied information is insufficient to support a model-specific answer, respond with "cannot_be_determined".
+
+Return only the fields in this stage JSON schema. No external tools or additional evidence.

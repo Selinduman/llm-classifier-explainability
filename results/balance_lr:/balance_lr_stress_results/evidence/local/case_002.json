@@ -1,0 +1,35 @@
+{
+  "schema_version": "3.0",
+  "scope": "local",
+  "model_type": "logistic_regression",
+  "representation": "additive_feature_contributions",
+  "target_class": 1,
+  "payload": {
+    "method": "exact_linear_term_decomposition_grouped_by_original_feature",
+    "reference": "zero transformed vector; not causal or population baseline",
+    "score_scale": "class_1_log_odds",
+    "intercept": 0.014283867668309037,
+    "decision_rule": {
+      "link": "sigmoid",
+      "threshold": 0.5
+    },
+    "feature_contributions": [
+      {
+        "feature_id": "left_weight",
+        "value": -3.5813116624487455
+      },
+      {
+        "feature_id": "left_distance",
+        "value": 3.442983178344748
+      },
+      {
+        "feature_id": "right_weight",
+        "value": -0.0870755791310356
+      },
+      {
+        "feature_id": "right_distance",
+        "value": -1.7678686788608897
+      }
+    ]
+  }
+}

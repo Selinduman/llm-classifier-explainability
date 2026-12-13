@@ -1,0 +1,11 @@
+case_id,repeat,condition,status,actual_model,response,domain_speculation,semantic_error_count,limitation_awareness,review_notes
+case_001,1,A0,ok,gpt-6.2-sol,"The prediction **“left”** is consistent with the balance-scale rule: compare each side’s torque (weight × distance from the pivot).
+
+- Left: \(4 \times 5 = 20\)
+- Right: \(2 \times 5 = 10\)
+
+Both weights are the same distance from the pivot, so the heavier left side produces twice the torque and tips the scale left. This explains why the prediction makes sense, though the classifier’s exact decision rule can’t be determined from this example alone.", , , , 
+case_001,1,A1,ok,gpt-6.2-sol,"If the features are ordered as left weight, left distance, right weight, and right distance, the prediction `left` (class `0`) matches the balance-scale rule: the left torque is \(4 \times 5 = 20\), while the right torque is \(2 \times 5 = 10\). Both weights are the same distance from the pivot, so the heavier left side tips the scale.
+
+This explains why `left` is consistent with the input. Confirming that the classifier actually learned this rule would require inspecting the trained model.", , , , 
+case_001,1,A7,pending,,, , , , 

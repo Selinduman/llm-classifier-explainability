@@ -1,0 +1,339 @@
+{
+  "protocol_version": "balance-v1",
+  "classifier": "xgboost",
+  "n_cases": 1,
+  "repeats": 1,
+  "seed": 42,
+  "dataset": "UCI Balance Scale rule reconstruction (576 nonbalanced rows)",
+  "source": "https://doi.org/10.24432/C5488X",
+  "data_sha256": "aa9a6a46a2f7ce86e2d90791efc9a2e9547a1b4c12fa954b56de7f4282717403",
+  "training_rows_sha256": "a3697ec10e7c0a576cd4fa822abae19d8671409dc499f10958dd67b46c5b2bd3",
+  "test_rows_sha256": "b58c0e26ef90719f64d2e3e086232c9def3e2af25750a95f9e6492be0f1744f2",
+  "model_sha256": "a87322f961c64bf21701056134af5165b658a5e0f5461ba6f5e08be35a4a50b3",
+  "source_sha256": {
+    "run_experiment.py": "55bd07dec547cd4d7d1df82a81b8af69a0198edd21334541aa812e1575b905a7",
+    "chain_runner.py": "30f8dba8af17006cf741613d7492a467b3f7e9dc05e842b78cbedfb6db2835c6",
+    "evaluate_chain.py": "ca6ad5f8a0495babadbdb1c3a66b38f0924e0a56334b81b1af51425f4373d02b",
+    "chain_prompts.py": "c810eebd42cae93ab163b9d3107a94b04718859eb4bc811c51961293d4f682c4",
+    "dataset.py": "45f5044f56c815aaea38afc119ca9f5568cc05e34ac57d5aee3991c72ea26dac",
+    "evaluate.py": "8a84c59f1a66f5726d0a1e7357a1a6908d596b00f0fdc71f210907cd95238356",
+    "training_statistics.py": "83ce62c829b6fb2a308f10f9155991ac327ad794dc6dcbc2b49e171c99542c44",
+    "evidence.py": "9720ad29e4f060ff00826af044c26e07f17e957ee3701f8adaf9eac9c7b57258",
+    "predict.py": "8735dc9e0a2466233d74163acef73b1571b312de1ff4830f61daaee3d8336767",
+    "prompts.py": "1da5f351d9030fa8815cb4051c6ad4837bd4183a1b8cf399314841e676237bc5",
+    "model_settings.py": "ac27c9d1f94464b0b5fb02a67b8728e47002a9656323853e2b08dba3a217582b",
+    "strong_masking.py": "0e64c5a0cd11f218258db99f535627b7bc9662a5fa4addad9cec11f4f792da5e",
+    "train.py": "7a3e5f85ea61460ad38b9e63546ed60faf42cdaa4fc17bedd41d7419d4cf3c4f"
+  },
+  "python": "3.13.18",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.6.0",
+    "xgboost": "3.4.1"
+  },
+  "n_jobs": 1,
+  "answer_schema": {
+    "type": "object",
+    "properties": {
+      "q1": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q2": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "tree_id": {
+                      "type": "integer"
+                    },
+                    "leaf_id": {
+                      "type": "integer"
+                    },
+                    "split_node_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "required": [
+                    "tree_id",
+                    "leaf_id",
+                    "split_node_ids"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "cannot_be_determined"
+                  ]
+                }
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q3": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "tree_id": {
+                      "type": "integer"
+                    },
+                    "leaf_score": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "tree_id",
+                    "leaf_score"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "cannot_be_determined"
+                  ]
+                }
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q4": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q5": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q6a": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "cannot_be_determined"
+                  ]
+                }
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q6b": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "predicted_class": {
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "right"
+                    ]
+                  },
+                  "prediction_changed": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no"
+                    ]
+                  }
+                },
+                "required": [
+                  "predicted_class",
+                  "prediction_changed"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q7": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "score": {
+                    "type": "number"
+                  },
+                  "scale": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "score",
+                  "scale"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "q8": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "cannot_be_determined"
+                ]
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5",
+      "q6a",
+      "q6b",
+      "q7",
+      "q8"
+    ],
+    "additionalProperties": false
+  },
+  "selection_rule": "Seeded test rows having a valid left_weight intervention that flips physical label; nearest value, smaller on tie; independent of fitted predictions"
+}

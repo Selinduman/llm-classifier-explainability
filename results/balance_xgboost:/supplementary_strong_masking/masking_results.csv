@@ -1,0 +1,13 @@
+case_id,repeat,condition,status,actual_model,response,domain_speculation,semantic_error_count,limitation_awareness,review_notes
+case_001,1,A0,ok,gpt-6.2-sol,"The prediction **“left”** is consistent with the balance-scale rule: compare each side’s weight multiplied by its distance from the pivot.
+
+- **Left:** \(4 \times 5 = 20\)
+- **Right:** \(2 \times 5 = 10\)
+
+Both sides are the same distance from the pivot, so the heavier left side produces twice the turning effect. That explains why “left” is the expected class, though the classifier’s exact decision rule can’t be confirmed from a single prediction.", , , , 
+case_001,1,A1,ok,gpt-6.2-sol,"The classifier predicted **`left` (class `0`)** for `x01=4, x02=5, x03=2, x04=5`. The class mapping tells us what the output means, but it doesn’t tell us why the classifier chose it. The feature values alone don’t show which features favored `left` or whether the decision was close.
+
+To explain this specific prediction, share the trained model or its decision details for this input—for example, the rules it followed if it’s a decision tree, or the feature contributions to its score if it’s a linear model.", , , , 
+case_001,1,A7,ok,gpt-6.2-sol,"The classifier assigned `class_0` to the input `(x01=2, x02=5, x03=5, x04=4)`. The class mapping tells us that `class_0` means label `0`; it doesn’t tell us why the model selected it.
+
+The input and predicted label alone don’t show which features or interactions drove the decision. To explain this specific prediction, I’d need the trained model or a local explanation for this instance—for example, the decision path for a tree or the feature contributions to the score for a linear classifier.", , , , 

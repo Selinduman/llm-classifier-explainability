@@ -1,0 +1,33 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "x01": 4,
+    "x02": 36,
+    "x03": 2,
+    "x04": 6,
+    "x05": 9055,
+    "x06": 5,
+    "x07": 3,
+    "x08": 2,
+    "x09": 3,
+    "x10": 1,
+    "x11": 4,
+    "x12": 4,
+    "x13": 35,
+    "x14": 3,
+    "x15": 3,
+    "x16": 1,
+    "x17": 2,
+    "x18": 1,
+    "x19": 2,
+    "x20": 2
+  },
+  "predicted_class": "good_credit",
+  "class_mapping": {
+    "0": "good_credit",
+    "1": "bad_credit"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.

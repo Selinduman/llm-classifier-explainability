@@ -1,0 +1,2 @@
+request_id,case_id,repeat,completed_stages,status,attempt_total_tokens,attempt_elapsed_seconds
+case_001_B3_P4_r01,case_001,1,0,incomplete,,0

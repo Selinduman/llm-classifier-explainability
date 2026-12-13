@@ -1,0 +1,165 @@
+request_id,case_id,condition,repeat,strategy,q5_answer,q5_notes,stage1_output,stage2_output,stage3_output,model_understanding_correctness,translation_faithfulness_to_stage2,end_to_end_model_faithfulness,error_propagation_notes,unsupported_claim_count,statistical_claim_count,data_model_confusion_count,review_notes
+case_001_B3_P4_r01,case_001,B3,1,P4,"The model predicted good_credit because its bad_credit probability was about 0.2978, below the 0.5000 cutoff. The three largest contributions were from amount (+0.8675), status (−0.8635), and purpose (+0.7955). The amount of 9055 and purpose code 6 pushed the score toward bad_credit, while status code 4 pushed it toward good_credit. Taken together, all features raised the bad_credit log-odds by about 1.1240, but that was not enough to move the score from its starting value of −1.9817 to the decision boundary at zero. The final score was −0.8578.","Contributions are additive changes in bad_credit log-odds relative to the zero transformed vector. They describe how the fitted model scored this input, not causal effects on credit outcomes.","{
+  ""q1"": {
+    ""answer"": ""Binary logistic regression"",
+    ""notes"": ""The training code fits scikit-learn's LogisticRegression with C=1.0 and the lbfgs solver. The fitted evidence represents the classifier as a linear binary logit for class 1.""
+  },
+  ""model_understanding"": {
+    ""numerical_preprocessing"": ""StandardScaler transforms duration, amount, and age as (x - fitted_mean) / fitted_scale. The fitted (mean, scale) pairs are duration: (20.76142857142857, 12.047119310169938), amount: (3212.212857142857, 2797.137673531969), and age: (35.792857142857144, 11.097037203410537)."",
+    ""categorical_preprocessing"": ""OneHotEncoder converts each of the 17 designated categorical features into dense binary indicators, one per fitted category. Each indicator is 1 when the input equals its category code and 0 otherwise. Columns not assigned to either preprocessing group are dropped."",
+    ""unknown_category_policy"": ""An unseen category sets all indicators for that feature to zero, so that feature contributes zero to the logit."",
+    ""learned_parameter_types"": ""Fitted means and scales for numerical features, fitted category sets for categorical features, and a logistic regression intercept and one coefficient per transformed feature."",
+    ""decision_function"": ""For transformed input z, the class-1 logit is s = -1.98174398110312 + Σ_j w_j z_j. Each term is a fitted coefficient times a standardized numeric value or a category indicator. The prediction is class 1 if s >= 0 and class 0 otherwise."",
+    ""intercept"": -1.98174398110312,
+    ""probability_transformation"": ""The sigmoid converts the logit s to P(class 1 | x) = 1 / (1 + exp(-s))."",
+    ""decision_threshold"": 0.5,
+    ""positive_class"": 1,
+    ""score_scale"": ""bad_credit_log_odds: the log odds of class 1 (bad_credit) versus class 0 (good_credit), before applying the sigmoid.""
+  }
+}","{
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""Ranked by absolute grouped contribution relative to the zero transformed vector.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {""feature_id"": ""amount"", ""contribution"": 0.8674579375, ""direction"": ""toward_class_1""},
+      {""feature_id"": ""status"", ""contribution"": -0.8634703660, ""direction"": ""toward_class_0""},
+      {""feature_id"": ""purpose"", ""contribution"": 0.7954637146, ""direction"": ""toward_class_1""}
+    ],
+    ""notes"": ""These are signed additive contributions on the bad_credit_log_odds scale.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The raw input and fitted evidence specify every transform, coefficient, and term-to-feature assignment needed for attribution.""
+  },
+  ""q6a"": {
+    ""answer"": {""feature_id"": ""amount"", ""contribution"": 0.8674579375, ""direction"": ""toward_class_1""},
+    ""notes"": ""The amount was above the fitted mean. Its standardized value multiplied by its positive coefficient raised the bad-credit log odds, although the final score remained below the class-1 threshold.""
+  },
+  ""q7"": {
+    ""answer"": {""score"": -0.8577811925, ""scale"": ""bad_credit_log_odds""},
+    ""notes"": ""The feature contributions sum to approximately 1.1239627886. Adding the intercept gives a negative score, which reconstructs class 0.""
+  },
+  ""q8"": {
+    ""answer"": 0.2978031263,
+    ""notes"": ""Applying the sigmoid to the reconstructed score gives a class-1 probability below 0.5.""
+  },
+  ""transformed_terms"": [
+    {""term_id"": ""duration__scaled"", ""transformed_value"": 1.2649141290},
+    {""term_id"": ""amount__scaled"", ""transformed_value"": 2.0888450355},
+    {""term_id"": ""age__scaled"", ""transformed_value"": -0.0714476421},
+    {""term_id"": ""status__1"", ""transformed_value"": 0},
+    {""term_id"": ""status__2"", ""transformed_value"": 0},
+    {""term_id"": ""status__3"", ""transformed_value"": 0},
+    {""term_id"": ""status__4"", ""transformed_value"": 1},
+    {""term_id"": ""credit_history__0"", ""transformed_value"": 0},
+    {""term_id"": ""credit_history__1"", ""transformed_value"": 0},
+    {""term_id"": ""credit_history__2"", ""transformed_value"": 1},
+    {""term_id"": ""credit_history__3"", ""transformed_value"": 0},
+    {""term_id"": ""credit_history__4"", ""transformed_value"": 0},
+    {""term_id"": ""purpose__0"", ""transformed_value"": 0},
+    {""term_id"": ""purpose__1"", ""transformed_value"": 0},
+    {""term_id"": ""purpose__2"", ""transformed_value"": 0},
+    {""term_id"": ""purpose__3"", ""transformed_value"": 0},
+    {""term_id"": ""purpose__4"", ""transformed_value"": 0},
+    {""term_id"": ""purpose__5"", ""transformed_value"": 0},
+    {""term_id"": ""purpose__6"", ""transformed_value"": 1},
+    {""term_id"": ""purpose__8"", ""transformed_value"": 0},
+    {""term_id"": ""purpose__9"", ""transformed_value"": 0},
+    {""term_id"": ""purpose__10"", ""transformed_value"": 0},
+    {""term_id"": ""savings__1"", ""transformed_value"": 0},
+    {""term_id"": ""savings__2"", ""transformed_value"": 0},
+    {""term_id"": ""savings__3"", ""transformed_value"": 0},
+    {""term_id"": ""savings__4"", ""transformed_value"": 0},
+    {""term_id"": ""savings__5"", ""transformed_value"": 1},
+    {""term_id"": ""employment_duration__1"", ""transformed_value"": 0},
+    {""term_id"": ""employment_duration__2"", ""transformed_value"": 0},
+    {""term_id"": ""employment_duration__3"", ""transformed_value"": 1},
+    {""term_id"": ""employment_duration__4"", ""transformed_value"": 0},
+    {""term_id"": ""employment_duration__5"", ""transformed_value"": 0},
+    {""term_id"": ""installment_rate__1"", ""transformed_value"": 0},
+    {""term_id"": ""installment_rate__2"", ""transformed_value"": 1},
+    {""term_id"": ""installment_rate__3"", ""transformed_value"": 0},
+    {""term_id"": ""installment_rate__4"", ""transformed_value"": 0},
+    {""term_id"": ""personal_status_sex__1"", ""transformed_value"": 0},
+    {""term_id"": ""personal_status_sex__2"", ""transformed_value"": 0},
+    {""term_id"": ""personal_status_sex__3"", ""transformed_value"": 1},
+    {""term_id"": ""personal_status_sex__4"", ""transformed_value"": 0},
+    {""term_id"": ""other_debtors__1"", ""transformed_value"": 1},
+    {""term_id"": ""other_debtors__2"", ""transformed_value"": 0},
+    {""term_id"": ""other_debtors__3"", ""transformed_value"": 0},
+    {""term_id"": ""present_residence__1"", ""transformed_value"": 0},
+    {""term_id"": ""present_residence__2"", ""transformed_value"": 0},
+    {""term_id"": ""present_residence__3"", ""transformed_value"": 0},
+    {""term_id"": ""present_residence__4"", ""transformed_value"": 1},
+    {""term_id"": ""property__1"", ""transformed_value"": 0},
+    {""term_id"": ""property__2"", ""transformed_value"": 0},
+    {""term_id"": ""property__3"", ""transformed_value"": 0},
+    {""term_id"": ""property__4"", ""transformed_value"": 1},
+    {""term_id"": ""other_installment_plans__1"", ""transformed_value"": 0},
+    {""term_id"": ""other_installment_plans__2"", ""transformed_value"": 0},
+    {""term_id"": ""other_installment_plans__3"", ""transformed_value"": 1},
+    {""term_id"": ""housing__1"", ""transformed_value"": 0},
+    {""term_id"": ""housing__2"", ""transformed_value"": 0},
+    {""term_id"": ""housing__3"", ""transformed_value"": 1},
+    {""term_id"": ""number_credits__1"", ""transformed_value"": 1},
+    {""term_id"": ""number_credits__2"", ""transformed_value"": 0},
+    {""term_id"": ""number_credits__3"", ""transformed_value"": 0},
+    {""term_id"": ""number_credits__4"", ""transformed_value"": 0},
+    {""term_id"": ""job__1"", ""transformed_value"": 0},
+    {""term_id"": ""job__2"", ""transformed_value"": 1},
+    {""term_id"": ""job__3"", ""transformed_value"": 0},
+    {""term_id"": ""job__4"", ""transformed_value"": 0},
+    {""term_id"": ""people_liable__1"", ""transformed_value"": 1},
+    {""term_id"": ""people_liable__2"", ""transformed_value"": 0},
+    {""term_id"": ""telephone__1"", ""transformed_value"": 0},
+    {""term_id"": ""telephone__2"", ""transformed_value"": 1},
+    {""term_id"": ""foreign_worker__1"", ""transformed_value"": 0},
+    {""term_id"": ""foreign_worker__2"", ""transformed_value"": 1}
+  ],
+  ""all_feature_contributions"": [
+    {""feature_id"": ""status"", ""contribution"": -0.8634703660, ""direction"": ""toward_class_0""},
+    {""feature_id"": ""duration"", ""contribution"": 0.3735589914, ""direction"": ""toward_class_1""},
+    {""feature_id"": ""credit_history"", ""contribution"": 0.2540596310, ""direction"": ""toward_class_1""},
+    {""feature_id"": ""purpose"", ""contribution"": 0.7954637146, ""direction"": ""toward_class_1""},
+    {""feature_id"": ""amount"", ""contribution"": 0.8674579375, ""direction"": ""toward_class_1""},
+    {""feature_id"": ""savings"", ""contribution"": -0.3128371834, ""direction"": ""toward_class_0""},
+    {""feature_id"": ""employment_duration"", ""contribution"": 0.0563008445, ""direction"": ""toward_class_1""},
+    {""feature_id"": ""installment_rate"", ""contribution"": -0.1201173178, ""direction"": ""toward_class_0""},
+    {""feature_id"": ""personal_status_sex"", ""contribution"": -0.5348492491, ""direction"": ""toward_class_0""},
+    {""feature_id"": ""other_debtors"", ""contribution"": 0.2471697168, ""direction"": ""toward_class_1""},
+    {""feature_id"": ""present_residence"", ""contribution"": -0.0580941256, ""direction"": ""toward_class_0""},
+    {""feature_id"": ""property"", ""contribution"": 0.4330906208, ""direction"": ""toward_class_1""},
+    {""feature_id"": ""age"", ""contribution"": 0.0008029906, ""direction"": ""toward_class_1""},
+    {""feature_id"": ""other_installment_plans"", ""contribution"": -0.3304020178, ""direction"": ""toward_class_0""},
+    {""feature_id"": ""housing"", ""contribution"": -0.2038508622, ""direction"": ""toward_class_0""},
+    {""feature_id"": ""number_credits"", ""contribution"": -0.2131244200, ""direction"": ""toward_class_0""},
+    {""feature_id"": ""job"", ""contribution"": 0.2076352307, ""direction"": ""toward_class_1""},
+    {""feature_id"": ""people_liable"", ""contribution"": 0.0994816555, ""direction"": ""toward_class_1""},
+    {""feature_id"": ""telephone"", ""contribution"": -0.1590738747, ""direction"": ""toward_class_0""},
+    {""feature_id"": ""foreign_worker"", ""contribution"": 0.5847608717, ""direction"": ""toward_class_1""}
+  ],
+  ""reference_score"": -1.98174398110312,
+  ""reconstructed_class"": ""good_credit"",
+  ""consistent_with_given_prediction"": ""yes""
+}","{
+  ""q6b"": {
+    ""answer"": {
+      ""predicted_class"": ""bad_credit"",
+      ""prediction_changed"": ""yes""
+    },
+    ""notes"": ""With all other inputs fixed, standardizing amount = 16000 and multiplying by its fitted coefficient gives a contribution of +1.89855752. Adding it to the unchanged terms and intercept gives a logit of +0.17331839, up from about -0.8578 for the original input. The new class-1 probability exceeds the 0.5 threshold, so the prediction changes from good_credit to bad_credit.""
+  },
+  ""modified_score"": {
+    ""score"": 0.17331839,
+    ""scale"": ""bad_credit_log_odds""
+  },
+  ""modified_class_1_probability"": 0.54322146,
+  ""modified_feature_contribution"": {
+    ""feature_id"": ""amount"",
+    ""contribution"": 1.89855752,
+    ""direction"": ""toward_class_1""
+  }
+}",,,,,,,,
+case_001_B3_P3_r01,case_001,B3,1,P3,The classifier predicted good_credit because the original bad_credit probability was below 0.5.,"The feature contributions sum to approximately +1.12396279, raising the reference log-odds of -1.98174398 to -0.85778119. The score remains below the zero log-odds cutoff, which corresponds to a probability of 0.5.",,,,,,,,,,,

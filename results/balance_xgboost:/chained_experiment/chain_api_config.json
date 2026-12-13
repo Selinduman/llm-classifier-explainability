@@ -1,0 +1,9 @@
+{
+  "model": "gpt-6.2-sol",
+  "max_output_tokens": 8000,
+  "store": false,
+  "openai_sdk": "2.54.0",
+  "temperature": "provider_default",
+  "reasoning_effort": "provider_default",
+  "tools": []
+}

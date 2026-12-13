@@ -1,0 +1,2 @@
+case_id,feature_id,original_value,modified_value,prediction,prediction_changed,decision_score,probability,physical_label
+case_001,left_weight,4,1,right,True,1.8470343204940785,0.8637785220798158,R

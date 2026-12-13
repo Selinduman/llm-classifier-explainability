@@ -1,0 +1,33 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "x01": 2,
+    "x02": 5,
+    "x03": 3,
+    "x04": 9055,
+    "x05": 1,
+    "x06": 3,
+    "x07": 1,
+    "x08": 2,
+    "x09": 3,
+    "x10": 35,
+    "x11": 1,
+    "x12": 4,
+    "x13": 36,
+    "x14": 4,
+    "x15": 2,
+    "x16": 2,
+    "x17": 2,
+    "x18": 3,
+    "x19": 4,
+    "x20": 6
+  },
+  "predicted_class": "class_0",
+  "class_mapping": {
+    "0": "class_0",
+    "1": "class_1"
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.

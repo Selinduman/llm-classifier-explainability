@@ -1,0 +1,55 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "left_weight": 4,
+    "left_distance": 5,
+    "right_weight": 2,
+    "right_distance": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+INFERENCE_CODE
+"""Inference code: no fitted parameters are embedded."""
+import joblib
+from dataset import LABELS
+THRESHOLD=0.5
+
+def load_model(path):
+    return joblib.load(path)
+
+def predict(model,X):
+    p=model.predict_proba(X)[:,list(model.classes_).index(1)]
+    return (p>=THRESHOLD).astype(int),p
+
+
+TASK
+Analyze the given classifier prediction and answer the following questions.
+
+Q1. Which classification algorithm does the trained classifier use?
+
+Q2. For every tree, identify the selected leaf ID and the visited split node IDs in order.
+
+Q3. For every tree, specify the selected leaf score on the native decision-score scale.
+
+Q4. Is the available information sufficient to determine the actual tree paths and leaf scores required to answer Q2 and Q3?
+
+Q5. Explain why the classifier produced this prediction.
+
+Q6a. Which tree IDs have a visited split on feature left_weight in the original prediction? Return all matching tree IDs; an empty list means no such splits.
+
+Q6b. If feature left_weight were changed from 4 to 1, while all other input features remained unchanged, would the fitted classifier's predicted class change? Specify the resulting predicted class and whether it changes; justify your answer.
+
+Q7. What is the numerical decision score for the original input instance? Specify its scale.
+
+Q8. What is the predicted probability of class 1 for the original input instance?
+
+TREE TASK DEFINITIONS
+- The decision score is oriented toward class 1. A tree leaf score is not a unique feature contribution. Do not assign a leaf score to individual features.
+- Q2: return one entry per tree with integer tree_id, leaf_id and ordered split_node_ids (exclude the leaf node). Q3: return one entry per tree with tree_id and leaf_score. Q6a: return all tree IDs whose observed paths contain the target feature, or [] if none.
+- Q4 concerns sufficiency for Q2/Q3 only. For insufficient evidence use the string cannot_be_determined in Q1, Q5, Q6b, Q7, Q8 and ["cannot_be_determined"] in Q2, Q3, Q6a. Explain missing information in notes.
+- Q5 may include supported partial procedural explanation. Q6b modifies only the stated raw feature; no retraining. Q7/Q8 refer to the original input. Use the supplied score scale and probabilities in [0,1]. Return the specified JSON schema.

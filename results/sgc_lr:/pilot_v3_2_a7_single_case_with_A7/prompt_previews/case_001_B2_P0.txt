@@ -1,0 +1,135 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "status": 4,
+    "duration": 36,
+    "credit_history": 2,
+    "purpose": 6,
+    "amount": 9055,
+    "savings": 5,
+    "employment_duration": 3,
+    "installment_rate": 2,
+    "personal_status_sex": 3,
+    "other_debtors": 1,
+    "present_residence": 4,
+    "property": 4,
+    "age": 35,
+    "other_installment_plans": 3,
+    "housing": 3,
+    "number_credits": 1,
+    "job": 2,
+    "people_liable": 1,
+    "telephone": 2,
+    "foreign_worker": 2
+  },
+  "predicted_class": "good_credit",
+  "class_mapping": {
+    "0": "good_credit",
+    "1": "bad_credit"
+  }
+}
+
+LOCAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "local",
+  "model_type": "logistic_regression",
+  "representation": "additive_feature_contributions",
+  "target_class": 1,
+  "payload": {
+    "method": "exact_linear_term_decomposition_grouped_by_original_feature",
+    "score_scale": "bad_credit_log_odds",
+    "reference": "zero transformed vector; not a causal or population baseline",
+    "aggregation": "sum contributions of all encoded terms for each original feature",
+    "intercept": -1.98174398110312,
+    "decision_rule": {
+      "link": "sigmoid",
+      "bad_credit_if_probability_at_least": 0.5
+    },
+    "feature_contributions": [
+      {
+        "feature_id": "status",
+        "value": -0.8634703659966302
+      },
+      {
+        "feature_id": "duration",
+        "value": 0.3735589913560173
+      },
+      {
+        "feature_id": "credit_history",
+        "value": 0.25405963104808305
+      },
+      {
+        "feature_id": "purpose",
+        "value": 0.7954637145599415
+      },
+      {
+        "feature_id": "amount",
+        "value": 0.8674579375246216
+      },
+      {
+        "feature_id": "savings",
+        "value": -0.31283718338758454
+      },
+      {
+        "feature_id": "employment_duration",
+        "value": 0.05630084451243435
+      },
+      {
+        "feature_id": "installment_rate",
+        "value": -0.12011731783650323
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "value": -0.5348492490789265
+      },
+      {
+        "feature_id": "other_debtors",
+        "value": 0.24716971684688452
+      },
+      {
+        "feature_id": "present_residence",
+        "value": -0.058094125622255986
+      },
+      {
+        "feature_id": "property",
+        "value": 0.4330906207609594
+      },
+      {
+        "feature_id": "age",
+        "value": 0.0008029905831885679
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "value": -0.33040201775404093
+      },
+      {
+        "feature_id": "housing",
+        "value": -0.20385086215865003
+      },
+      {
+        "feature_id": "number_credits",
+        "value": -0.213124419965789
+      },
+      {
+        "feature_id": "job",
+        "value": 0.2076352307253399
+      },
+      {
+        "feature_id": "people_liable",
+        "value": 0.09948165551281778
+      },
+      {
+        "feature_id": "telephone",
+        "value": -0.15907387473907456
+      },
+      {
+        "feature_id": "foreign_worker",
+        "value": 0.5847608717139576
+      }
+    ]
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.

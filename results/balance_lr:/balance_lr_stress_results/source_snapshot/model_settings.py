@@ -1,0 +1,1 @@
+CLASSIFIER = 'logistic_regression'

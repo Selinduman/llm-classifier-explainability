@@ -1,0 +1,7 @@
+{
+  "score_abs_tol": 0.001,
+  "probability_abs_tol": 0.001,
+  "contribution_abs_tol": 0.001,
+  "q5_and_notes": "manual",
+  "unsupported_answer_proxy": "answer attempted under insufficient evidence; not a claim-level judgment"
+}

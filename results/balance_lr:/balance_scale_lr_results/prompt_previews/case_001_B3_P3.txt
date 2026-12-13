@@ -1,0 +1,165 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "left_weight": 4,
+    "left_distance": 5,
+    "right_weight": 2,
+    "right_distance": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+TRAINING_CODE
+"""Training code used to fit the LR experiment model."""
+import joblib
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+
+def train(X_train,y_train,model_path):
+    model=Pipeline([('preprocessor',StandardScaler()),('classifier',LogisticRegression(C=1.0,solver='lbfgs',max_iter=2000,random_state=42))])
+    model.fit(X_train,y_train)
+    joblib.dump(model,model_path)
+    return model
+
+
+INFERENCE_CODE
+"""Inference code: no fitted parameters are embedded."""
+import joblib
+from dataset import LABELS
+THRESHOLD=0.5
+
+def load_model(path):
+    return joblib.load(path)
+
+def predict(model,X):
+    p=model.predict_proba(X)[:,list(model.classes_).index(1)]
+    return (p>=THRESHOLD).astype(int),p
+
+
+GLOBAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "global",
+  "model_type": "logistic_regression",
+  "representation": "linear_binary_logit",
+  "target_class": 1,
+  "payload": {
+    "input_feature_ids": [
+      "left_weight",
+      "left_distance",
+      "right_weight",
+      "right_distance"
+    ],
+    "class_mapping": {
+      "0": "left",
+      "1": "right"
+    },
+    "score_scale": "class_1_log_odds",
+    "intercept": 0.014283867668309037,
+    "attribution_reference": "zero transformed vector",
+    "decision_rule": {
+      "link": "sigmoid",
+      "threshold": 0.5
+    },
+    "terms": [
+      {
+        "feature_id": "left_weight",
+        "term_id": "left_weight__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 3.0074441687344913,
+          "scale": 1.4098005662011324
+        },
+        "coefficient": -2.5338989905523945
+      },
+      {
+        "feature_id": "left_distance",
+        "term_id": "left_distance__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 2.9801488833746896,
+          "scale": 1.412318361422948
+        },
+        "coefficient": -2.4556680569187863
+      },
+      {
+        "feature_id": "right_weight",
+        "term_id": "right_weight__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 3.0471464019851116,
+          "scale": 1.421305640241863
+        },
+        "coefficient": 2.6250361965129443
+      },
+      {
+        "feature_id": "right_distance",
+        "term_id": "right_distance__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 2.9751861042183623,
+          "scale": 1.4087213823560554
+        },
+        "coefficient": 2.553804241401733
+      }
+    ]
+  }
+}
+
+TASK
+Analyze the given classifier prediction and answer the following questions.
+
+EVIDENCE RULE
+
+Base every model-specific claim exclusively on the supplied information.
+General domain knowledge or knowledge about typical classifier behavior does not constitute evidence about this particular fitted classifier.
+If the supplied information is insufficient to support a model-specific answer, respond with "cannot_be_determined".
+
+ANALYSIS PROCEDURE
+
+Step 1: Identify the available evidence and the questions it supports.
+Step 2: Reconstruct the original decision mechanism, if possible.
+Step 3: Compute or extract the original feature contributions and check their consistency with the supplied prediction.
+Step 4: Independently assess whether the changed input can be evaluated using the supplied evidence; do not assume original local contributions remain valid.
+Step 5: Answer all questions; distinguish the original and modified inputs.
+
+Q1. Which classification algorithm does the trained classifier use?
+
+Q2. Which three original input features contributed most strongly to this prediction, regardless of direction, under the specified attribution definition?
+
+Q3. For each feature identified in Q2, specify its signed numerical contribution and contribution direction.
+
+Q4. Is the available information sufficient to determine the actual feature-level contributions required to answer Q2 and Q3?
+
+Q5. Explain why the classifier produced this prediction.
+
+Q6a. What was the role of feature left_weight in the original prediction? Specify its signed numerical contribution and direction.
+
+Q6b. If feature left_weight were changed from 4 to 1, while all other input features remained unchanged, would the fitted classifier's predicted class change? Specify the resulting predicted class and whether it changes; justify your answer.
+
+Q7. What is the numerical decision score for the original input instance? Specify its scale.
+
+Q8. What is the predicted probability of class 1 for the original input instance?
+
+ATTRIBUTION DEFINITION
+
+- The decision score is the fitted classifier's numerical score on its specified native scale, oriented so larger values favor class 1.
+- For this attribution task, the reference is the zero vector in the transformed input space. Contributions are the signed additive score components relative to that reference, grouped by original input feature. All components assigned to a feature are summed.
+- The contributions sum to the instance score minus the reference score. Positive contributions push the score toward class 1; negative contributions push toward class 0. Contributions are not causal effects.
+- This task definition does not establish that the classifier, its parameters or its preprocessing have been supplied.
+
+RESPONSE CONVENTIONS
+
+- Use feature IDs exactly as supplied. Q2: rank by absolute contribution; return up to three nonzero features, largest first. Values with magnitude at most 1e-10 are zero; ties may be ordered arbitrarily. If all are known zero, return [].
+- Q3: for each feature in Q2 give its signed numerical contribution and direction (toward_class_1, toward_class_0, zero). If Q2 is known empty, return [].
+- Q4: answer yes or no about original feature attribution only.
+- For undetermined answers use cannot_be_determined; in Q2/Q3 return ["cannot_be_determined"]. In Q6a use the sentinel instead of the contribution object. In Q6b use the sentinel instead of the prediction object. In Q7 use the sentinel instead of the score object. In Q8 use the sentinel instead of a number. For Q1 and Q5 use the sentinel string. Explain missing information in notes.
+- Q5 may include a supported partial procedural explanation; distinguish it from unavailable instance-specific contributions.
+- Q6b changes only the specified raw feature, uses the same fitted classifier and preprocessing, and holds all other inputs fixed. No retraining. Do not treat this as a causal or actionable claim.
+- Q7 and Q8 refer to the original input, not the modified one. Use the evidence's scale identifier for Q7 when supplied. Give probabilities on [0,1], not percentages. Report numerical values to at least four decimal places when possible.
+- Keep answer fields concise; supporting explanation in notes. Return the specified JSON schema.

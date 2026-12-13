@@ -1,0 +1,87 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "left_weight": 4,
+    "left_distance": 5,
+    "right_weight": 2,
+    "right_distance": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+GLOBAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "global",
+  "model_type": "logistic_regression",
+  "representation": "linear_binary_logit",
+  "target_class": 1,
+  "payload": {
+    "input_feature_ids": [
+      "left_weight",
+      "left_distance",
+      "right_weight",
+      "right_distance"
+    ],
+    "class_mapping": {
+      "0": "left",
+      "1": "right"
+    },
+    "score_scale": "class_1_log_odds",
+    "intercept": 0.014283867668309037,
+    "attribution_reference": "zero transformed vector",
+    "decision_rule": {
+      "link": "sigmoid",
+      "threshold": 0.5
+    },
+    "terms": [
+      {
+        "feature_id": "left_weight",
+        "term_id": "left_weight__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 3.0074441687344913,
+          "scale": 1.4098005662011324
+        },
+        "coefficient": -2.5338989905523945
+      },
+      {
+        "feature_id": "left_distance",
+        "term_id": "left_distance__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 2.9801488833746896,
+          "scale": 1.412318361422948
+        },
+        "coefficient": -2.4556680569187863
+      },
+      {
+        "feature_id": "right_weight",
+        "term_id": "right_weight__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 3.0471464019851116,
+          "scale": 1.421305640241863
+        },
+        "coefficient": 2.6250361965129443
+      },
+      {
+        "feature_id": "right_distance",
+        "term_id": "right_distance__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 2.9751861042183623,
+          "scale": 1.4087213823560554
+        },
+        "coefficient": 2.553804241401733
+      }
+    ]
+  }
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.

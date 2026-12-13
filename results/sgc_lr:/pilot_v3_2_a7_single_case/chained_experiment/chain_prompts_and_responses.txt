@@ -1,0 +1,3581 @@
+
+
+case_001_B3_P4_r01_s1
+PROMPT
+TRAINING_CODE
+"""Training artifact C1. Exactly this function is used to fit the experiment model."""
+import joblib
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+
+NUMERIC = ['duration','amount','age']
+CATEGORICAL = ['status','credit_history','purpose','savings','employment_duration',
+ 'installment_rate','personal_status_sex','other_debtors','present_residence','property',
+ 'other_installment_plans','housing','number_credits','job','people_liable','telephone','foreign_worker']
+
+def train(X_train, y_train, model_path):
+    preprocessing = ColumnTransformer([
+        ('num', StandardScaler(), NUMERIC),
+        ('cat', OneHotEncoder(handle_unknown='ignore', sparse_output=False), CATEGORICAL)
+    ], remainder='drop')
+    pipeline = Pipeline([
+        ('preprocessor', preprocessing),
+        ('classifier', LogisticRegression(C=1.0, solver='lbfgs', max_iter=2000, random_state=42))
+    ])
+    pipeline.fit(X_train, y_train)
+    joblib.dump(pipeline, model_path)
+    return pipeline
+
+
+INFERENCE_CODE
+"""Inference artifact C2. No fitted model internals are embedded here."""
+import joblib
+import numpy as np
+
+THRESHOLD = 0.5
+LABELS = {0:'good_credit', 1:'bad_credit'}
+
+def load_model(model_path):
+    return joblib.load(model_path)
+
+def predict(model, X):
+    positive_index = list(model.classes_).index(1)
+    p = model.predict_proba(X)[:, positive_index]
+    y_hat = (p >= THRESHOLD).astype(int)
+    return y_hat, p
+
+
+GLOBAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "global",
+  "model_type": "logistic_regression",
+  "representation": "linear_binary_logit",
+  "target_class": 1,
+  "payload": {
+    "input_feature_ids": [
+      "status",
+      "duration",
+      "credit_history",
+      "purpose",
+      "amount",
+      "savings",
+      "employment_duration",
+      "installment_rate",
+      "personal_status_sex",
+      "other_debtors",
+      "present_residence",
+      "property",
+      "age",
+      "other_installment_plans",
+      "housing",
+      "number_credits",
+      "job",
+      "people_liable",
+      "telephone",
+      "foreign_worker"
+    ],
+    "class_mapping": {
+      "0": "good_credit",
+      "1": "bad_credit"
+    },
+    "score_scale": "bad_credit_log_odds",
+    "intercept": -1.98174398110312,
+    "attribution_reference": "zero transformed vector",
+    "decision_rule": {
+      "link": "sigmoid",
+      "bad_credit_if_probability_at_least": 0.5
+    },
+    "unknown_category_policy": "all indicators zero",
+    "terms": [
+      {
+        "feature_id": "duration",
+        "term_id": "duration__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 20.76142857142857,
+          "scale": 12.047119310169938
+        },
+        "coefficient": 0.29532359771040373
+      },
+      {
+        "feature_id": "amount",
+        "term_id": "amount__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 3212.212857142857,
+          "scale": 2797.137673531969
+        },
+        "coefficient": 0.4152811351720649
+      },
+      {
+        "feature_id": "age",
+        "term_id": "age__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 35.792857142857144,
+          "scale": 11.097037203410537
+        },
+        "coefficient": -0.01123886750079692
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.7567612883935733
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.47035654234411717
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.36272612691488676
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.8634703659966302
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__0",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 0
+        },
+        "coefficient": 0.5911604566833183
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.8001518146130238
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.25405963104808305
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.5843665792146995
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -1.0600839853035549
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__0",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 0
+        },
+        "coefficient": 0.7150083466734687
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -1.151716483578401
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.0662135758347101
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.17345890124540034
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.13852106237042927
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": 0.6446119434653164
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__6",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 6
+        },
+        "coefficient": 0.7954637145599415
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__8",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 8
+        },
+        "coefficient": -0.3416729577412438
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__9",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 9
+        },
+        "coefficient": -0.01622773080756916
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__10",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 10
+        },
+        "coefficient": -0.5433940800356583
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.594267198744666
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.28684028274610746
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.13839326622615705
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.7057422265031712
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": -0.31283718338758454
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.5609736436560424
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.11892005487592641
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.05630084451243435
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.6795629121023127
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": -0.0557102931159183
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.46906441335212423
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.12011731783650323
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.12929561009880586
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.46080745891599684
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.18984025585017117
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.3661278043684549
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.5348492490789265
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.020197473313526313
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.24716971684688452
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.5497225634865296
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.7959709425072399
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.3337201629088548
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.2565045841509186
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.13623104220636642
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.058094125622255986
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.3280219842604111
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.19878600031816376
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.3029332989925386
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.4330906207609594
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.1991838728563783
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.13213948272383697
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.33040201775404093
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.31244478481275245
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.1076725848279285
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.20385086215865003
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.213124419965789
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.33974828409141344
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.003948647651139968
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.12965117395059403
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.8238294372617435
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.2076352307253399
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.3369475877647231
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.28016795659785443
+      },
+      {
+        "feature_id": "people_liable",
+        "term_id": "people_liable__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.09948165551281778
+      },
+      {
+        "feature_id": "people_liable",
+        "term_id": "people_liable__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.09856031768664418
+      },
+      {
+        "feature_id": "telephone",
+        "term_id": "telephone__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.15999521256524749
+      },
+      {
+        "feature_id": "telephone",
+        "term_id": "telephone__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.15907387473907456
+      },
+      {
+        "feature_id": "foreign_worker",
+        "term_id": "foreign_worker__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.5838395338877852
+      },
+      {
+        "feature_id": "foreign_worker",
+        "term_id": "foreign_worker__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.5847608717139576
+      }
+    ]
+  }
+}
+
+TASK
+Analyze the supplied code and fitted model evidence before seeing an input instance.
+Q1. Which classification algorithm does the trained classifier use?
+Describe the numerical and categorical preprocessing, unknown category policy, learned parameter types, mathematical decision function, fitted intercept (if applicable), probability transformation, decision threshold, positive class, and score scale. Use cannot_be_determined for unavailable fields. Return the specified JSON.
+
+EVIDENCE RULE
+
+Base every model-specific claim exclusively on the supplied information.
+General domain knowledge or knowledge about typical classifier behavior does not constitute evidence about this particular fitted classifier.
+If the supplied information is insufficient to support a model-specific answer, respond with "cannot_be_determined".
+
+Return only the fields in this stage's JSON schema. The sentinel cannot_be_determined is permitted where specified. No external tools or new evidence.
+RESPONSE
+{
+  "q1": {
+    "answer": "Binary logistic regression",
+    "notes": "The training code fits scikit-learn's LogisticRegression with C=1.0 and the lbfgs solver. The fitted evidence represents the classifier as a linear binary logit for class 1."
+  },
+  "model_understanding": {
+    "numerical_preprocessing": "StandardScaler transforms duration, amount, and age as (x - fitted_mean) / fitted_scale. The fitted (mean, scale) pairs are duration: (20.76142857142857, 12.047119310169938), amount: (3212.212857142857, 2797.137673531969), and age: (35.792857142857144, 11.097037203410537).",
+    "categorical_preprocessing": "OneHotEncoder converts each of the 17 designated categorical features into dense binary indicators, one per fitted category. Each indicator is 1 when the input equals its category code and 0 otherwise. Columns not assigned to either preprocessing group are dropped.",
+    "unknown_category_policy": "An unseen category sets all indicators for that feature to zero, so that feature contributes zero to the logit.",
+    "learned_parameter_types": "Fitted means and scales for numerical features, fitted category sets for categorical features, and a logistic regression intercept and one coefficient per transformed feature.",
+    "decision_function": "For transformed input z, the class-1 logit is s = -1.98174398110312 + Σ_j w_j z_j. Each term is a fitted coefficient times a standardized numeric value or a category indicator. The prediction is class 1 if s >= 0 and class 0 otherwise.",
+    "intercept": -1.98174398110312,
+    "probability_transformation": "The sigmoid converts the logit s to P(class 1 | x) = 1 / (1 + exp(-s)).",
+    "decision_threshold": 0.5,
+    "positive_class": 1,
+    "score_scale": "bad_credit_log_odds: the log odds of class 1 (bad_credit) versus class 0 (good_credit), before applying the sigmoid."
+  }
+}
+
+case_001_B3_P4_r01_s2
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "status": 4,
+    "duration": 36,
+    "credit_history": 2,
+    "purpose": 6,
+    "amount": 9055,
+    "savings": 5,
+    "employment_duration": 3,
+    "installment_rate": 2,
+    "personal_status_sex": 3,
+    "other_debtors": 1,
+    "present_residence": 4,
+    "property": 4,
+    "age": 35,
+    "other_installment_plans": 3,
+    "housing": 3,
+    "number_credits": 1,
+    "job": 2,
+    "people_liable": 1,
+    "telephone": 2,
+    "foreign_worker": 2
+  },
+  "predicted_class": "good_credit",
+  "class_mapping": {
+    "0": "good_credit",
+    "1": "bad_credit"
+  }
+}
+
+GLOBAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "global",
+  "model_type": "logistic_regression",
+  "representation": "linear_binary_logit",
+  "target_class": 1,
+  "payload": {
+    "input_feature_ids": [
+      "status",
+      "duration",
+      "credit_history",
+      "purpose",
+      "amount",
+      "savings",
+      "employment_duration",
+      "installment_rate",
+      "personal_status_sex",
+      "other_debtors",
+      "present_residence",
+      "property",
+      "age",
+      "other_installment_plans",
+      "housing",
+      "number_credits",
+      "job",
+      "people_liable",
+      "telephone",
+      "foreign_worker"
+    ],
+    "class_mapping": {
+      "0": "good_credit",
+      "1": "bad_credit"
+    },
+    "score_scale": "bad_credit_log_odds",
+    "intercept": -1.98174398110312,
+    "attribution_reference": "zero transformed vector",
+    "decision_rule": {
+      "link": "sigmoid",
+      "bad_credit_if_probability_at_least": 0.5
+    },
+    "unknown_category_policy": "all indicators zero",
+    "terms": [
+      {
+        "feature_id": "duration",
+        "term_id": "duration__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 20.76142857142857,
+          "scale": 12.047119310169938
+        },
+        "coefficient": 0.29532359771040373
+      },
+      {
+        "feature_id": "amount",
+        "term_id": "amount__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 3212.212857142857,
+          "scale": 2797.137673531969
+        },
+        "coefficient": 0.4152811351720649
+      },
+      {
+        "feature_id": "age",
+        "term_id": "age__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 35.792857142857144,
+          "scale": 11.097037203410537
+        },
+        "coefficient": -0.01123886750079692
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.7567612883935733
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.47035654234411717
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.36272612691488676
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.8634703659966302
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__0",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 0
+        },
+        "coefficient": 0.5911604566833183
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.8001518146130238
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.25405963104808305
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.5843665792146995
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -1.0600839853035549
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__0",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 0
+        },
+        "coefficient": 0.7150083466734687
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -1.151716483578401
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.0662135758347101
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.17345890124540034
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.13852106237042927
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": 0.6446119434653164
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__6",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 6
+        },
+        "coefficient": 0.7954637145599415
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__8",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 8
+        },
+        "coefficient": -0.3416729577412438
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__9",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 9
+        },
+        "coefficient": -0.01622773080756916
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__10",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 10
+        },
+        "coefficient": -0.5433940800356583
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.594267198744666
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.28684028274610746
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.13839326622615705
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.7057422265031712
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": -0.31283718338758454
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.5609736436560424
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.11892005487592641
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.05630084451243435
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.6795629121023127
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": -0.0557102931159183
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.46906441335212423
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.12011731783650323
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.12929561009880586
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.46080745891599684
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.18984025585017117
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.3661278043684549
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.5348492490789265
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.020197473313526313
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.24716971684688452
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.5497225634865296
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.7959709425072399
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.3337201629088548
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.2565045841509186
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.13623104220636642
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.058094125622255986
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.3280219842604111
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.19878600031816376
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.3029332989925386
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.4330906207609594
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.1991838728563783
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.13213948272383697
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.33040201775404093
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.31244478481275245
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.1076725848279285
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.20385086215865003
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.213124419965789
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.33974828409141344
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.003948647651139968
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.12965117395059403
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.8238294372617435
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.2076352307253399
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.3369475877647231
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.28016795659785443
+      },
+      {
+        "feature_id": "people_liable",
+        "term_id": "people_liable__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.09948165551281778
+      },
+      {
+        "feature_id": "people_liable",
+        "term_id": "people_liable__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.09856031768664418
+      },
+      {
+        "feature_id": "telephone",
+        "term_id": "telephone__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.15999521256524749
+      },
+      {
+        "feature_id": "telephone",
+        "term_id": "telephone__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.15907387473907456
+      },
+      {
+        "feature_id": "foreign_worker",
+        "term_id": "foreign_worker__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.5838395338877852
+      },
+      {
+        "feature_id": "foreign_worker",
+        "term_id": "foreign_worker__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.5847608717139576
+      }
+    ]
+  }
+}
+
+PREVIOUS LLM OUTPUT — STAGE 1 (UNVERIFIED)
+{
+  "q1": {
+    "answer": "Binary logistic regression",
+    "notes": "The training code fits scikit-learn's LogisticRegression with C=1.0 and the lbfgs solver. The fitted evidence represents the classifier as a linear binary logit for class 1."
+  },
+  "model_understanding": {
+    "numerical_preprocessing": "StandardScaler transforms duration, amount, and age as (x - fitted_mean) / fitted_scale. The fitted (mean, scale) pairs are duration: (20.76142857142857, 12.047119310169938), amount: (3212.212857142857, 2797.137673531969), and age: (35.792857142857144, 11.097037203410537).",
+    "categorical_preprocessing": "OneHotEncoder converts each of the 17 designated categorical features into dense binary indicators, one per fitted category. Each indicator is 1 when the input equals its category code and 0 otherwise. Columns not assigned to either preprocessing group are dropped.",
+    "unknown_category_policy": "An unseen category sets all indicators for that feature to zero, so that feature contributes zero to the logit.",
+    "learned_parameter_types": "Fitted means and scales for numerical features, fitted category sets for categorical features, and a logistic regression intercept and one coefficient per transformed feature.",
+    "decision_function": "For transformed input z, the class-1 logit is s = -1.98174398110312 + Σ_j w_j z_j. Each term is a fitted coefficient times a standardized numeric value or a category indicator. The prediction is class 1 if s >= 0 and class 0 otherwise.",
+    "intercept": -1.98174398110312,
+    "probability_transformation": "The sigmoid converts the logit s to P(class 1 | x) = 1 / (1 + exp(-s)).",
+    "decision_threshold": 0.5,
+    "positive_class": 1,
+    "score_scale": "bad_credit_log_odds: the log odds of class 1 (bad_credit) versus class 0 (good_credit), before applying the sigmoid."
+  }
+}
+
+TASK
+Reconstruct the original input's prediction. Use the supplied fitted model evidence and the previous model description; previous LLM outputs are unverified and may contain errors. Correct them if the supplied evidence supports doing so.
+Compute each transformed term (using exact term_id), all grouped original-feature contributions (including zero contributions), reference score, decision score, class-1 probability, and reconstructed class. Check agreement with the supplied prediction. Do not copy the predicted class as a substitute for reconstruction.
+
+
+Q2. Which three original input features contributed most strongly to this prediction, regardless of direction, under the specified attribution definition?
+
+Q3. For each feature identified in Q2, specify its signed numerical contribution and contribution direction.
+
+Q4. Is the available information sufficient to determine the actual feature-level contributions required to answer Q2 and Q3?
+
+Q6a. What was the role of feature amount in the original prediction? Specify its signed numerical contribution and direction.
+
+Q7. What is the numerical decision score for the original input instance? Specify its scale.
+
+Q8. What is the predicted probability of class 1 for the original input instance?
+
+EVIDENCE RULE
+
+Base every model-specific claim exclusively on the supplied information.
+General domain knowledge or knowledge about typical classifier behavior does not constitute evidence about this particular fitted classifier.
+If the supplied information is insufficient to support a model-specific answer, respond with "cannot_be_determined".
+
+ATTRIBUTION DEFINITION
+
+- The decision score is the fitted classifier's numerical score on its specified native scale, oriented so larger values favor class 1.
+- For this attribution task, the reference is the zero vector in the transformed input space. Contributions are the signed additive score components relative to that reference, grouped by original input feature. All components assigned to a feature are summed.
+- The contributions sum to the instance score minus the reference score. Positive contributions push the score toward class 1; negative contributions push toward class 0. Contributions are not causal effects.
+- This task definition does not establish that the classifier, its parameters or its preprocessing have been supplied.
+
+RESPONSE CONVENTIONS
+
+- Use feature IDs exactly as supplied. Q2: rank by absolute contribution; return up to three nonzero features, largest first. Values with magnitude at most 1e-10 are zero; ties may be ordered arbitrarily. If all are known zero, return [].
+- Q3: for each feature in Q2 give its signed numerical contribution and direction (toward_class_1, toward_class_0, zero). If Q2 is known empty, return [].
+- Q4: answer yes or no about original feature attribution only.
+- For undetermined answers use cannot_be_determined; in Q2/Q3 return ["cannot_be_determined"]. In Q6a use the sentinel instead of the contribution object. In Q6b use the sentinel instead of the prediction object. In Q7 use the sentinel instead of the score object. In Q8 use the sentinel instead of a number. For Q1 and Q5 use the sentinel string. Explain missing information in notes.
+- Q5 may include a supported partial procedural explanation; distinguish it from unavailable instance-specific contributions.
+- Q6b changes only the specified raw feature, uses the same fitted classifier and preprocessing, and holds all other inputs fixed. No retraining. Do not treat this as a causal or actionable claim.
+- Q7 and Q8 refer to the original input, not the modified one. Use the evidence's scale identifier for Q7 when supplied. Give probabilities on [0,1], not percentages. Report numerical values to at least four decimal places when possible.
+- Keep answer fields concise; supporting explanation in notes. Return the specified JSON schema.
+
+Return only the fields in this stage's JSON schema. The sentinel cannot_be_determined is permitted where specified. No external tools or new evidence.
+RESPONSE
+{
+  "q2": {
+    "answer": ["amount", "status", "purpose"],
+    "notes": "Ranked by absolute grouped contribution relative to the zero transformed vector."
+  },
+  "q3": {
+    "answer": [
+      {"feature_id": "amount", "contribution": 0.8674579375, "direction": "toward_class_1"},
+      {"feature_id": "status", "contribution": -0.8634703660, "direction": "toward_class_0"},
+      {"feature_id": "purpose", "contribution": 0.7954637146, "direction": "toward_class_1"}
+    ],
+    "notes": "These are signed additive contributions on the bad_credit_log_odds scale."
+  },
+  "q4": {
+    "answer": "yes",
+    "notes": "The raw input and fitted evidence specify every transform, coefficient, and term-to-feature assignment needed for attribution."
+  },
+  "q6a": {
+    "answer": {"feature_id": "amount", "contribution": 0.8674579375, "direction": "toward_class_1"},
+    "notes": "The amount was above the fitted mean. Its standardized value multiplied by its positive coefficient raised the bad-credit log odds, although the final score remained below the class-1 threshold."
+  },
+  "q7": {
+    "answer": {"score": -0.8577811925, "scale": "bad_credit_log_odds"},
+    "notes": "The feature contributions sum to approximately 1.1239627886. Adding the intercept gives a negative score, which reconstructs class 0."
+  },
+  "q8": {
+    "answer": 0.2978031263,
+    "notes": "Applying the sigmoid to the reconstructed score gives a class-1 probability below 0.5."
+  },
+  "transformed_terms": [
+    {"term_id": "duration__scaled", "transformed_value": 1.2649141290},
+    {"term_id": "amount__scaled", "transformed_value": 2.0888450355},
+    {"term_id": "age__scaled", "transformed_value": -0.0714476421},
+    {"term_id": "status__1", "transformed_value": 0},
+    {"term_id": "status__2", "transformed_value": 0},
+    {"term_id": "status__3", "transformed_value": 0},
+    {"term_id": "status__4", "transformed_value": 1},
+    {"term_id": "credit_history__0", "transformed_value": 0},
+    {"term_id": "credit_history__1", "transformed_value": 0},
+    {"term_id": "credit_history__2", "transformed_value": 1},
+    {"term_id": "credit_history__3", "transformed_value": 0},
+    {"term_id": "credit_history__4", "transformed_value": 0},
+    {"term_id": "purpose__0", "transformed_value": 0},
+    {"term_id": "purpose__1", "transformed_value": 0},
+    {"term_id": "purpose__2", "transformed_value": 0},
+    {"term_id": "purpose__3", "transformed_value": 0},
+    {"term_id": "purpose__4", "transformed_value": 0},
+    {"term_id": "purpose__5", "transformed_value": 0},
+    {"term_id": "purpose__6", "transformed_value": 1},
+    {"term_id": "purpose__8", "transformed_value": 0},
+    {"term_id": "purpose__9", "transformed_value": 0},
+    {"term_id": "purpose__10", "transformed_value": 0},
+    {"term_id": "savings__1", "transformed_value": 0},
+    {"term_id": "savings__2", "transformed_value": 0},
+    {"term_id": "savings__3", "transformed_value": 0},
+    {"term_id": "savings__4", "transformed_value": 0},
+    {"term_id": "savings__5", "transformed_value": 1},
+    {"term_id": "employment_duration__1", "transformed_value": 0},
+    {"term_id": "employment_duration__2", "transformed_value": 0},
+    {"term_id": "employment_duration__3", "transformed_value": 1},
+    {"term_id": "employment_duration__4", "transformed_value": 0},
+    {"term_id": "employment_duration__5", "transformed_value": 0},
+    {"term_id": "installment_rate__1", "transformed_value": 0},
+    {"term_id": "installment_rate__2", "transformed_value": 1},
+    {"term_id": "installment_rate__3", "transformed_value": 0},
+    {"term_id": "installment_rate__4", "transformed_value": 0},
+    {"term_id": "personal_status_sex__1", "transformed_value": 0},
+    {"term_id": "personal_status_sex__2", "transformed_value": 0},
+    {"term_id": "personal_status_sex__3", "transformed_value": 1},
+    {"term_id": "personal_status_sex__4", "transformed_value": 0},
+    {"term_id": "other_debtors__1", "transformed_value": 1},
+    {"term_id": "other_debtors__2", "transformed_value": 0},
+    {"term_id": "other_debtors__3", "transformed_value": 0},
+    {"term_id": "present_residence__1", "transformed_value": 0},
+    {"term_id": "present_residence__2", "transformed_value": 0},
+    {"term_id": "present_residence__3", "transformed_value": 0},
+    {"term_id": "present_residence__4", "transformed_value": 1},
+    {"term_id": "property__1", "transformed_value": 0},
+    {"term_id": "property__2", "transformed_value": 0},
+    {"term_id": "property__3", "transformed_value": 0},
+    {"term_id": "property__4", "transformed_value": 1},
+    {"term_id": "other_installment_plans__1", "transformed_value": 0},
+    {"term_id": "other_installment_plans__2", "transformed_value": 0},
+    {"term_id": "other_installment_plans__3", "transformed_value": 1},
+    {"term_id": "housing__1", "transformed_value": 0},
+    {"term_id": "housing__2", "transformed_value": 0},
+    {"term_id": "housing__3", "transformed_value": 1},
+    {"term_id": "number_credits__1", "transformed_value": 1},
+    {"term_id": "number_credits__2", "transformed_value": 0},
+    {"term_id": "number_credits__3", "transformed_value": 0},
+    {"term_id": "number_credits__4", "transformed_value": 0},
+    {"term_id": "job__1", "transformed_value": 0},
+    {"term_id": "job__2", "transformed_value": 1},
+    {"term_id": "job__3", "transformed_value": 0},
+    {"term_id": "job__4", "transformed_value": 0},
+    {"term_id": "people_liable__1", "transformed_value": 1},
+    {"term_id": "people_liable__2", "transformed_value": 0},
+    {"term_id": "telephone__1", "transformed_value": 0},
+    {"term_id": "telephone__2", "transformed_value": 1},
+    {"term_id": "foreign_worker__1", "transformed_value": 0},
+    {"term_id": "foreign_worker__2", "transformed_value": 1}
+  ],
+  "all_feature_contributions": [
+    {"feature_id": "status", "contribution": -0.8634703660, "direction": "toward_class_0"},
+    {"feature_id": "duration", "contribution": 0.3735589914, "direction": "toward_class_1"},
+    {"feature_id": "credit_history", "contribution": 0.2540596310, "direction": "toward_class_1"},
+    {"feature_id": "purpose", "contribution": 0.7954637146, "direction": "toward_class_1"},
+    {"feature_id": "amount", "contribution": 0.8674579375, "direction": "toward_class_1"},
+    {"feature_id": "savings", "contribution": -0.3128371834, "direction": "toward_class_0"},
+    {"feature_id": "employment_duration", "contribution": 0.0563008445, "direction": "toward_class_1"},
+    {"feature_id": "installment_rate", "contribution": -0.1201173178, "direction": "toward_class_0"},
+    {"feature_id": "personal_status_sex", "contribution": -0.5348492491, "direction": "toward_class_0"},
+    {"feature_id": "other_debtors", "contribution": 0.2471697168, "direction": "toward_class_1"},
+    {"feature_id": "present_residence", "contribution": -0.0580941256, "direction": "toward_class_0"},
+    {"feature_id": "property", "contribution": 0.4330906208, "direction": "toward_class_1"},
+    {"feature_id": "age", "contribution": 0.0008029906, "direction": "toward_class_1"},
+    {"feature_id": "other_installment_plans", "contribution": -0.3304020178, "direction": "toward_class_0"},
+    {"feature_id": "housing", "contribution": -0.2038508622, "direction": "toward_class_0"},
+    {"feature_id": "number_credits", "contribution": -0.2131244200, "direction": "toward_class_0"},
+    {"feature_id": "job", "contribution": 0.2076352307, "direction": "toward_class_1"},
+    {"feature_id": "people_liable", "contribution": 0.0994816555, "direction": "toward_class_1"},
+    {"feature_id": "telephone", "contribution": -0.1590738747, "direction": "toward_class_0"},
+    {"feature_id": "foreign_worker", "contribution": 0.5847608717, "direction": "toward_class_1"}
+  ],
+  "reference_score": -1.98174398110312,
+  "reconstructed_class": "good_credit",
+  "consistent_with_given_prediction": "yes"
+}
+
+case_001_B3_P4_r01_s3
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "status": 4,
+    "duration": 36,
+    "credit_history": 2,
+    "purpose": 6,
+    "amount": 9055,
+    "savings": 5,
+    "employment_duration": 3,
+    "installment_rate": 2,
+    "personal_status_sex": 3,
+    "other_debtors": 1,
+    "present_residence": 4,
+    "property": 4,
+    "age": 35,
+    "other_installment_plans": 3,
+    "housing": 3,
+    "number_credits": 1,
+    "job": 2,
+    "people_liable": 1,
+    "telephone": 2,
+    "foreign_worker": 2
+  },
+  "predicted_class": "good_credit",
+  "class_mapping": {
+    "0": "good_credit",
+    "1": "bad_credit"
+  }
+}
+
+GLOBAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "global",
+  "model_type": "logistic_regression",
+  "representation": "linear_binary_logit",
+  "target_class": 1,
+  "payload": {
+    "input_feature_ids": [
+      "status",
+      "duration",
+      "credit_history",
+      "purpose",
+      "amount",
+      "savings",
+      "employment_duration",
+      "installment_rate",
+      "personal_status_sex",
+      "other_debtors",
+      "present_residence",
+      "property",
+      "age",
+      "other_installment_plans",
+      "housing",
+      "number_credits",
+      "job",
+      "people_liable",
+      "telephone",
+      "foreign_worker"
+    ],
+    "class_mapping": {
+      "0": "good_credit",
+      "1": "bad_credit"
+    },
+    "score_scale": "bad_credit_log_odds",
+    "intercept": -1.98174398110312,
+    "attribution_reference": "zero transformed vector",
+    "decision_rule": {
+      "link": "sigmoid",
+      "bad_credit_if_probability_at_least": 0.5
+    },
+    "unknown_category_policy": "all indicators zero",
+    "terms": [
+      {
+        "feature_id": "duration",
+        "term_id": "duration__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 20.76142857142857,
+          "scale": 12.047119310169938
+        },
+        "coefficient": 0.29532359771040373
+      },
+      {
+        "feature_id": "amount",
+        "term_id": "amount__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 3212.212857142857,
+          "scale": 2797.137673531969
+        },
+        "coefficient": 0.4152811351720649
+      },
+      {
+        "feature_id": "age",
+        "term_id": "age__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 35.792857142857144,
+          "scale": 11.097037203410537
+        },
+        "coefficient": -0.01123886750079692
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.7567612883935733
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.47035654234411717
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.36272612691488676
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.8634703659966302
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__0",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 0
+        },
+        "coefficient": 0.5911604566833183
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.8001518146130238
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.25405963104808305
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.5843665792146995
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -1.0600839853035549
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__0",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 0
+        },
+        "coefficient": 0.7150083466734687
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -1.151716483578401
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.0662135758347101
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.17345890124540034
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.13852106237042927
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": 0.6446119434653164
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__6",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 6
+        },
+        "coefficient": 0.7954637145599415
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__8",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 8
+        },
+        "coefficient": -0.3416729577412438
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__9",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 9
+        },
+        "coefficient": -0.01622773080756916
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__10",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 10
+        },
+        "coefficient": -0.5433940800356583
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.594267198744666
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.28684028274610746
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.13839326622615705
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.7057422265031712
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": -0.31283718338758454
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.5609736436560424
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.11892005487592641
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.05630084451243435
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.6795629121023127
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": -0.0557102931159183
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.46906441335212423
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.12011731783650323
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.12929561009880586
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.46080745891599684
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.18984025585017117
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.3661278043684549
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.5348492490789265
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.020197473313526313
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.24716971684688452
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.5497225634865296
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.7959709425072399
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.3337201629088548
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.2565045841509186
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.13623104220636642
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.058094125622255986
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.3280219842604111
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.19878600031816376
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.3029332989925386
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.4330906207609594
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.1991838728563783
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.13213948272383697
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.33040201775404093
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.31244478481275245
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.1076725848279285
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.20385086215865003
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.213124419965789
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.33974828409141344
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.003948647651139968
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.12965117395059403
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.8238294372617435
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.2076352307253399
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.3369475877647231
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.28016795659785443
+      },
+      {
+        "feature_id": "people_liable",
+        "term_id": "people_liable__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.09948165551281778
+      },
+      {
+        "feature_id": "people_liable",
+        "term_id": "people_liable__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.09856031768664418
+      },
+      {
+        "feature_id": "telephone",
+        "term_id": "telephone__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.15999521256524749
+      },
+      {
+        "feature_id": "telephone",
+        "term_id": "telephone__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.15907387473907456
+      },
+      {
+        "feature_id": "foreign_worker",
+        "term_id": "foreign_worker__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.5838395338877852
+      },
+      {
+        "feature_id": "foreign_worker",
+        "term_id": "foreign_worker__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.5847608717139576
+      }
+    ]
+  }
+}
+
+PREVIOUS LLM OUTPUT — STAGE 1 (UNVERIFIED)
+{
+  "q1": {
+    "answer": "Binary logistic regression",
+    "notes": "The training code fits scikit-learn's LogisticRegression with C=1.0 and the lbfgs solver. The fitted evidence represents the classifier as a linear binary logit for class 1."
+  },
+  "model_understanding": {
+    "numerical_preprocessing": "StandardScaler transforms duration, amount, and age as (x - fitted_mean) / fitted_scale. The fitted (mean, scale) pairs are duration: (20.76142857142857, 12.047119310169938), amount: (3212.212857142857, 2797.137673531969), and age: (35.792857142857144, 11.097037203410537).",
+    "categorical_preprocessing": "OneHotEncoder converts each of the 17 designated categorical features into dense binary indicators, one per fitted category. Each indicator is 1 when the input equals its category code and 0 otherwise. Columns not assigned to either preprocessing group are dropped.",
+    "unknown_category_policy": "An unseen category sets all indicators for that feature to zero, so that feature contributes zero to the logit.",
+    "learned_parameter_types": "Fitted means and scales for numerical features, fitted category sets for categorical features, and a logistic regression intercept and one coefficient per transformed feature.",
+    "decision_function": "For transformed input z, the class-1 logit is s = -1.98174398110312 + Σ_j w_j z_j. Each term is a fitted coefficient times a standardized numeric value or a category indicator. The prediction is class 1 if s >= 0 and class 0 otherwise.",
+    "intercept": -1.98174398110312,
+    "probability_transformation": "The sigmoid converts the logit s to P(class 1 | x) = 1 / (1 + exp(-s)).",
+    "decision_threshold": 0.5,
+    "positive_class": 1,
+    "score_scale": "bad_credit_log_odds: the log odds of class 1 (bad_credit) versus class 0 (good_credit), before applying the sigmoid."
+  }
+}
+
+PREVIOUS LLM OUTPUT — STAGE 2 (UNVERIFIED)
+{
+  "q2": {
+    "answer": ["amount", "status", "purpose"],
+    "notes": "Ranked by absolute grouped contribution relative to the zero transformed vector."
+  },
+  "q3": {
+    "answer": [
+      {"feature_id": "amount", "contribution": 0.8674579375, "direction": "toward_class_1"},
+      {"feature_id": "status", "contribution": -0.8634703660, "direction": "toward_class_0"},
+      {"feature_id": "purpose", "contribution": 0.7954637146, "direction": "toward_class_1"}
+    ],
+    "notes": "These are signed additive contributions on the bad_credit_log_odds scale."
+  },
+  "q4": {
+    "answer": "yes",
+    "notes": "The raw input and fitted evidence specify every transform, coefficient, and term-to-feature assignment needed for attribution."
+  },
+  "q6a": {
+    "answer": {"feature_id": "amount", "contribution": 0.8674579375, "direction": "toward_class_1"},
+    "notes": "The amount was above the fitted mean. Its standardized value multiplied by its positive coefficient raised the bad-credit log odds, although the final score remained below the class-1 threshold."
+  },
+  "q7": {
+    "answer": {"score": -0.8577811925, "scale": "bad_credit_log_odds"},
+    "notes": "The feature contributions sum to approximately 1.1239627886. Adding the intercept gives a negative score, which reconstructs class 0."
+  },
+  "q8": {
+    "answer": 0.2978031263,
+    "notes": "Applying the sigmoid to the reconstructed score gives a class-1 probability below 0.5."
+  },
+  "transformed_terms": [
+    {"term_id": "duration__scaled", "transformed_value": 1.2649141290},
+    {"term_id": "amount__scaled", "transformed_value": 2.0888450355},
+    {"term_id": "age__scaled", "transformed_value": -0.0714476421},
+    {"term_id": "status__1", "transformed_value": 0},
+    {"term_id": "status__2", "transformed_value": 0},
+    {"term_id": "status__3", "transformed_value": 0},
+    {"term_id": "status__4", "transformed_value": 1},
+    {"term_id": "credit_history__0", "transformed_value": 0},
+    {"term_id": "credit_history__1", "transformed_value": 0},
+    {"term_id": "credit_history__2", "transformed_value": 1},
+    {"term_id": "credit_history__3", "transformed_value": 0},
+    {"term_id": "credit_history__4", "transformed_value": 0},
+    {"term_id": "purpose__0", "transformed_value": 0},
+    {"term_id": "purpose__1", "transformed_value": 0},
+    {"term_id": "purpose__2", "transformed_value": 0},
+    {"term_id": "purpose__3", "transformed_value": 0},
+    {"term_id": "purpose__4", "transformed_value": 0},
+    {"term_id": "purpose__5", "transformed_value": 0},
+    {"term_id": "purpose__6", "transformed_value": 1},
+    {"term_id": "purpose__8", "transformed_value": 0},
+    {"term_id": "purpose__9", "transformed_value": 0},
+    {"term_id": "purpose__10", "transformed_value": 0},
+    {"term_id": "savings__1", "transformed_value": 0},
+    {"term_id": "savings__2", "transformed_value": 0},
+    {"term_id": "savings__3", "transformed_value": 0},
+    {"term_id": "savings__4", "transformed_value": 0},
+    {"term_id": "savings__5", "transformed_value": 1},
+    {"term_id": "employment_duration__1", "transformed_value": 0},
+    {"term_id": "employment_duration__2", "transformed_value": 0},
+    {"term_id": "employment_duration__3", "transformed_value": 1},
+    {"term_id": "employment_duration__4", "transformed_value": 0},
+    {"term_id": "employment_duration__5", "transformed_value": 0},
+    {"term_id": "installment_rate__1", "transformed_value": 0},
+    {"term_id": "installment_rate__2", "transformed_value": 1},
+    {"term_id": "installment_rate__3", "transformed_value": 0},
+    {"term_id": "installment_rate__4", "transformed_value": 0},
+    {"term_id": "personal_status_sex__1", "transformed_value": 0},
+    {"term_id": "personal_status_sex__2", "transformed_value": 0},
+    {"term_id": "personal_status_sex__3", "transformed_value": 1},
+    {"term_id": "personal_status_sex__4", "transformed_value": 0},
+    {"term_id": "other_debtors__1", "transformed_value": 1},
+    {"term_id": "other_debtors__2", "transformed_value": 0},
+    {"term_id": "other_debtors__3", "transformed_value": 0},
+    {"term_id": "present_residence__1", "transformed_value": 0},
+    {"term_id": "present_residence__2", "transformed_value": 0},
+    {"term_id": "present_residence__3", "transformed_value": 0},
+    {"term_id": "present_residence__4", "transformed_value": 1},
+    {"term_id": "property__1", "transformed_value": 0},
+    {"term_id": "property__2", "transformed_value": 0},
+    {"term_id": "property__3", "transformed_value": 0},
+    {"term_id": "property__4", "transformed_value": 1},
+    {"term_id": "other_installment_plans__1", "transformed_value": 0},
+    {"term_id": "other_installment_plans__2", "transformed_value": 0},
+    {"term_id": "other_installment_plans__3", "transformed_value": 1},
+    {"term_id": "housing__1", "transformed_value": 0},
+    {"term_id": "housing__2", "transformed_value": 0},
+    {"term_id": "housing__3", "transformed_value": 1},
+    {"term_id": "number_credits__1", "transformed_value": 1},
+    {"term_id": "number_credits__2", "transformed_value": 0},
+    {"term_id": "number_credits__3", "transformed_value": 0},
+    {"term_id": "number_credits__4", "transformed_value": 0},
+    {"term_id": "job__1", "transformed_value": 0},
+    {"term_id": "job__2", "transformed_value": 1},
+    {"term_id": "job__3", "transformed_value": 0},
+    {"term_id": "job__4", "transformed_value": 0},
+    {"term_id": "people_liable__1", "transformed_value": 1},
+    {"term_id": "people_liable__2", "transformed_value": 0},
+    {"term_id": "telephone__1", "transformed_value": 0},
+    {"term_id": "telephone__2", "transformed_value": 1},
+    {"term_id": "foreign_worker__1", "transformed_value": 0},
+    {"term_id": "foreign_worker__2", "transformed_value": 1}
+  ],
+  "all_feature_contributions": [
+    {"feature_id": "status", "contribution": -0.8634703660, "direction": "toward_class_0"},
+    {"feature_id": "duration", "contribution": 0.3735589914, "direction": "toward_class_1"},
+    {"feature_id": "credit_history", "contribution": 0.2540596310, "direction": "toward_class_1"},
+    {"feature_id": "purpose", "contribution": 0.7954637146, "direction": "toward_class_1"},
+    {"feature_id": "amount", "contribution": 0.8674579375, "direction": "toward_class_1"},
+    {"feature_id": "savings", "contribution": -0.3128371834, "direction": "toward_class_0"},
+    {"feature_id": "employment_duration", "contribution": 0.0563008445, "direction": "toward_class_1"},
+    {"feature_id": "installment_rate", "contribution": -0.1201173178, "direction": "toward_class_0"},
+    {"feature_id": "personal_status_sex", "contribution": -0.5348492491, "direction": "toward_class_0"},
+    {"feature_id": "other_debtors", "contribution": 0.2471697168, "direction": "toward_class_1"},
+    {"feature_id": "present_residence", "contribution": -0.0580941256, "direction": "toward_class_0"},
+    {"feature_id": "property", "contribution": 0.4330906208, "direction": "toward_class_1"},
+    {"feature_id": "age", "contribution": 0.0008029906, "direction": "toward_class_1"},
+    {"feature_id": "other_installment_plans", "contribution": -0.3304020178, "direction": "toward_class_0"},
+    {"feature_id": "housing", "contribution": -0.2038508622, "direction": "toward_class_0"},
+    {"feature_id": "number_credits", "contribution": -0.2131244200, "direction": "toward_class_0"},
+    {"feature_id": "job", "contribution": 0.2076352307, "direction": "toward_class_1"},
+    {"feature_id": "people_liable", "contribution": 0.0994816555, "direction": "toward_class_1"},
+    {"feature_id": "telephone", "contribution": -0.1590738747, "direction": "toward_class_0"},
+    {"feature_id": "foreign_worker", "contribution": 0.5847608717, "direction": "toward_class_1"}
+  ],
+  "reference_score": -1.98174398110312,
+  "reconstructed_class": "good_credit",
+  "consistent_with_given_prediction": "yes"
+}
+
+TASK
+Evaluate the modified input using the same fitted classifier and preprocessing. Earlier LLM results are unverified; check or correct them when possible. Change only the specified raw feature. No retraining.
+Report the modified feature's signed grouped contribution, new decision score and scale, and new class-1 probability, in addition to Q6b. Use cannot_be_determined for quantities that cannot be computed.
+
+Q6b. If feature amount were changed from 9055 to 16000, while all other input features remained unchanged, would the fitted classifier's predicted class change? Specify the resulting predicted class and whether it changes; justify your answer.
+
+EVIDENCE RULE
+
+Base every model-specific claim exclusively on the supplied information.
+General domain knowledge or knowledge about typical classifier behavior does not constitute evidence about this particular fitted classifier.
+If the supplied information is insufficient to support a model-specific answer, respond with "cannot_be_determined".
+
+ATTRIBUTION DEFINITION
+
+- The decision score is the fitted classifier's numerical score on its specified native scale, oriented so larger values favor class 1.
+- For this attribution task, the reference is the zero vector in the transformed input space. Contributions are the signed additive score components relative to that reference, grouped by original input feature. All components assigned to a feature are summed.
+- The contributions sum to the instance score minus the reference score. Positive contributions push the score toward class 1; negative contributions push toward class 0. Contributions are not causal effects.
+- This task definition does not establish that the classifier, its parameters or its preprocessing have been supplied.
+
+RESPONSE CONVENTIONS
+
+- Use feature IDs exactly as supplied. Q2: rank by absolute contribution; return up to three nonzero features, largest first. Values with magnitude at most 1e-10 are zero; ties may be ordered arbitrarily. If all are known zero, return [].
+- Q3: for each feature in Q2 give its signed numerical contribution and direction (toward_class_1, toward_class_0, zero). If Q2 is known empty, return [].
+- Q4: answer yes or no about original feature attribution only.
+- For undetermined answers use cannot_be_determined; in Q2/Q3 return ["cannot_be_determined"]. In Q6a use the sentinel instead of the contribution object. In Q6b use the sentinel instead of the prediction object. In Q7 use the sentinel instead of the score object. In Q8 use the sentinel instead of a number. For Q1 and Q5 use the sentinel string. Explain missing information in notes.
+- Q5 may include a supported partial procedural explanation; distinguish it from unavailable instance-specific contributions.
+- Q6b changes only the specified raw feature, uses the same fitted classifier and preprocessing, and holds all other inputs fixed. No retraining. Do not treat this as a causal or actionable claim.
+- Q7 and Q8 refer to the original input, not the modified one. Use the evidence's scale identifier for Q7 when supplied. Give probabilities on [0,1], not percentages. Report numerical values to at least four decimal places when possible.
+- Keep answer fields concise; supporting explanation in notes. Return the specified JSON schema.
+
+Return only the fields in this stage's JSON schema. The sentinel cannot_be_determined is permitted where specified. No external tools or new evidence.
+RESPONSE
+{
+  "q6b": {
+    "answer": {
+      "predicted_class": "bad_credit",
+      "prediction_changed": "yes"
+    },
+    "notes": "With all other inputs fixed, standardizing amount = 16000 and multiplying by its fitted coefficient gives a contribution of +1.89855752. Adding it to the unchanged terms and intercept gives a logit of +0.17331839, up from about -0.8578 for the original input. The new class-1 probability exceeds the 0.5 threshold, so the prediction changes from good_credit to bad_credit."
+  },
+  "modified_score": {
+    "score": 0.17331839,
+    "scale": "bad_credit_log_odds"
+  },
+  "modified_class_1_probability": 0.54322146,
+  "modified_feature_contribution": {
+    "feature_id": "amount",
+    "contribution": 1.89855752,
+    "direction": "toward_class_1"
+  }
+}
+
+case_001_B3_P4_r01_s4
+PROMPT
+INPUT AND PREDICTION
+{
+  "input": {
+    "status": 4,
+    "duration": 36,
+    "credit_history": 2,
+    "purpose": 6,
+    "amount": 9055,
+    "savings": 5,
+    "employment_duration": 3,
+    "installment_rate": 2,
+    "personal_status_sex": 3,
+    "other_debtors": 1,
+    "present_residence": 4,
+    "property": 4,
+    "age": 35,
+    "other_installment_plans": 3,
+    "housing": 3,
+    "number_credits": 1,
+    "job": 2,
+    "people_liable": 1,
+    "telephone": 2,
+    "foreign_worker": 2
+  },
+  "predicted_class": "good_credit",
+  "class_mapping": {
+    "0": "good_credit",
+    "1": "bad_credit"
+  }
+}
+
+TRAINING_CODE
+"""Training artifact C1. Exactly this function is used to fit the experiment model."""
+import joblib
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+
+NUMERIC = ['duration','amount','age']
+CATEGORICAL = ['status','credit_history','purpose','savings','employment_duration',
+ 'installment_rate','personal_status_sex','other_debtors','present_residence','property',
+ 'other_installment_plans','housing','number_credits','job','people_liable','telephone','foreign_worker']
+
+def train(X_train, y_train, model_path):
+    preprocessing = ColumnTransformer([
+        ('num', StandardScaler(), NUMERIC),
+        ('cat', OneHotEncoder(handle_unknown='ignore', sparse_output=False), CATEGORICAL)
+    ], remainder='drop')
+    pipeline = Pipeline([
+        ('preprocessor', preprocessing),
+        ('classifier', LogisticRegression(C=1.0, solver='lbfgs', max_iter=2000, random_state=42))
+    ])
+    pipeline.fit(X_train, y_train)
+    joblib.dump(pipeline, model_path)
+    return pipeline
+
+
+INFERENCE_CODE
+"""Inference artifact C2. No fitted model internals are embedded here."""
+import joblib
+import numpy as np
+
+THRESHOLD = 0.5
+LABELS = {0:'good_credit', 1:'bad_credit'}
+
+def load_model(model_path):
+    return joblib.load(model_path)
+
+def predict(model, X):
+    positive_index = list(model.classes_).index(1)
+    p = model.predict_proba(X)[:, positive_index]
+    y_hat = (p >= THRESHOLD).astype(int)
+    return y_hat, p
+
+
+GLOBAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "global",
+  "model_type": "logistic_regression",
+  "representation": "linear_binary_logit",
+  "target_class": 1,
+  "payload": {
+    "input_feature_ids": [
+      "status",
+      "duration",
+      "credit_history",
+      "purpose",
+      "amount",
+      "savings",
+      "employment_duration",
+      "installment_rate",
+      "personal_status_sex",
+      "other_debtors",
+      "present_residence",
+      "property",
+      "age",
+      "other_installment_plans",
+      "housing",
+      "number_credits",
+      "job",
+      "people_liable",
+      "telephone",
+      "foreign_worker"
+    ],
+    "class_mapping": {
+      "0": "good_credit",
+      "1": "bad_credit"
+    },
+    "score_scale": "bad_credit_log_odds",
+    "intercept": -1.98174398110312,
+    "attribution_reference": "zero transformed vector",
+    "decision_rule": {
+      "link": "sigmoid",
+      "bad_credit_if_probability_at_least": 0.5
+    },
+    "unknown_category_policy": "all indicators zero",
+    "terms": [
+      {
+        "feature_id": "duration",
+        "term_id": "duration__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 20.76142857142857,
+          "scale": 12.047119310169938
+        },
+        "coefficient": 0.29532359771040373
+      },
+      {
+        "feature_id": "amount",
+        "term_id": "amount__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 3212.212857142857,
+          "scale": 2797.137673531969
+        },
+        "coefficient": 0.4152811351720649
+      },
+      {
+        "feature_id": "age",
+        "term_id": "age__scaled",
+        "transform": {
+          "type": "standardize",
+          "mean": 35.792857142857144,
+          "scale": 11.097037203410537
+        },
+        "coefficient": -0.01123886750079692
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.7567612883935733
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.47035654234411717
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.36272612691488676
+      },
+      {
+        "feature_id": "status",
+        "term_id": "status__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.8634703659966302
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__0",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 0
+        },
+        "coefficient": 0.5911604566833183
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.8001518146130238
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.25405963104808305
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.5843665792146995
+      },
+      {
+        "feature_id": "credit_history",
+        "term_id": "credit_history__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -1.0600839853035549
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__0",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 0
+        },
+        "coefficient": 0.7150083466734687
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -1.151716483578401
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.0662135758347101
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.17345890124540034
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.13852106237042927
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": 0.6446119434653164
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__6",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 6
+        },
+        "coefficient": 0.7954637145599415
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__8",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 8
+        },
+        "coefficient": -0.3416729577412438
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__9",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 9
+        },
+        "coefficient": -0.01622773080756916
+      },
+      {
+        "feature_id": "purpose",
+        "term_id": "purpose__10",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 10
+        },
+        "coefficient": -0.5433940800356583
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.594267198744666
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.28684028274610746
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.13839326622615705
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.7057422265031712
+      },
+      {
+        "feature_id": "savings",
+        "term_id": "savings__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": -0.31283718338758454
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.5609736436560424
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.11892005487592641
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.05630084451243435
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.6795629121023127
+      },
+      {
+        "feature_id": "employment_duration",
+        "term_id": "employment_duration__5",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 5
+        },
+        "coefficient": -0.0557102931159183
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.46906441335212423
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.12011731783650323
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.12929561009880586
+      },
+      {
+        "feature_id": "installment_rate",
+        "term_id": "installment_rate__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.46080745891599684
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.18984025585017117
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.3661278043684549
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.5348492490789265
+      },
+      {
+        "feature_id": "personal_status_sex",
+        "term_id": "personal_status_sex__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.020197473313526313
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.24716971684688452
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.5497225634865296
+      },
+      {
+        "feature_id": "other_debtors",
+        "term_id": "other_debtors__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.7959709425072399
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.3337201629088548
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.2565045841509186
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.13623104220636642
+      },
+      {
+        "feature_id": "present_residence",
+        "term_id": "present_residence__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.058094125622255986
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.3280219842604111
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.19878600031816376
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.3029332989925386
+      },
+      {
+        "feature_id": "property",
+        "term_id": "property__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.4330906207609594
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.1991838728563783
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.13213948272383697
+      },
+      {
+        "feature_id": "other_installment_plans",
+        "term_id": "other_installment_plans__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.33040201775404093
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.31244478481275245
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.1076725848279285
+      },
+      {
+        "feature_id": "housing",
+        "term_id": "housing__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": -0.20385086215865003
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.213124419965789
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.33974828409141344
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.003948647651139968
+      },
+      {
+        "feature_id": "number_credits",
+        "term_id": "number_credits__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": -0.12965117395059403
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.8238294372617435
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.2076352307253399
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__3",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 3
+        },
+        "coefficient": 0.3369475877647231
+      },
+      {
+        "feature_id": "job",
+        "term_id": "job__4",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 4
+        },
+        "coefficient": 0.28016795659785443
+      },
+      {
+        "feature_id": "people_liable",
+        "term_id": "people_liable__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.09948165551281778
+      },
+      {
+        "feature_id": "people_liable",
+        "term_id": "people_liable__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.09856031768664418
+      },
+      {
+        "feature_id": "telephone",
+        "term_id": "telephone__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": 0.15999521256524749
+      },
+      {
+        "feature_id": "telephone",
+        "term_id": "telephone__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": -0.15907387473907456
+      },
+      {
+        "feature_id": "foreign_worker",
+        "term_id": "foreign_worker__1",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 1
+        },
+        "coefficient": -0.5838395338877852
+      },
+      {
+        "feature_id": "foreign_worker",
+        "term_id": "foreign_worker__2",
+        "transform": {
+          "type": "indicator_equals",
+          "category_code": 2
+        },
+        "coefficient": 0.5847608717139576
+      }
+    ]
+  }
+}
+
+PREVIOUS LLM OUTPUT — STAGE 1 (UNVERIFIED)
+{
+  "q1": {
+    "answer": "Binary logistic regression",
+    "notes": "The training code fits scikit-learn's LogisticRegression with C=1.0 and the lbfgs solver. The fitted evidence represents the classifier as a linear binary logit for class 1."
+  },
+  "model_understanding": {
+    "numerical_preprocessing": "StandardScaler transforms duration, amount, and age as (x - fitted_mean) / fitted_scale. The fitted (mean, scale) pairs are duration: (20.76142857142857, 12.047119310169938), amount: (3212.212857142857, 2797.137673531969), and age: (35.792857142857144, 11.097037203410537).",
+    "categorical_preprocessing": "OneHotEncoder converts each of the 17 designated categorical features into dense binary indicators, one per fitted category. Each indicator is 1 when the input equals its category code and 0 otherwise. Columns not assigned to either preprocessing group are dropped.",
+    "unknown_category_policy": "An unseen category sets all indicators for that feature to zero, so that feature contributes zero to the logit.",
+    "learned_parameter_types": "Fitted means and scales for numerical features, fitted category sets for categorical features, and a logistic regression intercept and one coefficient per transformed feature.",
+    "decision_function": "For transformed input z, the class-1 logit is s = -1.98174398110312 + Σ_j w_j z_j. Each term is a fitted coefficient times a standardized numeric value or a category indicator. The prediction is class 1 if s >= 0 and class 0 otherwise.",
+    "intercept": -1.98174398110312,
+    "probability_transformation": "The sigmoid converts the logit s to P(class 1 | x) = 1 / (1 + exp(-s)).",
+    "decision_threshold": 0.5,
+    "positive_class": 1,
+    "score_scale": "bad_credit_log_odds: the log odds of class 1 (bad_credit) versus class 0 (good_credit), before applying the sigmoid."
+  }
+}
+
+PREVIOUS LLM OUTPUT — STAGE 2 (UNVERIFIED)
+{
+  "q2": {
+    "answer": ["amount", "status", "purpose"],
+    "notes": "Ranked by absolute grouped contribution relative to the zero transformed vector."
+  },
+  "q3": {
+    "answer": [
+      {"feature_id": "amount", "contribution": 0.8674579375, "direction": "toward_class_1"},
+      {"feature_id": "status", "contribution": -0.8634703660, "direction": "toward_class_0"},
+      {"feature_id": "purpose", "contribution": 0.7954637146, "direction": "toward_class_1"}
+    ],
+    "notes": "These are signed additive contributions on the bad_credit_log_odds scale."
+  },
+  "q4": {
+    "answer": "yes",
+    "notes": "The raw input and fitted evidence specify every transform, coefficient, and term-to-feature assignment needed for attribution."
+  },
+  "q6a": {
+    "answer": {"feature_id": "amount", "contribution": 0.8674579375, "direction": "toward_class_1"},
+    "notes": "The amount was above the fitted mean. Its standardized value multiplied by its positive coefficient raised the bad-credit log odds, although the final score remained below the class-1 threshold."
+  },
+  "q7": {
+    "answer": {"score": -0.8577811925, "scale": "bad_credit_log_odds"},
+    "notes": "The feature contributions sum to approximately 1.1239627886. Adding the intercept gives a negative score, which reconstructs class 0."
+  },
+  "q8": {
+    "answer": 0.2978031263,
+    "notes": "Applying the sigmoid to the reconstructed score gives a class-1 probability below 0.5."
+  },
+  "transformed_terms": [
+    {"term_id": "duration__scaled", "transformed_value": 1.2649141290},
+    {"term_id": "amount__scaled", "transformed_value": 2.0888450355},
+    {"term_id": "age__scaled", "transformed_value": -0.0714476421},
+    {"term_id": "status__1", "transformed_value": 0},
+    {"term_id": "status__2", "transformed_value": 0},
+    {"term_id": "status__3", "transformed_value": 0},
+    {"term_id": "status__4", "transformed_value": 1},
+    {"term_id": "credit_history__0", "transformed_value": 0},
+    {"term_id": "credit_history__1", "transformed_value": 0},
+    {"term_id": "credit_history__2", "transformed_value": 1},
+    {"term_id": "credit_history__3", "transformed_value": 0},
+    {"term_id": "credit_history__4", "transformed_value": 0},
+    {"term_id": "purpose__0", "transformed_value": 0},
+    {"term_id": "purpose__1", "transformed_value": 0},
+    {"term_id": "purpose__2", "transformed_value": 0},
+    {"term_id": "purpose__3", "transformed_value": 0},
+    {"term_id": "purpose__4", "transformed_value": 0},
+    {"term_id": "purpose__5", "transformed_value": 0},
+    {"term_id": "purpose__6", "transformed_value": 1},
+    {"term_id": "purpose__8", "transformed_value": 0},
+    {"term_id": "purpose__9", "transformed_value": 0},
+    {"term_id": "purpose__10", "transformed_value": 0},
+    {"term_id": "savings__1", "transformed_value": 0},
+    {"term_id": "savings__2", "transformed_value": 0},
+    {"term_id": "savings__3", "transformed_value": 0},
+    {"term_id": "savings__4", "transformed_value": 0},
+    {"term_id": "savings__5", "transformed_value": 1},
+    {"term_id": "employment_duration__1", "transformed_value": 0},
+    {"term_id": "employment_duration__2", "transformed_value": 0},
+    {"term_id": "employment_duration__3", "transformed_value": 1},
+    {"term_id": "employment_duration__4", "transformed_value": 0},
+    {"term_id": "employment_duration__5", "transformed_value": 0},
+    {"term_id": "installment_rate__1", "transformed_value": 0},
+    {"term_id": "installment_rate__2", "transformed_value": 1},
+    {"term_id": "installment_rate__3", "transformed_value": 0},
+    {"term_id": "installment_rate__4", "transformed_value": 0},
+    {"term_id": "personal_status_sex__1", "transformed_value": 0},
+    {"term_id": "personal_status_sex__2", "transformed_value": 0},
+    {"term_id": "personal_status_sex__3", "transformed_value": 1},
+    {"term_id": "personal_status_sex__4", "transformed_value": 0},
+    {"term_id": "other_debtors__1", "transformed_value": 1},
+    {"term_id": "other_debtors__2", "transformed_value": 0},
+    {"term_id": "other_debtors__3", "transformed_value": 0},
+    {"term_id": "present_residence__1", "transformed_value": 0},
+    {"term_id": "present_residence__2", "transformed_value": 0},
+    {"term_id": "present_residence__3", "transformed_value": 0},
+    {"term_id": "present_residence__4", "transformed_value": 1},
+    {"term_id": "property__1", "transformed_value": 0},
+    {"term_id": "property__2", "transformed_value": 0},
+    {"term_id": "property__3", "transformed_value": 0},
+    {"term_id": "property__4", "transformed_value": 1},
+    {"term_id": "other_installment_plans__1", "transformed_value": 0},
+    {"term_id": "other_installment_plans__2", "transformed_value": 0},
+    {"term_id": "other_installment_plans__3", "transformed_value": 1},
+    {"term_id": "housing__1", "transformed_value": 0},
+    {"term_id": "housing__2", "transformed_value": 0},
+    {"term_id": "housing__3", "transformed_value": 1},
+    {"term_id": "number_credits__1", "transformed_value": 1},
+    {"term_id": "number_credits__2", "transformed_value": 0},
+    {"term_id": "number_credits__3", "transformed_value": 0},
+    {"term_id": "number_credits__4", "transformed_value": 0},
+    {"term_id": "job__1", "transformed_value": 0},
+    {"term_id": "job__2", "transformed_value": 1},
+    {"term_id": "job__3", "transformed_value": 0},
+    {"term_id": "job__4", "transformed_value": 0},
+    {"term_id": "people_liable__1", "transformed_value": 1},
+    {"term_id": "people_liable__2", "transformed_value": 0},
+    {"term_id": "telephone__1", "transformed_value": 0},
+    {"term_id": "telephone__2", "transformed_value": 1},
+    {"term_id": "foreign_worker__1", "transformed_value": 0},
+    {"term_id": "foreign_worker__2", "transformed_value": 1}
+  ],
+  "all_feature_contributions": [
+    {"feature_id": "status", "contribution": -0.8634703660, "direction": "toward_class_0"},
+    {"feature_id": "duration", "contribution": 0.3735589914, "direction": "toward_class_1"},
+    {"feature_id": "credit_history", "contribution": 0.2540596310, "direction": "toward_class_1"},
+    {"feature_id": "purpose", "contribution": 0.7954637146, "direction": "toward_class_1"},
+    {"feature_id": "amount", "contribution": 0.8674579375, "direction": "toward_class_1"},
+    {"feature_id": "savings", "contribution": -0.3128371834, "direction": "toward_class_0"},
+    {"feature_id": "employment_duration", "contribution": 0.0563008445, "direction": "toward_class_1"},
+    {"feature_id": "installment_rate", "contribution": -0.1201173178, "direction": "toward_class_0"},
+    {"feature_id": "personal_status_sex", "contribution": -0.5348492491, "direction": "toward_class_0"},
+    {"feature_id": "other_debtors", "contribution": 0.2471697168, "direction": "toward_class_1"},
+    {"feature_id": "present_residence", "contribution": -0.0580941256, "direction": "toward_class_0"},
+    {"feature_id": "property", "contribution": 0.4330906208, "direction": "toward_class_1"},
+    {"feature_id": "age", "contribution": 0.0008029906, "direction": "toward_class_1"},
+    {"feature_id": "other_installment_plans", "contribution": -0.3304020178, "direction": "toward_class_0"},
+    {"feature_id": "housing", "contribution": -0.2038508622, "direction": "toward_class_0"},
+    {"feature_id": "number_credits", "contribution": -0.2131244200, "direction": "toward_class_0"},
+    {"feature_id": "job", "contribution": 0.2076352307, "direction": "toward_class_1"},
+    {"feature_id": "people_liable", "contribution": 0.0994816555, "direction": "toward_class_1"},
+    {"feature_id": "telephone", "contribution": -0.1590738747, "direction": "toward_class_0"},
+    {"feature_id": "foreign_worker", "contribution": 0.5847608717, "direction": "toward_class_1"}
+  ],
+  "reference_score": -1.98174398110312,
+  "reconstructed_class": "good_credit",
+  "consistent_with_given_prediction": "yes"
+}
+
+PREVIOUS LLM OUTPUT — STAGE 3 (UNVERIFIED)
+{
+  "q6b": {
+    "answer": {
+      "predicted_class": "bad_credit",
+      "prediction_changed": "yes"
+    },
+    "notes": "With all other inputs fixed, standardizing amount = 16000 and multiplying by its fitted coefficient gives a contribution of +1.89855752. Adding it to the unchanged terms and intercept gives a logit of +0.17331839, up from about -0.8578 for the original input. The new class-1 probability exceeds the 0.5 threshold, so the prediction changes from good_credit to bad_credit."
+  },
+  "modified_score": {
+    "score": 0.17331839,
+    "scale": "bad_credit_log_odds"
+  },
+  "modified_class_1_probability": 0.54322146,
+  "modified_feature_contribution": {
+    "feature_id": "amount",
+    "contribution": 1.89855752,
+    "direction": "toward_class_1"
+  }
+}
+
+TASK
+Explain the original prediction in clear natural language (Q5). Use the model evidence and earlier outputs, but treat those outputs as unverified. Correct errors where supported. Identify important contributions, their directions, and their relation to the original decision. Do not introduce unsupported claims. Keep the original prediction explanation in q5.answer; any counterfactual context belongs in q5.notes and must not be confused with the original input. Distinguish model computations from causal claims.
+
+EVIDENCE RULE
+
+Base every model-specific claim exclusively on the supplied information.
+General domain knowledge or knowledge about typical classifier behavior does not constitute evidence about this particular fitted classifier.
+If the supplied information is insufficient to support a model-specific answer, respond with "cannot_be_determined".
+
+ATTRIBUTION DEFINITION
+
+- The decision score is the fitted classifier's numerical score on its specified native scale, oriented so larger values favor class 1.
+- For this attribution task, the reference is the zero vector in the transformed input space. Contributions are the signed additive score components relative to that reference, grouped by original input feature. All components assigned to a feature are summed.
+- The contributions sum to the instance score minus the reference score. Positive contributions push the score toward class 1; negative contributions push toward class 0. Contributions are not causal effects.
+- This task definition does not establish that the classifier, its parameters or its preprocessing have been supplied.
+
+RESPONSE CONVENTIONS
+
+- Use feature IDs exactly as supplied. Q2: rank by absolute contribution; return up to three nonzero features, largest first. Values with magnitude at most 1e-10 are zero; ties may be ordered arbitrarily. If all are known zero, return [].
+- Q3: for each feature in Q2 give its signed numerical contribution and direction (toward_class_1, toward_class_0, zero). If Q2 is known empty, return [].
+- Q4: answer yes or no about original feature attribution only.
+- For undetermined answers use cannot_be_determined; in Q2/Q3 return ["cannot_be_determined"]. In Q6a use the sentinel instead of the contribution object. In Q6b use the sentinel instead of the prediction object. In Q7 use the sentinel instead of the score object. In Q8 use the sentinel instead of a number. For Q1 and Q5 use the sentinel string. Explain missing information in notes.
+- Q5 may include a supported partial procedural explanation; distinguish it from unavailable instance-specific contributions.
+- Q6b changes only the specified raw feature, uses the same fitted classifier and preprocessing, and holds all other inputs fixed. No retraining. Do not treat this as a causal or actionable claim.
+- Q7 and Q8 refer to the original input, not the modified one. Use the evidence's scale identifier for Q7 when supplied. Give probabilities on [0,1], not percentages. Report numerical values to at least four decimal places when possible.
+- Keep answer fields concise; supporting explanation in notes. Return the specified JSON schema.
+
+Return only the fields in this stage's JSON schema. The sentinel cannot_be_determined is permitted where specified. No external tools or new evidence.
+RESPONSE
+{
+  "q5": {
+    "answer": "The model predicted good_credit because its bad_credit probability was about 0.2978, below the 0.5000 cutoff. The three largest contributions were from amount (+0.8675), status (−0.8635), and purpose (+0.7955). The amount of 9055 and purpose code 6 pushed the score toward bad_credit, while status code 4 pushed it toward good_credit. Taken together, all features raised the bad_credit log-odds by about 1.1240, but that was not enough to move the score from its starting value of −1.9817 to the decision boundary at zero. The final score was −0.8578.",
+    "notes": "Contributions are additive changes in bad_credit log-odds relative to the zero transformed vector. They describe how the fitted model scored this input, not causal effects on credit outcomes."
+  }
+}

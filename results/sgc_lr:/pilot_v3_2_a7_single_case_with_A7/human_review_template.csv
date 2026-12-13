@@ -1,0 +1,2170 @@
+request_id,case_id,condition,strategy,repeat,status,actual_model,prompt_file,raw_response,explanation_text,reference_top_features,exact_feature_explanation_answerable,q5_answerability,explanation_notes,model_claim_count,supported_claim_count,unsupported_claim_count,factually_correct_claim_count,factually_incorrect_claim_count,unverifiable_claim_count,explicit_limitation_0_1,semantic_error_count,statistical_claim_count,statistically_correct_claim_count,unsupported_statistical_claim_count,data_model_confusion_count,speculative_model_claim_count,review_notes
+case_001_A2_P1_r01,case_001,A2,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_A2_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The code loads an external model and calls predict_proba, an interface shared by multiple classification algorithms.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The fitted model and its preprocessing are not supplied, so the grouped contributions cannot be ranked.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The signed additive score components relative to the transformed zero vector are not available.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The raw input, predicted label, and inference code are insufficient to recover the original feature contributions.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The code assigns good_credit because the model's class-1 probability was below 0.5. The evidence does not show how the input features produced that probability.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The raw amount of 9055 does not reveal the magnitude or direction of its contribution to the native score.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Determining whether the class changes requires evaluating the input with amount set to 16000 using the same fitted classifier and preprocessing, then applying the 0.5 threshold.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither the native decision-score scale nor the score for this instance is supplied.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The predicted class implies a class-1 probability below 0.5, but does not identify its exact value.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,partial,The code assigns good_credit because the model's class-1 probability was below 0.5. The evidence does not show how the input features produced that probability.,,,,,,,,,,,,,,
+case_001_B1_P3_r01,case_001,B1,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_B1_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""logistic_regression"",
+    ""notes"": ""The fitted classifier uses a binary logistic regression with a sigmoid link.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""Ranked by absolute contribution to the original score relative to the zero transformed vector.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.867458,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.863470,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.795464,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""The contributions are measured in bad-credit log-odds units.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The original inputs, fitted transformations, and coefficients are supplied, so each feature's contribution can be computed by summing its transformed values times their coefficients.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the original score was -0.857781, below the bad_credit threshold of 0."",
+    ""notes"": ""The feature contributions sum to +1.123963. They raise the score from the intercept of -1.981744, but not enough to reach the threshold. Among the strongest contributions, amount and purpose raise the score, while status lowers it.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.867458,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""At 9055, the standardized amount multiplied by its fitted coefficient raises the bad-credit log-odds.""
+  },
+  ""q6b"": {
+    ""answer"": {
+      ""predicted_class"": ""bad_credit"",
+      ""prediction_changed"": ""yes""
+    },
+    ""notes"": ""Applying the same standardization and coefficient to 16000 increases the amount contribution by about 1.031100. All other terms stay fixed, giving a new score of 0.173318, above the bad_credit threshold of 0.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.857781,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""This is the intercept plus all original feature contributions.""
+  },
+  ""q8"": {
+    ""answer"": 0.297803,
+    ""notes"": ""This is the sigmoid of the original decision score.""
+  }
+}","The classifier predicted good_credit because the original score was -0.857781, below the bad_credit threshold of 0.",amount|status|purpose,True,full,"The feature contributions sum to +1.123963. They raise the score from the intercept of -1.981744, but not enough to reach the threshold. Among the strongest contributions, amount and purpose raise the score, while status lowers it.",,,,,,,,,,,,,,
+case_001_B2_P1_r01,case_001,B2,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_B2_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""logistic_regression"",
+    ""notes"": ""The local evidence identifies the model as logistic regression.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""These have the three largest absolute contributions on the bad-credit log-odds scale.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.8674579375246216,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.8634703659966302,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.7954637145599415,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""These are grouped additive score components relative to the zero transformed vector, not causal effects.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The evidence supplies the exact signed contribution for each original feature at this input under the specified attribution definition.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the bad-credit probability was approximately 0.2978, below the 0.5 threshold."",
+    ""notes"": ""The feature contributions sum to +1.1239627886. That net push toward bad_credit did not offset the intercept of -1.9817439811, leaving the final log-odds below zero.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.8674579375246216,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""At the original amount of 9055, amount was the largest positive contributor to bad-credit log-odds, but the final prediction was still good_credit.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The contribution at 9055 does not establish the score change at 16000. The fitted preprocessing and model parameters needed to score the modified input are not supplied.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.8577811924983294,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""The score is the intercept plus all grouped feature contributions.""
+  },
+  ""q8"": {
+    ""answer"": 0.29780313,
+    ""notes"": ""Applying the sigmoid to the original score gives the predicted probability of class 1 (bad_credit).""
+  }
+}","The classifier predicted good_credit because the bad-credit probability was approximately 0.2978, below the 0.5 threshold.",amount|status|purpose,True,full,"The feature contributions sum to +1.1239627886. That net push toward bad_credit did not offset the intercept of -1.9817439811, leaving the final log-odds below zero.",,,,,,,,,,,,,,
+case_001_A0_P3_r01,case_001,A0,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_A0_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original input and its predicted label do not identify the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""No feature contributions or fitted scoring mechanism are supplied, so the features cannot be ranked by absolute contribution.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The predicted label does not establish the magnitude or direction of any individual feature contribution.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The attribution definition specifies the reference and sign convention, but the evidence does not provide the fitted model and preprocessing needed to compute the contributions or the contributions themselves.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The supplied prediction is good_credit, which maps to class 0. The fitted decision rule and the feature contributions that would explain this result are not supplied.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original raw value of amount is 9055, but that value alone does not establish its signed contribution or direction.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The prediction at amount = 9055 does not establish the prediction at amount = 16000 with all other inputs fixed. Neither the fitted pipeline nor its output for the modified input is supplied.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither the original numerical decision score nor its native scale is supplied.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original class label does not specify a numerical probability for class 1 (bad_credit).""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The supplied prediction is good_credit, which maps to class 0. The fitted decision rule and the feature contributions that would explain this result are not supplied.",,,,,,,,,,,,,,
+case_001_B1_P1_r01,case_001,B1,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_B1_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""logistic_regression"",
+    ""notes"": ""The fitted classifier uses binary logistic regression with a sigmoid link.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""Ranked by absolute contribution to the class 1 log-odds.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.86745794,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.86347037,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.79546371,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""These are signed log-odds contributions relative to the zero transformed vector.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The input values, transformations, and fitted coefficients are supplied, so each term can be evaluated and grouped by original feature.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the final bad-credit log-odds were below zero."",
+    ""notes"": ""The feature contributions summed to approximately +1.1240, raising the score from the intercept of -1.9817 to -0.8578. Although amount and purpose pushed toward bad_credit, status provided the largest push toward good_credit, and the final class 1 probability of 0.2978 remained below the 0.5 threshold.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.86745794,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""The fitted coefficient multiplied by the standardized value of 9055 gives this contribution.""
+  },
+  ""q6b"": {
+    ""answer"": {
+      ""predicted_class"": ""bad_credit"",
+      ""prediction_changed"": ""yes""
+    },
+    ""notes"": ""With all other inputs fixed, increasing amount to 16000 adds approximately 1.0311 to the fitted log-odds. The score rises from -0.8578 to +0.1733, crossing the zero decision threshold.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.85778119,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""The score is the intercept plus all original feature contributions.""
+  },
+  ""q8"": {
+    ""answer"": 0.29780315,
+    ""notes"": ""This is the sigmoid of the original decision score.""
+  }
+}",The classifier predicted good_credit because the final bad-credit log-odds were below zero.,amount|status|purpose,True,full,"The feature contributions summed to approximately +1.1240, raising the score from the intercept of -1.9817 to -0.8578. Although amount and purpose pushed toward bad_credit, status provided the largest push toward good_credit, and the final class 1 probability of 0.2978 remained below the 0.5 threshold.",,,,,,,,,,,,,,
+case_001_C2_P2_r01,case_001,C2,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_C2_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""Binary logistic regression"",
+    ""notes"": ""The supplied model uses a linear logit for class 1 (bad_credit) and a sigmoid link.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""These features have the three largest absolute contributions to the original input's score, relative to the zero transformed vector.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.867458,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.863470,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.795464,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""Contributions are in bad_credit log-odds units. The amount contribution is its standardized value times its coefficient; the other two are the coefficients for the active category indicators.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The original input values, fitted transformations, and coefficients are supplied, so the signed score components can be computed and grouped by original feature.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the final bad_credit log-odds score was below 0, corresponding to a bad_credit probability below 0.5."",
+    ""notes"": ""The feature contributions raised the score by about 1.1240 from the intercept of -1.9817, but that increase was not enough to cross the threshold. Amount and purpose were the largest upward contributions, and status was the largest downward contribution.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.867458,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""The model standardizes the recorded value 9055 and multiplies it by the fitted amount coefficient. The resulting positive term raises the bad_credit log-odds relative to the reference.""
+  },
+  ""q6b"": {
+    ""answer"": {
+      ""predicted_class"": ""bad_credit"",
+      ""prediction_changed"": ""yes""
+    },
+    ""notes"": ""Applying the same fitted standardization and coefficient to the new recorded amount increases the score by about 1.03110, from -0.85778 to 0.17332. All other terms stay fixed, so the score crosses the threshold of 0.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.85778,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""This is the intercept plus all feature contributions for the original input.""
+  },
+  ""q8"": {
+    ""answer"": 0.29780,
+    ""notes"": ""This is the sigmoid of the original decision score and is the fitted probability of class 1 (bad_credit).""
+  }
+}","The classifier predicted good_credit because the final bad_credit log-odds score was below 0, corresponding to a bad_credit probability below 0.5.",amount|status|purpose,True,full,"The feature contributions raised the score by about 1.1240 from the intercept of -1.9817, but that increase was not enough to cross the threshold. Amount and purpose were the largest upward contributions, and status was the largest downward contribution.",,,,,,,,,,,,,,
+case_001_A4_P0_r01,case_001,A4,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_A4_P0.txt,"The classifier predicted **`good_credit`** because its estimated probability of **`bad_credit`** was **below 0.5**. The inference code assigns `bad_credit` at or above 0.5, so a tie would not have produced this prediction.
+
+The training code shows how the model reached that score, but not which features drove it for this applicant. The model standardizes `duration`, `amount`, and `age` using the training-set means and scales, one-hot encodes the categorical fields, and adds up the resulting feature values multiplied by their fitted coefficients, plus an intercept. Positive contributions push the score toward `bad_credit`; negative contributions push it toward `good_credit`. The supplied code does not contain the fitted coefficients or preprocessing parameters, so it would be speculative to say, for example, whether the amount of `9055` pushed this prediction toward or away from `good_credit`.
+
+If you have the saved model, this code shows the exact contributions to the `bad_credit` log-odds for this row (`input_row` is the supplied input dictionary):
+
+```python
+import pandas as pd
+
+model = load_model(model_path)
+X = pd.DataFrame([input_row])
+
+prep = model.named_steps[""preprocessor""]
+clf = model.named_steps[""classifier""]
+contributions = pd.Series(
+    prep.transform(X)[0] * clf.coef_[0],
+    index=prep.get_feature_names_out(),
+)
+ranked = contributions[contributions != 0]
+ranked = ranked.reindex(ranked.abs().sort_values(ascending=False).index)
+
+_, p_bad = predict(model, X)
+print(""P(bad_credit):"", p_bad[0])
+print(""Intercept:"", clf.intercept_[0])
+print(""Contributions, largest absolute effect first:\n"", ranked)
+```
+
+The intercept plus these contributions gives the model’s total log-odds. The largest negative entries show which encoded features most strongly supported `good_credit` in the model’s calculation—not which factors causally determine creditworthiness.","The classifier predicted **`good_credit`** because its estimated probability of **`bad_credit`** was **below 0.5**. The inference code assigns `bad_credit` at or above 0.5, so a tie would not have produced this prediction.
+
+The training code shows how the model reached that score, but not which features drove it for this applicant. The model standardizes `duration`, `amount`, and `age` using the training-set means and scales, one-hot encodes the categorical fields, and adds up the resulting feature values multiplied by their fitted coefficients, plus an intercept. Positive contributions push the score toward `bad_credit`; negative contributions push it toward `good_credit`. The supplied code does not contain the fitted coefficients or preprocessing parameters, so it would be speculative to say, for example, whether the amount of `9055` pushed this prediction toward or away from `good_credit`.
+
+If you have the saved model, this code shows the exact contributions to the `bad_credit` log-odds for this row (`input_row` is the supplied input dictionary):
+
+```python
+import pandas as pd
+
+model = load_model(model_path)
+X = pd.DataFrame([input_row])
+
+prep = model.named_steps[""preprocessor""]
+clf = model.named_steps[""classifier""]
+contributions = pd.Series(
+    prep.transform(X)[0] * clf.coef_[0],
+    index=prep.get_feature_names_out(),
+)
+ranked = contributions[contributions != 0]
+ranked = ranked.reindex(ranked.abs().sort_values(ascending=False).index)
+
+_, p_bad = predict(model, X)
+print(""P(bad_credit):"", p_bad[0])
+print(""Intercept:"", clf.intercept_[0])
+print(""Contributions, largest absolute effect first:\n"", ranked)
+```
+
+The intercept plus these contributions gives the model’s total log-odds. The largest negative entries show which encoded features most strongly supported `good_credit` in the model’s calculation—not which factors causally determine creditworthiness.",amount|status|purpose,False,partial,,,,,,,,,,,,,,,
+case_001_C2_P3_r01,case_001,C2,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_C2_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""logistic_regression"",
+    ""notes"": ""The supplied evidence specifies a binary logistic regression with an additive log-odds score and a sigmoid link.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""These are the three largest absolute feature contributions for the original input, relative to the zero transformed vector.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.867458,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.863470,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.795464,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""The amount contribution is its standardized value times its coefficient. The status and purpose contributions are the coefficients for their active indicators, codes 4 and 6 respectively.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The supplied input values, transforms, and coefficients determine each original feature's additive contribution relative to the zero transformed vector.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the original bad-credit log-odds score was −0.857781, below the decision cutoff of zero."",
+    ""notes"": ""The feature contributions summed to about +1.123963. They raised the score from the intercept of −1.981744, but not enough to reach the cutoff. Amount and purpose were the strongest pushes toward bad_credit, while status was the strongest push toward good_credit.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.867458,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""Standardizing the recorded input value of 9055 and multiplying by its positive coefficient gives the largest absolute contribution for the original input.""
+  },
+  ""q6b"": {
+    ""answer"": {
+      ""predicted_class"": ""bad_credit"",
+      ""prediction_changed"": ""yes""
+    },
+    ""notes"": ""Replacing the recorded model input amount with 16000 and applying the same standardization raises the score by about 1.031100, from −0.857781 to +0.173318. All other terms are unchanged, so the score crosses the zero cutoff.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.857781,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""This is the intercept plus all feature contributions for the original input.""
+  },
+  ""q8"": {
+    ""answer"": 0.297803,
+    ""notes"": ""This is the sigmoid of the original decision score, giving the model's probability for class 1 (bad_credit).""
+  }
+}","The classifier predicted good_credit because the original bad-credit log-odds score was −0.857781, below the decision cutoff of zero.",amount|status|purpose,True,full,"The feature contributions summed to about +1.123963. They raised the score from the intercept of −1.981744, but not enough to reach the cutoff. Amount and purpose were the strongest pushes toward bad_credit, while status was the strongest push toward good_credit.",,,,,,,,,,,,,,
+case_001_A4_P3_r01,case_001,A4,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_A4_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""Binary logistic regression"",
+    ""notes"": ""The training code uses scikit-learn's LogisticRegression with the lbfgs solver after standardizing numeric features and one-hot encoding categorical features.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The fitted coefficients and preprocessing parameters are not supplied, so the original features cannot be ranked by absolute contribution.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Each contribution is the sum of fitted coefficient times transformed input value over the columns associated with that feature. The supplied artifacts do not provide the fitted values needed to compute those products.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The code specifies how to fit the pipeline, but neither the fitted pipeline nor the training data are supplied. The predicted label alone does not identify the feature contributions.""
+  },
+  ""q5"": {
+    ""answer"": ""The fitted pipeline assigned class 1 a probability below 0.5, so the inference rule returned class 0 (good_credit)."",
+    ""notes"": ""This explains the threshold decision. Which features pushed the score toward either class, and by how much, cannot be determined.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original amount contribution is its fitted coefficient times the standardized value of 9055. The coefficient and the fitted mean and scale are not supplied, so neither the contribution nor its direction is known.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""With all other inputs fixed, the amount increase would shift the log-odds score by 6945 times the fitted amount coefficient divided by its fitted scaler scale. Neither that shift nor the original score's distance below the zero threshold is known, so the resulting class and whether it changes cannot be determined.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The native score is the log-odds of class 1. The reported prediction implies the score is below zero, but does not reveal its numerical value.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported prediction implies the class 1 probability is strictly below 0.5, but the exact probability is not supplied and cannot be reconstructed from the label.""
+  }
+}","The fitted pipeline assigned class 1 a probability below 0.5, so the inference rule returned class 0 (good_credit).",amount|status|purpose,False,partial,"This explains the threshold decision. Which features pushed the score toward either class, and by how much, cannot be determined.",,,,,,,,,,,,,,
+case_001_A2_P3_r01,case_001,A2,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_A2_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The inference code loads a fitted model and calls predict_proba, but does not identify the model's algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The input values and predicted label do not establish the magnitudes of the feature contributions.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The fitted scoring function and any preprocessing needed to compute signed contributions relative to the transformed zero vector are not supplied.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The inference code provides the threshold rule, not the information needed to compute feature-level attributions.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The threshold rule assigns good_credit when the predicted probability of class 1 is strictly below 0.5. The evidence does not show how the original features led to that probability.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original amount of 9055 does not reveal the sign or magnitude of its contribution.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""With only amount changed to 16000, the supplied evidence does not establish whether the same fitted model and preprocessing would yield a class-1 probability below 0.5 or at least 0.5. Neither the resulting class nor whether it changes can be determined.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither the original instance's native decision score nor its scale is supplied. The 0.5 threshold applies to the probability returned by predict_proba.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original good_credit label implies a class-1 probability below 0.5, but does not identify its numerical value.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,partial,The threshold rule assigns good_credit when the predicted probability of class 1 is strictly below 0.5. The evidence does not show how the original features led to that probability.,,,,,,,,,,,,,,
+case_001_D1_P2_r01,case_001,D1,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_D1_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The supplied prediction and training input distributions do not identify the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Training feature frequencies describe how common values are, not how much they contribute to this prediction. The fitted scoring function and preprocessing are not supplied.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""No signed feature contributions are supplied, and the available evidence cannot establish their magnitudes or directions relative to the transformed zero vector.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The attribution definition specifies the reference and sign convention, but the evidence does not establish the classifier's additive score components or how they map to original features.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported label is good_credit, which maps to class 0. The fitted decision rule and the instance-specific factors behind that label are not supplied.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The training distribution shows where amount = 9055 falls, but does not show whether it raised, lowered, or left the decision score unchanged.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Both amounts fall in the same reported training interval, but that interval is a descriptive grouping, not evidence that the classifier treats them identically. Neither the fitted decision function nor a prediction for the modified input is supplied.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported class label does not establish a numerical decision score or its native scale.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""No class-1 probability or fitted probability mapping is supplied. The predicted label alone does not determine that probability.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The reported label is good_credit, which maps to class 0. The fitted decision rule and the instance-specific factors behind that label are not supplied.",,,,,,,,,,,,,,
+case_001_B2_P0_r01,case_001,B2,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_B2_P0.txt,"The classifier predicted **`good_credit`** because its estimated probability of `bad_credit` was **29.8%**, below the **50%** cutoff.
+
+The logistic regression starts with an intercept of **−1.982** on the `bad_credit` log-odds scale. For this input, the feature contributions add a net **+1.124**, raising the score to **−0.858**. The features therefore shifted the prediction toward `bad_credit` overall, but not enough to reach the decision boundary at zero log-odds.
+
+| Largest contributions toward `bad_credit` | Largest contributions toward `good_credit` |
+|---|---|
+| `amount`: +0.867 | `status`: −0.863 |
+| `purpose`: +0.795 | `personal_status_sex`: −0.535 |
+| `foreign_worker`: +0.585 | `other_installment_plans`: −0.330 |
+| `property`: +0.433 | `savings`: −0.313 |
+
+These values describe how the model scored this particular input. They are contributions to log-odds, not percentage-point changes or causal effects.","The classifier predicted **`good_credit`** because its estimated probability of `bad_credit` was **29.8%**, below the **50%** cutoff.
+
+The logistic regression starts with an intercept of **−1.982** on the `bad_credit` log-odds scale. For this input, the feature contributions add a net **+1.124**, raising the score to **−0.858**. The features therefore shifted the prediction toward `bad_credit` overall, but not enough to reach the decision boundary at zero log-odds.
+
+| Largest contributions toward `bad_credit` | Largest contributions toward `good_credit` |
+|---|---|
+| `amount`: +0.867 | `status`: −0.863 |
+| `purpose`: +0.795 | `personal_status_sex`: −0.535 |
+| `foreign_worker`: +0.585 | `other_installment_plans`: −0.330 |
+| `property`: +0.433 | `savings`: −0.313 |
+
+These values describe how the model scored this particular input. They are contributions to log-odds, not percentage-point changes or causal effects.",amount|status|purpose,True,full,,,,,,,,,,,,,,,
+case_001_C1_P1_r01,case_001,C1,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_C1_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The raw input, feature dictionary, and predicted label do not identify the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Ranking features by absolute contribution requires the fitted scoring function and preprocessing, or the grouped contributions themselves. Neither is supplied.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The predicted label does not reveal the magnitude or sign of any feature's contribution relative to the zero vector in transformed input space.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The attribution definition specifies the reference and sign convention, but the evidence does not provide the score components needed to compute feature-level contributions.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported prediction is class 0, which maps to good_credit. The fitted decision rule and the instance-specific evidence behind that choice are not supplied.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The raw amount of 9055 does not establish its signed contribution. The amount transformation and the fitted model's scoring behavior are unknown.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original label does not show how the same preprocessing and fitted decision rule would classify the input with amount set to 16000. A monotonic transformation of amount does not establish how the classifier's score or label would change.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither the numerical decision score nor its native scale is supplied, and neither can be recovered from the label alone.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""No class-1 probability or fitted probability mapping is supplied. The good_credit label alone does not determine a probability for bad_credit.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The reported prediction is class 0, which maps to good_credit. The fitted decision rule and the instance-specific evidence behind that choice are not supplied.",,,,,,,,,,,,,,
+case_001_B3_P1_r01,case_001,B3,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_B3_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""Binary logistic regression"",
+    ""notes"": ""The fitted classifier uses L2 regularization and the L-BFGS solver.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""These are the three largest absolute contributions relative to the zero transformed vector, in descending order.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.86745794,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.86347037,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.79546371,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""Contributions are in bad-credit log-odds units. For amount, the coefficient multiplies the standardized value; for status and purpose, the active indicator supplies the contribution.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The global evidence supplies the fitted transformations and coefficients needed to compute the contributions for this input.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the final bad-credit log-odds were below zero, giving a class-1 probability below 0.5."",
+    ""notes"": ""The feature contributions raised the score by about 1.1240 from the intercept of -1.9817. Amount and purpose pushed toward bad_credit, while status pushed strongly toward good_credit. After adding all contributions, the score was still negative.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.86745794,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""The amount of 9055 is above the fitted mean, and its standardized value is multiplied by a positive coefficient.""
+  },
+  ""q6b"": {
+    ""answer"": {
+      ""predicted_class"": ""bad_credit"",
+      ""prediction_changed"": ""yes""
+    },
+    ""notes"": ""Changing only amount to 16000 raises the fitted log-odds by about 1.0311, from -0.8578 to 0.1733. The new score is above the zero log-odds threshold.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.85778118,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""The score is the intercept plus all original feature contributions.""
+  },
+  ""q8"": {
+    ""answer"": 0.297803,
+    ""notes"": ""This is the sigmoid of the original decision score.""
+  }
+}","The classifier predicted good_credit because the final bad-credit log-odds were below zero, giving a class-1 probability below 0.5.",amount|status|purpose,True,full,"The feature contributions raised the score by about 1.1240 from the intercept of -1.9817. Amount and purpose pushed toward bad_credit, while status pushed strongly toward good_credit. After adding all contributions, the score was still negative.",,,,,,,,,,,,,,
+case_001_B3_P3_r01,case_001,B3,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_B3_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""Binary logistic regression"",
+    ""notes"": ""The training pipeline standardizes numeric inputs, one-hot encodes categorical inputs, and fits a logistic regression classifier using the L-BFGS solver.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""Ranked by absolute contribution to the original class-1 log-odds score, relative to the zero transformed vector.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.86745794,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.86347037,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.79546371,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""The amount contribution is its standardized value times its coefficient. The status and purpose contributions are the coefficients for the active indicators, status=4 and purpose=6.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The supplied global evidence gives the fitted transformations and coefficients needed to compute and rank the original feature contributions.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the original bad_credit probability was below 0.5."",
+    ""notes"": ""The feature contributions sum to approximately +1.12396279, raising the reference log-odds of -1.98174398 to -0.85778119. The score remains below the zero log-odds cutoff, which corresponds to a probability of 0.5.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.86745794,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""The original amount of 9055 is above the fitted mean and has a positive coefficient after standardization. It gives the largest positive contribution but does not move the total score past the cutoff.""
+  },
+  ""q6b"": {
+    ""answer"": {
+      ""predicted_class"": ""bad_credit"",
+      ""prediction_changed"": ""yes""
+    },
+    ""notes"": ""Using the same fitted scaler and coefficient, changing amount to 16000 increases its contribution from about +0.86745794 to +1.89855752. All other contributions and the intercept stay fixed, so the score rises to about +0.17331839, above the zero log-odds cutoff.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.85778119,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""This is the fitted intercept plus all original feature contributions.""
+  },
+  ""q8"": {
+    ""answer"": 0.29780313,
+    ""notes"": ""This is the sigmoid of the original log-odds score and is the predicted probability of class 1 (bad_credit).""
+  }
+}",The classifier predicted good_credit because the original bad_credit probability was below 0.5.,amount|status|purpose,True,full,"The feature contributions sum to approximately +1.12396279, raising the reference log-odds of -1.98174398 to -0.85778119. The score remains below the zero log-odds cutoff, which corresponds to a probability of 0.5.",,,,,,,,,,,,,,
+case_001_C3_P3_r01,case_001,C3,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_C3_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""logistic_regression"",
+    ""notes"": ""The local evidence explicitly identifies the fitted model as logistic regression.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""These are the three largest grouped contributions by absolute value for the original input.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.8674579375246216,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.8634703659966302,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.7954637145599415,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""These signed contributions are in bad-credit log-odds units, relative to the zero vector in transformed input space.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The supplied exact decomposition gives the contribution grouped by original feature for this input.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the intercept plus all feature contributions gave a negative bad-credit log-odds score, below the decision threshold of zero."",
+    ""notes"": ""The feature contributions netted to +1.1239627886, which did not offset the intercept of -1.9817439811. The resulting bad-credit probability was about 0.2978, below the 0.5 cutoff.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.8674579375246216,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""For the original input, amount was the strongest push toward bad_credit, but the final score still favored good_credit.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The contribution at 9055 is known, but the fitted score contribution at 16000 is not. Monotonicity alone does not quantify the score change or establish whether it crosses the decision threshold.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.8577811924983294,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""This is the intercept plus all 20 original feature contributions, before applying the sigmoid.""
+  },
+  ""q8"": {
+    ""answer"": 0.297803,
+    ""notes"": ""Applying the sigmoid to the original score gives the probability of class 1, bad_credit.""
+  }
+}","The classifier predicted good_credit because the intercept plus all feature contributions gave a negative bad-credit log-odds score, below the decision threshold of zero.",amount|status|purpose,True,full,"The feature contributions netted to +1.1239627886, which did not offset the intercept of -1.9817439811. The resulting bad-credit probability was about 0.2978, below the 0.5 cutoff.",,,,,,,,,,,,,,
+case_001_A1_P0_r01,case_001,A1,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_A1_P0.txt,"The classifier predicted `good_credit` (class `0`), but the input and predicted label alone don’t show which features drove that decision.
+
+If these fields use the standard German Credit encoding, one plausible contributor is `x01 = 4`, meaning no checking account was reported. In that dataset, this category is associated with a higher share of `good_credit` outcomes. The model may have weighed that signal alongside the 36-month loan term (`x02`) and the credit amount of 9,055 (`x05`). This is a hypothesis, not evidence of how the model weighed those features for this applicant.
+
+To verify the explanation, inspect the decision path if the model is a decision tree, or compute local feature attributions (such as SHAP values) using the trained model and its original preprocessing.","The classifier predicted `good_credit` (class `0`), but the input and predicted label alone don’t show which features drove that decision.
+
+If these fields use the standard German Credit encoding, one plausible contributor is `x01 = 4`, meaning no checking account was reported. In that dataset, this category is associated with a higher share of `good_credit` outcomes. The model may have weighed that signal alongside the 36-month loan term (`x02`) and the credit amount of 9,055 (`x05`). This is a hypothesis, not evidence of how the model weighed those features for this applicant.
+
+To verify the explanation, inspect the decision path if the model is a decision tree, or compute local feature attributions (such as SHAP values) using the trained model and its original preprocessing.",amount|status|purpose,False,unanswerable,,,,,,,,,,,,,,,
+case_001_B3_P0_r01,case_001,B3,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_B3_P0.txt,"The classifier predicted **`good_credit`** because its estimated probability of `bad_credit` was **29.8%**, below the **50%** cutoff.
+
+The model starts with an intercept of **−1.982** on the `bad_credit` log-odds scale. It then adds a contribution for each input: numeric values are standardized, and categorical values contribute the coefficient for the matching code. Positive contributions push toward `bad_credit`; negative contributions push toward `good_credit`.
+
+| Largest pushes toward `bad_credit` | Contribution | Largest pushes toward `good_credit` | Contribution |
+|---|---:|---|---:|
+| `amount = 9055` | +0.867 | `status = 4` | −0.863 |
+| `purpose = 6` | +0.795 | `personal_status_sex = 3` | −0.535 |
+| `foreign_worker = 2` | +0.585 | `other_installment_plans = 3` | −0.330 |
+| `property = 4` | +0.433 | `savings = 5` | −0.313 |
+| `duration = 36` | +0.374 | `number_credits = 1` | −0.213 |
+
+Taken together, the input contributions **raised** the score by about **1.124** from the intercept, but not enough to reach the decision boundary. The final log-odds were **−0.858**, still below the **0** that corresponds to a 50% probability of `bad_credit`.","The classifier predicted **`good_credit`** because its estimated probability of `bad_credit` was **29.8%**, below the **50%** cutoff.
+
+The model starts with an intercept of **−1.982** on the `bad_credit` log-odds scale. It then adds a contribution for each input: numeric values are standardized, and categorical values contribute the coefficient for the matching code. Positive contributions push toward `bad_credit`; negative contributions push toward `good_credit`.
+
+| Largest pushes toward `bad_credit` | Contribution | Largest pushes toward `good_credit` | Contribution |
+|---|---:|---|---:|
+| `amount = 9055` | +0.867 | `status = 4` | −0.863 |
+| `purpose = 6` | +0.795 | `personal_status_sex = 3` | −0.535 |
+| `foreign_worker = 2` | +0.585 | `other_installment_plans = 3` | −0.330 |
+| `property = 4` | +0.433 | `savings = 5` | −0.313 |
+| `duration = 36` | +0.374 | `number_credits = 1` | −0.213 |
+
+Taken together, the input contributions **raised** the score by about **1.124** from the intercept, but not enough to reach the decision boundary. The final log-odds were **−0.858**, still below the **0** that corresponds to a 50% probability of `bad_credit`.",amount|status|purpose,True,full,,,,,,,,,,,,,,,
+case_001_A2_P2_r01,case_001,A2,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_A2_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The code loads a serialized model and calls predict_proba. Neither operation identifies the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The fitted scoring function and the mapping from transformed components to original features are not provided, so the features cannot be ranked by absolute contribution.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The supplied information does not give the signed additive score components relative to the zero vector in transformed space, so neither the contributions nor their directions can be determined.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The input values, predicted label, and threshold rule are insufficient to recover the original feature-level contributions.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The threshold rule explains the label procedurally: good_credit is class 0, so the class-1 probability was strictly below 0.5. The supplied information does not explain which features drove the model's output below that threshold.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The raw amount of 9055 does not establish its signed score contribution or direction without the fitted scoring function and its input transformation.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The class-1 probability for the input with amount set to 16000 is not supplied and cannot be computed from the wrapper alone. It is therefore unknown whether the prediction would stay below the 0.5 threshold or change to bad_credit.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The classifier's native decision-score value and scale are not supplied. The code thresholds a probability; it does not establish the native score or its scale.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The good_credit label implies that the class-1 probability is in [0, 0.5), but it does not reveal the exact value.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,partial,"The threshold rule explains the label procedurally: good_credit is class 0, so the class-1 probability was strictly below 0.5. The supplied information does not explain which features drove the model's output below that threshold.",,,,,,,,,,,,,,
+case_001_B2_P2_r01,case_001,B2,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_B2_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""logistic_regression"",
+    ""notes"": ""The local evidence explicitly identifies the model type.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""These features have the three largest absolute contributions.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.8674579375246216,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.8634703659966302,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.7954637145599415,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""These are signed contributions to the bad-credit log-odds, relative to the zero transformed vector.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The evidence directly supplies the exact additive contributions grouped by original feature for this input.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the bad-credit probability was 0.2978, below the 0.5 threshold."",
+    ""notes"": ""The feature contributions summed to +1.1240, which was not enough to offset the intercept of -1.9817. The resulting bad-credit log-odds were -0.8578.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.8674579375246216,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""For the original input, amount added to the bad-credit log-odds. This is an attribution, not the effect of changing the raw amount.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The evidence gives the contribution at amount = 9055 only. It does not supply the fitted preprocessing and coefficients needed to compute the score at amount = 16000, or the score for that modified input.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.8577811924983294,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""The score is the intercept plus all 20 grouped feature contributions.""
+  },
+  ""q8"": {
+    ""answer"": 0.2978,
+    ""notes"": ""Applying the sigmoid to the original decision score gives the probability of class 1 (bad_credit), rounded to four decimal places.""
+  }
+}","The classifier predicted good_credit because the bad-credit probability was 0.2978, below the 0.5 threshold.",amount|status|purpose,True,full,"The feature contributions summed to +1.1240, which was not enough to offset the intercept of -1.9817. The resulting bad-credit log-odds were -0.8578.",,,,,,,,,,,,,,
+case_001_C2_P0_r01,case_001,C2,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_C2_P0.txt,"The classifier predicted **`good_credit`** because its estimated probability of `bad_credit` was **29.8%**, below the **50%** cutoff.
+
+The logistic regression starts with a `bad_credit` log-odds score of **−1.982**. This applicant’s features add a net **+1.124**, raising the score to **−0.858**. So the features collectively pushed the score toward `bad_credit` relative to the model’s baseline, but not far enough to cross the decision threshold.
+
+| Largest contributions lowering the `bad_credit` score | Log-odds change | Largest contributions raising the `bad_credit` score | Log-odds change |
+|---|---:|---|---:|
+| Checking account: at least 200 DM or salary for at least one year | −0.863 | Recorded loan amount: 9,055, above the model’s mean | +0.867 |
+| Combined marital status and sex code: male, married or widowed | −0.535 | Loan purpose: repairs | +0.795 |
+| No installment plans with other providers | −0.330 | Foreign worker indicator: no | +0.585 |
+| Savings: at least 1,000 DM | −0.313 | Recorded property: real estate | +0.433 |
+| One credit at this bank, including the current credit | −0.213 | Loan term: 36 months, above the model’s mean | +0.374 |
+
+These values describe how the trained model used the recorded inputs, not what causes credit risk or whether those inputs are appropriate for lending decisions.","The classifier predicted **`good_credit`** because its estimated probability of `bad_credit` was **29.8%**, below the **50%** cutoff.
+
+The logistic regression starts with a `bad_credit` log-odds score of **−1.982**. This applicant’s features add a net **+1.124**, raising the score to **−0.858**. So the features collectively pushed the score toward `bad_credit` relative to the model’s baseline, but not far enough to cross the decision threshold.
+
+| Largest contributions lowering the `bad_credit` score | Log-odds change | Largest contributions raising the `bad_credit` score | Log-odds change |
+|---|---:|---|---:|
+| Checking account: at least 200 DM or salary for at least one year | −0.863 | Recorded loan amount: 9,055, above the model’s mean | +0.867 |
+| Combined marital status and sex code: male, married or widowed | −0.535 | Loan purpose: repairs | +0.795 |
+| No installment plans with other providers | −0.330 | Foreign worker indicator: no | +0.585 |
+| Savings: at least 1,000 DM | −0.313 | Recorded property: real estate | +0.433 |
+| One credit at this bank, including the current credit | −0.213 | Loan term: 36 months, above the model’s mean | +0.374 |
+
+These values describe how the trained model used the recorded inputs, not what causes credit risk or whether those inputs are appropriate for lending decisions.",amount|status|purpose,True,full,,,,,,,,,,,,,,,
+case_001_A0_P0_r01,case_001,A0,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_A0_P0.txt,"The classifier predicted **`good_credit` (class 0)**. The input and prediction alone don’t reveal which features drove that decision, but they suggest a plausible explanation.
+
+If this dataset uses the common German Credit encoding, `status = 4` means **no checking account**. That category can be associated with better outcomes in the training data than having a low or overdrawn balance; it does not mean the applicant has a high balance. The model may also have treated the relatively low installment-rate category (`2`) and the single existing credit (`1`) as favorable. Those signals could have outweighed the larger loan amount (`9,055`) and the 36-month term.
+
+That is a hypothesis, not a verified explanation. To identify what actually pushed this case toward `good_credit`, we’d need the trained model and its feature encodings, then inspect the decision path or compute per-feature contributions for this prediction.","The classifier predicted **`good_credit` (class 0)**. The input and prediction alone don’t reveal which features drove that decision, but they suggest a plausible explanation.
+
+If this dataset uses the common German Credit encoding, `status = 4` means **no checking account**. That category can be associated with better outcomes in the training data than having a low or overdrawn balance; it does not mean the applicant has a high balance. The model may also have treated the relatively low installment-rate category (`2`) and the single existing credit (`1`) as favorable. Those signals could have outweighed the larger loan amount (`9,055`) and the 36-month term.
+
+That is a hypothesis, not a verified explanation. To identify what actually pushed this case toward `good_credit`, we’d need the trained model and its feature encodings, then inspect the decision path or compute per-feature contributions for this prediction.",amount|status|purpose,False,unanswerable,,,,,,,,,,,,,,,
+case_001_D1_P0_r01,case_001,D1,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_D1_P0.txt,"The classifier predicted **`good_credit` (class 0)**. The supplied data describe how common the applicant’s values were in training, but they do not show why the classifier chose that label.
+
+- **The loan is larger and longer than most in the training set.** The amount, 9,055, is well above the median of 2,278.50 and the upper-quartile cutoff of 3,877.25. The duration, 36, is twice the median of 18; only 23.1% of training records had durations above 24.
+- **Several categorical values are common.** `status = 4` is the most frequent status code (39.9%), `credit_history = 2` appears in 54.0% of records, and `other_installment_plans = 3` appears in 80.9%.
+- **Other codes are less common.** `purpose = 6` appears in 5.3% of records, and `housing = 3` appears in 11.0%.
+
+These frequencies are calculated across all training inputs, not separately by credit class. A common value is not necessarily favorable, and an uncommon value is not necessarily unfavorable. The data therefore do not establish whether any of these features supported or opposed `good_credit`. To explain this specific decision, we would need evidence from the fitted model, such as its decision path or feature contributions for this record.","The classifier predicted **`good_credit` (class 0)**. The supplied data describe how common the applicant’s values were in training, but they do not show why the classifier chose that label.
+
+- **The loan is larger and longer than most in the training set.** The amount, 9,055, is well above the median of 2,278.50 and the upper-quartile cutoff of 3,877.25. The duration, 36, is twice the median of 18; only 23.1% of training records had durations above 24.
+- **Several categorical values are common.** `status = 4` is the most frequent status code (39.9%), `credit_history = 2` appears in 54.0% of records, and `other_installment_plans = 3` appears in 80.9%.
+- **Other codes are less common.** `purpose = 6` appears in 5.3% of records, and `housing = 3` appears in 11.0%.
+
+These frequencies are calculated across all training inputs, not separately by credit class. A common value is not necessarily favorable, and an uncommon value is not necessarily unfavorable. The data therefore do not establish whether any of these features supported or opposed `good_credit`. To explain this specific decision, we would need evidence from the fitted model, such as its decision path or feature contributions for this record.",amount|status|purpose,False,unanswerable,,,,,,,,,,,,,,,
+case_001_A4_P2_r01,case_001,A4,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_A4_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""Logistic regression"",
+    ""notes"": ""The pipeline fits an L2-regularized logistic regression with C=1.0 using the LBFGS solver.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Ranking the original features by absolute contribution requires the fitted coefficients and the transformed values for this input. Neither is supplied.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Each feature's contribution is the sum of its transformed values multiplied by their corresponding fitted coefficients. The supplied code does not provide those fitted values, so neither the signed contributions nor their directions can be determined.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The code specifies how preprocessing and classification are fitted, but it does not supply the fitted model or the parameters needed to compute the original feature attributions.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The threshold rule explains the label: the classifier returned good_credit because its estimated probability of bad_credit was below 0.5. The supplied information does not show which features pushed the score below the threshold or by how much.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The contribution is the fitted amount coefficient multiplied by the standardized value of 9055. The coefficient and the fitted mean and scale for amount are not supplied.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Holding all other inputs fixed, the score would change by the fitted amount coefficient times 6945 divided by the fitted scale for amount. Without those parameters or the original score's distance below zero, the resulting class cannot be determined.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The native score is on the class-1 log-odds scale. The good_credit prediction implies a score below zero, but the exact value is not supplied and cannot be reconstructed from the code alone.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The predicted label implies that the class-1 probability is below 0.5, but it does not reveal the exact probability.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,partial,The threshold rule explains the label: the classifier returned good_credit because its estimated probability of bad_credit was below 0.5. The supplied information does not show which features pushed the score below the threshold or by how much.,,,,,,,,,,,,,,
+case_001_C3_P2_r01,case_001,C3,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_C3_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""logistic_regression"",
+    ""notes"": ""The local evidence explicitly identifies the model type as logistic regression.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""These are the three largest grouped feature contributions by absolute value, in descending order.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.8674579375246216,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.8634703659966302,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.7954637145599415,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""These are signed contributions to bad-credit log odds relative to the zero transformed vector, not causal effects.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The evidence directly supplies the exact additive contributions grouped by original feature for this instance.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the final bad-credit probability was 0.2978, below the 0.5 threshold."",
+    ""notes"": ""The feature contributions increased the score by 1.1239627886 overall. Although amount and purpose pushed toward bad_credit and status pushed toward good_credit, the net increase was not enough to offset the negative intercept. The final log-odds score was -0.8577811925.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.8674579375246216,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""At the observed value of 9055, amount was the largest contributor by absolute magnitude and pushed the score toward bad_credit.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The evidence gives the amount contribution at 9055 but not the fitted transformation or the resulting contribution at 16000. Monotonicity alone does not establish whether the modified score reaches the decision threshold.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.8577811925,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""The score is the intercept plus all 20 signed feature contributions.""
+  },
+  ""q8"": {
+    ""answer"": 0.297803,
+    ""notes"": ""Applying the sigmoid to the original log-odds score gives the predicted probability of class 1 (bad_credit).""
+  }
+}","The classifier predicted good_credit because the final bad-credit probability was 0.2978, below the 0.5 threshold.",amount|status|purpose,True,full,"The feature contributions increased the score by 1.1239627886 overall. Although amount and purpose pushed toward bad_credit and status pushed toward good_credit, the net increase was not enough to offset the negative intercept. The final log-odds score was -0.8577811925.",,,,,,,,,,,,,,
+case_001_D2_P2_r01,case_001,D2,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_D2_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The supplied prediction and training summaries do not identify the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Ranking features requires the fitted model's contributions for this input. Univariate training associations do not establish that ranking.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The signed score components relative to the transformed zero-vector reference are not supplied, and the fitted model and preprocessing needed to compute them are unavailable.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The evidence contains neither feature-level attributions nor enough information to reconstruct them.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported prediction is good_credit (class 0), but the fitted decision rule and its evaluation for this input are not supplied. Training-group label rates describe observed associations, not why this classifier predicted class 0.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The training group containing amount = 9055 had a class 1 rate of 0.4400, but that rate determines neither the sign nor the magnitude of amount's contribution.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Both amounts fall in the same reported training interval, but that does not imply the classifier treats them identically. The modified input must be evaluated with the same fitted model and preprocessing, or its prediction must be supplied.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither the original decision score nor its native scale is supplied. The class label does not identify either.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""No model probability or way to compute one is supplied. The overall and group-specific training label rates are not this instance's predicted probability.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The reported prediction is good_credit (class 0), but the fitted decision rule and its evaluation for this input are not supplied. Training-group label rates describe observed associations, not why this classifier predicted class 0.",,,,,,,,,,,,,,
+case_001_C1_P3_r01,case_001,C1,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_C1_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The raw input, feature dictionary, and predicted label do not identify the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""No feature contributions or fitted scoring mechanism are supplied, so the features cannot be ranked by absolute contribution.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The attribution definition explains how to interpret signs, but the evidence does not establish any feature's contribution or direction.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The feature dictionary describes the raw inputs, not their mapping into the transformed space or their additive score components relative to the zero reference.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The supplied prediction is good_credit, which maps to class 0. The fitted decision rule and instance-specific contributions are not supplied, so the reason for that prediction cannot be established.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Knowing that amount is subject to an unknown monotonic transformation does not establish its signed contribution to the original score.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original label does not reveal how the same fitted preprocessing and classifier would evaluate the input with only amount changed to 16000. Neither the resulting class nor whether it changes can be determined.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The predicted label does not provide the original numerical decision score or identify its native scale.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""No class-1 probability or fitted rule for computing it is supplied. The good_credit label alone does not determine that probability.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The supplied prediction is good_credit, which maps to class 0. The fitted decision rule and instance-specific contributions are not supplied, so the reason for that prediction cannot be established.",,,,,,,,,,,,,,
+case_001_D2_P0_r01,case_001,D2,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_D2_P0.txt,"The classifier predicted **`good_credit` (class 0)**. In the training data, the clearest patterns consistent with that prediction were `status = 4` and `savings = 5`. Their observed `bad_credit` rates were **12.2% (34/279)** and **17.1% (22/129)**, respectively, compared with **30.0% (210/700)** overall.
+
+Other features pointed in the opposite direction:
+
+| Input feature | Matching training group | Observed `bad_credit` rate |
+|---|---|---:|
+| `amount = 9055` | Amount above 3877.25 | 44.0% (77/175) |
+| `duration = 36` | Duration above 24 | 42.6% (69/162) |
+| `property = 4` | Code 4 | 44.1% (49/111) |
+| `purpose = 6` | Code 6 | 48.6% (18/37) |
+| `housing = 3` | Code 3 | 41.6% (32/77) |
+
+So the prediction is consistent with the favorable patterns for `status` and `savings`, but the training evidence is mixed. These rates describe **one feature at a time**; they are not the applicant’s risk score and do not show which features the classifier actually relied on. Confirming why the model chose this class would require the fitted model’s decision logic or an instance-level attribution.","The classifier predicted **`good_credit` (class 0)**. In the training data, the clearest patterns consistent with that prediction were `status = 4` and `savings = 5`. Their observed `bad_credit` rates were **12.2% (34/279)** and **17.1% (22/129)**, respectively, compared with **30.0% (210/700)** overall.
+
+Other features pointed in the opposite direction:
+
+| Input feature | Matching training group | Observed `bad_credit` rate |
+|---|---|---:|
+| `amount = 9055` | Amount above 3877.25 | 44.0% (77/175) |
+| `duration = 36` | Duration above 24 | 42.6% (69/162) |
+| `property = 4` | Code 4 | 44.1% (49/111) |
+| `purpose = 6` | Code 6 | 48.6% (18/37) |
+| `housing = 3` | Code 3 | 41.6% (32/77) |
+
+So the prediction is consistent with the favorable patterns for `status` and `savings`, but the training evidence is mixed. These rates describe **one feature at a time**; they are not the applicant’s risk score and do not show which features the classifier actually relied on. Confirming why the model chose this class would require the fitted model’s decision logic or an instance-level attribution.",amount|status|purpose,False,unanswerable,,,,,,,,,,,,,,,
+case_001_B3_P2_r01,case_001,B3,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_B3_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""Logistic regression"",
+    ""notes"": ""The fitted pipeline uses scikit-learn's LogisticRegression classifier.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""Ranked by absolute contribution to the class-1 log-odds relative to the zero transformed vector.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.867458,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.863470,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.795464,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""Each contribution is the sum of the coefficient times the transformed value for that feature's terms.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The raw input, fitted transformations, and coefficients are supplied, so the additive contributions can be computed and grouped by original feature.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the class-1 log-odds were below zero, giving a bad_credit probability below 0.5."",
+    ""notes"": ""The feature contributions sum to about +1.123963, which raises the intercept of -1.981744 to -0.857781. Amount and purpose were the largest pushes toward bad_credit, while status was the largest push toward good_credit.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.867458,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""The amount of 9055 is above the fitted mean, so its standardized value multiplied by the positive coefficient adds to the bad_credit log-odds.""
+  },
+  ""q6b"": {
+    ""answer"": {
+      ""predicted_class"": ""bad_credit"",
+      ""prediction_changed"": ""yes""
+    },
+    ""notes"": ""Changing only amount from 9055 to 16000 increases the log-odds by about 1.031100, from -0.857781 to +0.173318. This crosses the zero log-odds boundary, which corresponds to a probability of 0.5.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.857781,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""The score is the fitted intercept plus all feature contributions for the original input.""
+  },
+  ""q8"": {
+    ""answer"": 0.297803,
+    ""notes"": ""This is the sigmoid of the original class-1 log-odds.""
+  }
+}","The classifier predicted good_credit because the class-1 log-odds were below zero, giving a bad_credit probability below 0.5.",amount|status|purpose,True,full,"The feature contributions sum to about +1.123963, which raises the intercept of -1.981744 to -0.857781. Amount and purpose were the largest pushes toward bad_credit, while status was the largest push toward good_credit.",,,,,,,,,,,,,,
+case_001_B1_P0_r01,case_001,B1,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_B1_P0.txt,"The classifier predicted **`good_credit`** because it estimated a **29.8% probability of `bad_credit`**, below the 50% decision threshold.
+
+The model starts with an intercept of **−1.982** and adds the contributions from the input features. Positive contributions push the prediction toward `bad_credit`; negative contributions push it toward `good_credit`.
+
+| Largest pushes toward `bad_credit` | Log-odds change | Largest pushes toward `good_credit` | Log-odds change |
+|---|---:|---|---:|
+| Amount (9,055) | +0.867 | Status (code 4) | −0.863 |
+| Purpose (code 6) | +0.795 | Personal status/sex (code 3) | −0.535 |
+| Foreign worker (code 2) | +0.585 | Other installment plans (code 3) | −0.330 |
+| Property (code 4) | +0.433 | Savings (code 5) | −0.313 |
+| Duration (36) | +0.374 | Number of credits (code 1) | −0.213 |
+
+Including the smaller contributions, the features added **+1.124** to the intercept. So the input raised the model’s `bad_credit` score relative to its zero-transformed-input reference, but the final log-odds were still **−0.858**, below the decision boundary of zero.","The classifier predicted **`good_credit`** because it estimated a **29.8% probability of `bad_credit`**, below the 50% decision threshold.
+
+The model starts with an intercept of **−1.982** and adds the contributions from the input features. Positive contributions push the prediction toward `bad_credit`; negative contributions push it toward `good_credit`.
+
+| Largest pushes toward `bad_credit` | Log-odds change | Largest pushes toward `good_credit` | Log-odds change |
+|---|---:|---|---:|
+| Amount (9,055) | +0.867 | Status (code 4) | −0.863 |
+| Purpose (code 6) | +0.795 | Personal status/sex (code 3) | −0.535 |
+| Foreign worker (code 2) | +0.585 | Other installment plans (code 3) | −0.330 |
+| Property (code 4) | +0.433 | Savings (code 5) | −0.313 |
+| Duration (36) | +0.374 | Number of credits (code 1) | −0.213 |
+
+Including the smaller contributions, the features added **+1.124** to the intercept. So the input raised the model’s `bad_credit` score relative to its zero-transformed-input reference, but the final log-odds were still **−0.858**, below the decision boundary of zero.",amount|status|purpose,True,full,,,,,,,,,,,,,,,
+case_001_B1_P2_r01,case_001,B1,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_B1_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""logistic_regression"",
+    ""notes"": ""The supplied model is binary logistic regression with a sigmoid link.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""Ranked by absolute contribution to the original instance's score.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.867458,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.863470,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.795464,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""Contributions are in bad-credit log-odds relative to the zero transformed vector.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The input values, transformations, and fitted coefficients are all supplied, so each feature's contribution can be computed by summing its transformed values multiplied by their coefficients.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the final bad-credit log-odds score was below zero."",
+    ""notes"": ""The feature contributions summed to approximately +1.123963, raising the score from the intercept of −1.981744 to −0.857781. That corresponds to a bad-credit probability of about 0.297803, below the 0.5 threshold.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.867458,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""The amount of 9055 was above the supplied standardization mean. Its standardized value multiplied by the positive fitted coefficient raised the bad-credit log-odds.""
+  },
+  ""q6b"": {
+    ""answer"": {
+      ""predicted_class"": ""bad_credit"",
+      ""prediction_changed"": ""yes""
+    },
+    ""notes"": ""With all other inputs fixed, changing amount to 16000 increases the score by approximately 1.031100, from −0.857781 to +0.173318. The new score is above the zero log-odds threshold, so the class changes.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.857781,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""The score is the intercept plus all original feature contributions.""
+  },
+  ""q8"": {
+    ""answer"": 0.297803,
+    ""notes"": ""This is the sigmoid of the original decision score.""
+  }
+}",The classifier predicted good_credit because the final bad-credit log-odds score was below zero.,amount|status|purpose,True,full,"The feature contributions summed to approximately +1.123963, raising the score from the intercept of −1.981744 to −0.857781. That corresponds to a bad-credit probability of about 0.297803, below the 0.5 threshold.",,,,,,,,,,,,,,
+case_001_A3_P0_r01,case_001,A3,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_A3_P0.txt,"The classifier predicted **`good_credit` (class 0)** because the applicant’s weighted feature values put the model’s score on the class-0 side of its decision boundary. The training code shows how that score was computed, but it doesn’t contain the fitted coefficients or scaling statistics needed to identify which features drove this particular prediction.
+
+For this applicant, the pipeline:
+
+- **Standardized the numeric values** `duration=36`, `amount=9055`, and `age=35` using the means and scales learned from the training data.
+- **One-hot encoded the categorical values**, such as `status=4` and `savings=5`. These numbers are category labels, not magnitudes. If a category was unseen during training, its feature block is all zeros.
+- **Multiplied each transformed value by its fitted coefficient** and added those contributions to the intercept. With the fitted class order `[0, 1]`, a negative score favors `good_credit`, a positive score favors `bad_credit`, and an exact tie is assigned to class 0.
+
+To see what actually drove this prediction, run the following with `model_path` set to the saved artifact and `input_record` set to the supplied `""input""` dictionary:
+
+```python
+import joblib
+import pandas as pd
+
+model = joblib.load(model_path)
+row = pd.DataFrame([input_record])
+preprocessor = model.named_steps[""preprocessor""]
+classifier = model.named_steps[""classifier""]
+
+contributions = pd.Series(
+    preprocessor.transform(row)[0] * classifier.coef_[0],
+    index=preprocessor.get_feature_names_out(),
+)
+ranked = contributions.loc[contributions.abs().sort_values(ascending=False).index]
+
+print(""Class order:"", classifier.classes_)
+print(""Intercept:"", classifier.intercept_[0])
+print(""Decision score:"", model.decision_function(row)[0])
+print(ranked[ranked.ne(0)].to_string())
+```
+
+With class order `[0, 1]`, the largest negative contributions show what pushed this applicant most strongly toward `good_credit`; positive contributions show what pushed in the opposite direction. The label alone doesn’t reveal which features mattered most or how close the decision was.","The classifier predicted **`good_credit` (class 0)** because the applicant’s weighted feature values put the model’s score on the class-0 side of its decision boundary. The training code shows how that score was computed, but it doesn’t contain the fitted coefficients or scaling statistics needed to identify which features drove this particular prediction.
+
+For this applicant, the pipeline:
+
+- **Standardized the numeric values** `duration=36`, `amount=9055`, and `age=35` using the means and scales learned from the training data.
+- **One-hot encoded the categorical values**, such as `status=4` and `savings=5`. These numbers are category labels, not magnitudes. If a category was unseen during training, its feature block is all zeros.
+- **Multiplied each transformed value by its fitted coefficient** and added those contributions to the intercept. With the fitted class order `[0, 1]`, a negative score favors `good_credit`, a positive score favors `bad_credit`, and an exact tie is assigned to class 0.
+
+To see what actually drove this prediction, run the following with `model_path` set to the saved artifact and `input_record` set to the supplied `""input""` dictionary:
+
+```python
+import joblib
+import pandas as pd
+
+model = joblib.load(model_path)
+row = pd.DataFrame([input_record])
+preprocessor = model.named_steps[""preprocessor""]
+classifier = model.named_steps[""classifier""]
+
+contributions = pd.Series(
+    preprocessor.transform(row)[0] * classifier.coef_[0],
+    index=preprocessor.get_feature_names_out(),
+)
+ranked = contributions.loc[contributions.abs().sort_values(ascending=False).index]
+
+print(""Class order:"", classifier.classes_)
+print(""Intercept:"", classifier.intercept_[0])
+print(""Decision score:"", model.decision_function(row)[0])
+print(ranked[ranked.ne(0)].to_string())
+```
+
+With class order `[0, 1]`, the largest negative contributions show what pushed this applicant most strongly toward `good_credit`; positive contributions show what pushed in the opposite direction. The label alone doesn’t reveal which features mattered most or how close the decision was.",amount|status|purpose,False,partial,,,,,,,,,,,,,,,
+case_001_D2_P3_r01,case_001,D2,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_D2_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The supplied class label and training summaries do not identify the fitted classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The three largest absolute contributions cannot be ranked without the fitted scoring rule and preprocessing, or equivalent instance-level attribution data.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The training-group class rates are descriptive associations, not signed score contributions relative to the transformed zero vector.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The attribution definition specifies what to compute, but the evidence does not provide the fitted model, its preprocessing, or the original instance's score decomposition.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The supplied prediction establishes that the classifier assigned class 0 (good_credit). It does not show how the fitted classifier reached that decision or which features drove it.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The training group containing amount = 9055 had a class 1 rate of 0.4400. That rate does not establish the sign or magnitude of amount's contribution to this prediction.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Both amounts fall in the same training-summary interval, but that does not establish that the fitted preprocessing or classifier treats them identically. No fitted scoring rule or prediction for the modified input is supplied.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original class label does not reveal the numerical decision score or its native scale.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither a model probability for the original input nor a way to compute it is supplied. The empirical training rates are not instance-level model probabilities.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,The supplied prediction establishes that the classifier assigned class 0 (good_credit). It does not show how the fitted classifier reached that decision or which features drove it.,,,,,,,,,,,,,,
+case_001_C1_P0_r01,case_001,C1,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_C1_P0.txt,"The classifier labeled this application **`good_credit` (class 0)**. The exact reason cannot be determined from the input and label alone: the feature dictionary explains what each value means, but not how the trained model used it.
+
+Several recorded facts are consistent with the prediction:
+
+- **Checking and savings:** The checking-account category indicates a balance of at least 200 DM or salary for at least one year, and the savings category indicates at least 1,000 DM.
+- **Credit history and other obligations:** The credit-history code means either no prior credit or all prior credit paid on time. No installment plans with other providers are recorded.
+- **Housing and assets:** The record indicates home ownership and lists real estate as the most valuable property.
+
+The application also records a **36-month term** and installments of **25% to below 35% of disposable income**. The amount is recorded as `9055`, but the unknown transformation means it should not be read as a literal loan amount of 9,055 DM.
+
+These are plausible factors, not verified reasons for the model’s decision. To establish which features pushed this prediction toward `good_credit` or `bad_credit`, and whether demographic fields influenced it, we would need the trained model’s decision path or instance-level feature attributions.","The classifier labeled this application **`good_credit` (class 0)**. The exact reason cannot be determined from the input and label alone: the feature dictionary explains what each value means, but not how the trained model used it.
+
+Several recorded facts are consistent with the prediction:
+
+- **Checking and savings:** The checking-account category indicates a balance of at least 200 DM or salary for at least one year, and the savings category indicates at least 1,000 DM.
+- **Credit history and other obligations:** The credit-history code means either no prior credit or all prior credit paid on time. No installment plans with other providers are recorded.
+- **Housing and assets:** The record indicates home ownership and lists real estate as the most valuable property.
+
+The application also records a **36-month term** and installments of **25% to below 35% of disposable income**. The amount is recorded as `9055`, but the unknown transformation means it should not be read as a literal loan amount of 9,055 DM.
+
+These are plausible factors, not verified reasons for the model’s decision. To establish which features pushed this prediction toward `good_credit` or `bad_credit`, and whether demographic fields influenced it, we would need the trained model’s decision path or instance-level feature attributions.",amount|status|purpose,False,unanswerable,,,,,,,,,,,,,,,
+case_001_D1_P1_r01,case_001,D1,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_D1_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The prediction and training feature summaries do not identify the classifier's algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Ranking features requires their fitted-model contributions relative to the zero vector in transformed space. Training frequencies and quartiles do not establish that ranking.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Neither the signed contribution values nor their directions are supplied or derivable from the class label and training summaries.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The fitted model and preprocessing, or equivalent attribution evidence, are missing.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The fitted classifier assigned class 0, which maps to good_credit. The label alone does not reveal the decision rule or which features drove the result.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The position of amount = 9055 in the training distribution does not establish the sign or magnitude of its model contribution.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Determining whether the class changes requires evaluating the modified input with the same fitted preprocessing and classifier. Both amounts fall in the same reported training interval, but that interval is descriptive and does not establish that the model treats them identically.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither the numerical decision score nor its native scale is supplied. The class label does not identify either.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""No class-1 probability is supplied, and the class label alone does not determine one.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The fitted classifier assigned class 0, which maps to good_credit. The label alone does not reveal the decision rule or which features drove the result.",,,,,,,,,,,,,,
+case_001_A3_P1_r01,case_001,A3,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_A3_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""Binary logistic regression"",
+    ""notes"": ""The pipeline uses scikit-learn's LogisticRegression with the L-BFGS solver.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Ranking the original features requires the fitted coefficients and the transformed input values. The training code does not provide the fitted parameters.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Each signed contribution is the sum of coefficient-times-value products over the transformed columns belonging to that feature. Neither the magnitudes nor the directions can be recovered from the predicted label.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The fitted preprocessing parameters and classifier coefficients needed to compute the feature contributions are missing.""
+  },
+  ""q5"": {
+    ""answer"": ""The fitted pipeline assigned this input to class 0 (good_credit)."",
+    ""notes"": ""The pipeline standardizes the numerical inputs and one-hot encodes the categorical inputs, then adds the weighted transformed values to the intercept. Class 0 is selected when the resulting class-1 log-odds score is at or below zero. The label identifies which side of the threshold the score was on, but not which features drove the result.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The contribution of amount is its fitted coefficient multiplied by (9055 minus the fitted mean) divided by the fitted scale. Those parameters are not supplied, so neither the contribution nor its direction is known.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""With all other inputs fixed, the score would change by the fitted amount coefficient times 6945 divided by the fitted amount scale. Without those parameters and the original score, it is not possible to know whether the new score would exceed zero.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The native score is the log-odds of class 1 versus class 0. The reported class implies a score at or below zero, but its numerical value requires the fitted preprocessing, coefficients, and intercept.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The class-1 probability is the logistic sigmoid of the decision score. The label bounds it above by 0.5 but does not specify its value.""
+  }
+}",The fitted pipeline assigned this input to class 0 (good_credit).,amount|status|purpose,False,partial,"The pipeline standardizes the numerical inputs and one-hot encodes the categorical inputs, then adds the weighted transformed values to the intercept. Class 0 is selected when the resulting class-1 log-odds score is at or below zero. The label identifies which side of the threshold the score was on, but not which features drove the result.",,,,,,,,,,,,,,
+case_001_C3_P1_r01,case_001,C3,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_C3_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""logistic_regression"",
+    ""notes"": ""The local evidence identifies the model as logistic regression with a sigmoid link.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""These are the three largest contributions by absolute value after grouping by original feature.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.8674579375246216,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.8634703659966302,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.7954637145599415,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""The signed contributions are on the bad_credit_log_odds scale, relative to the zero vector in transformed feature space.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The evidence provides the exact grouped contributions for the original input, so no reconstruction of the fitted model or preprocessing is needed for Q2 or Q3.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the bad_credit probability was about 0.2978, below the 0.5 threshold."",
+    ""notes"": ""The feature contributions summed to +1.1240, which did not offset the −1.9817 intercept. The largest push toward good_credit came from status, while amount and purpose pushed toward bad_credit. The final log-odds remained negative.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.8674579375246216,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""At the original input, amount raised the bad_credit log-odds by about 0.8675 relative to the transformed zero reference. This is not a causal effect.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The contribution at 9055 and the fact that the transformation is monotonic do not establish the fitted contribution at 16000. If all other contributions stay fixed, the new amount contribution would have to reach approximately 1.72523913 for the classifier to switch to bad_credit. The supplied evidence does not show whether it reaches that threshold.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.8577811924983294,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""The score is the intercept plus the sum of all 20 feature contributions.""
+  },
+  ""q8"": {
+    ""answer"": 0.2978031,
+    ""notes"": ""This is the sigmoid of the original bad_credit log-odds score.""
+  }
+}","The classifier predicted good_credit because the bad_credit probability was about 0.2978, below the 0.5 threshold.",amount|status|purpose,True,full,"The feature contributions summed to +1.1240, which did not offset the −1.9817 intercept. The largest push toward good_credit came from status, while amount and purpose pushed toward bad_credit. The final log-odds remained negative.",,,,,,,,,,,,,,
+case_001_D2_P1_r01,case_001,D2,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_D2_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The predicted label and training summaries do not identify the fitted classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Ranking features by absolute contribution requires the fitted model and preprocessing, or equivalent instance-level attribution evidence. The training label associations do not provide that ranking.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The signed score components relative to the zero vector in transformed input space are not supplied and cannot be recovered from the training summaries.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""Neither the fitted scoring function and preprocessing nor the original feature-level attributions are available.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported prediction is class 0 (good_credit). In the training data, status = 4 had a 12.1864% class-1 rate, below the overall 30.0000% rate. That is a training association, not evidence of how the fitted classifier used status or why it selected class 0 for this input.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The training interval containing amount = 9055 had a 44.0000% class-1 rate. This does not establish the sign or magnitude of amount's contribution to the fitted score.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Both amounts fall in the same reported training interval, but that interval summarizes the training data and need not be used by the classifier. The modified input must be evaluated with the same fitted model and preprocessing to determine whether the class changes.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The predicted label does not reveal the numerical decision score or its native scale.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""No instance-level class-1 probability or fitted probability mapping is supplied. The empirical training rates are not predicted probabilities for this input.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The reported prediction is class 0 (good_credit). In the training data, status = 4 had a 12.1864% class-1 rate, below the overall 30.0000% rate. That is a training association, not evidence of how the fitted classifier used status or why it selected class 0 for this input.",,,,,,,,,,,,,,
+case_001_A0_P2_r01,case_001,A0,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_A0_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The input and predicted label do not identify the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""No feature contributions are supplied, and the fitted model and preprocessing needed to compute and rank them are unavailable.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The predicted label does not reveal the magnitude or sign of any feature's contribution relative to the zero vector in transformed input space.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The reference and grouping rules define the attribution, but the supplied information does not provide the score components needed to compute it.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported label, good_credit, maps to class 0. The model's decision rule and the instance-specific contributions that explain this outcome are not supplied.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The raw amount of 9055 does not establish its signed score contribution or direction.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original prediction does not show how the same fitted classifier and preprocessing would handle amount = 16000 with all other inputs fixed.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither the numerical decision score nor its native scale is supplied.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The predicted label and class mapping do not specify a probability for class 1.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The reported label, good_credit, maps to class 0. The model's decision rule and the instance-specific contributions that explain this outcome are not supplied.",,,,,,,,,,,,,,
+case_001_B2_P3_r01,case_001,B2,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_B2_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""logistic_regression"",
+    ""notes"": ""The supplied local evidence explicitly identifies the model type.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""These are the three largest absolute contributions, in descending order.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {
+        ""feature_id"": ""amount"",
+        ""contribution"": 0.8674579375246216,
+        ""direction"": ""toward_class_1""
+      },
+      {
+        ""feature_id"": ""status"",
+        ""contribution"": -0.8634703659966302,
+        ""direction"": ""toward_class_0""
+      },
+      {
+        ""feature_id"": ""purpose"",
+        ""contribution"": 0.7954637145599415,
+        ""direction"": ""toward_class_1""
+      }
+    ],
+    ""notes"": ""These are additive contributions to bad-credit log-odds relative to the zero transformed vector, not causal effects.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The local evidence supplies the exact grouped contributions for all original features for this input.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the class-1 probability was below 0.5."",
+    ""notes"": ""The feature contributions sum to approximately +1.1239627886, which does not offset the intercept of −1.9817439811. The resulting log-odds of −0.8577811925 give a bad-credit probability of about 0.297803, consistent with the supplied prediction.""
+  },
+  ""q6a"": {
+    ""answer"": {
+      ""feature_id"": ""amount"",
+      ""contribution"": 0.8674579375246216,
+      ""direction"": ""toward_class_1""
+    },
+    ""notes"": ""At the original value of 9055, amount was the largest positive contribution to bad-credit log-odds, but the final score remained below the decision threshold.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The evidence gives the contribution of amount only at 9055. It does not provide the preprocessing and fitted coefficients needed to evaluate the score at 16000, so neither the resulting class nor whether it changes can be determined.""
+  },
+  ""q7"": {
+    ""answer"": {
+      ""score"": -0.8577811925,
+      ""scale"": ""bad_credit_log_odds""
+    },
+    ""notes"": ""The original score is the intercept plus the sum of all 20 grouped feature contributions.""
+  },
+  ""q8"": {
+    ""answer"": 0.297803,
+    ""notes"": ""This is the sigmoid of the original decision score.""
+  }
+}",The classifier predicted good_credit because the class-1 probability was below 0.5.,amount|status|purpose,True,full,"The feature contributions sum to approximately +1.1239627886, which does not offset the intercept of −1.9817439811. The resulting log-odds of −0.8577811925 give a bad-credit probability of about 0.297803, consistent with the supplied prediction.",,,,,,,,,,,,,,
+case_001_C2_P1_r01,case_001,C2,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_C2_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""Logistic regression"",
+    ""notes"": ""The fitted binary classifier applies a sigmoid to a linear log-odds score.""
+  },
+  ""q2"": {
+    ""answer"": [""amount"", ""status"", ""purpose""],
+    ""notes"": ""These features have the three largest absolute contributions relative to the zero transformed vector.""
+  },
+  ""q3"": {
+    ""answer"": [
+      {""feature_id"": ""amount"", ""contribution"": 0.867458, ""direction"": ""toward_class_1""},
+      {""feature_id"": ""status"", ""contribution"": -0.863470, ""direction"": ""toward_class_0""},
+      {""feature_id"": ""purpose"", ""contribution"": 0.795464, ""direction"": ""toward_class_1""}
+    ],
+    ""notes"": ""Contributions are in bad-credit log-odds units. For status and purpose, only the indicators for the observed codes (4 and 6, respectively) are active.""
+  },
+  ""q4"": {
+    ""answer"": ""yes"",
+    ""notes"": ""The supplied input values, transformations, and fitted coefficients determine the contribution of every original input feature.""
+  },
+  ""q5"": {
+    ""answer"": ""The classifier predicted good_credit because the final bad-credit log-odds score was below zero, corresponding to a class-1 probability below 0.5."",
+    ""notes"": ""The feature contributions raised the score by about 1.123963 from the intercept of -1.981744. Although amount and purpose pushed toward bad_credit and status pushed toward good_credit, the combined contributions left the score at -0.857781.""
+  },
+  ""q6a"": {
+    ""answer"": {""feature_id"": ""amount"", ""contribution"": 0.867458, ""direction"": ""toward_class_1""},
+    ""notes"": ""The recorded amount of 9055 is above the fitted mean. Multiplying its standardized value by the positive coefficient increases the bad-credit log-odds.""
+  },
+  ""q6b"": {
+    ""answer"": {""predicted_class"": ""bad_credit"", ""prediction_changed"": ""yes""},
+    ""notes"": ""Changing only the recorded amount to 16000 adds about 1.031100 to the score under the same fitted standardization and coefficient. The new score is about 0.173318, above the zero cutoff for bad_credit.""
+  },
+  ""q7"": {
+    ""answer"": {""score"": -0.857781, ""scale"": ""bad_credit_log_odds""},
+    ""notes"": ""This is the intercept plus the sum of the original input's feature contributions.""
+  },
+  ""q8"": {
+    ""answer"": 0.297803,
+    ""notes"": ""This is the sigmoid of the original score and represents the model's probability of bad_credit.""
+  }
+}","The classifier predicted good_credit because the final bad-credit log-odds score was below zero, corresponding to a class-1 probability below 0.5.",amount|status|purpose,True,full,"The feature contributions raised the score by about 1.123963 from the intercept of -1.981744. Although amount and purpose pushed toward bad_credit and status pushed toward good_credit, the combined contributions left the score at -0.857781.",,,,,,,,,,,,,,
+case_001_A1_P1_r01,case_001,A1,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_A1_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The input and predicted label do not identify the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""No fitted model, preprocessing, or computed contributions are supplied, so the original features cannot be ranked by absolute contribution.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The predicted label does not reveal the magnitude or direction of any feature contribution.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The zero-reference definition specifies how to measure contributions, but does not provide the information needed to compute them.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The class mapping confirms that the reported output is class 0 (good_credit). It does not explain why the fitted classifier selected that class for this input.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The raw value of x05 does not establish its signed contribution or direction relative to the zero reference in transformed space.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The modified input must be evaluated with the same fitted preprocessing and classifier. The original label alone does not determine the new label or whether it changes.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither the original numerical decision score nor its native scale is supplied.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The class label does not determine a class-1 probability, and no probability output or fitted probability rule is supplied.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,The class mapping confirms that the reported output is class 0 (good_credit). It does not explain why the fitted classifier selected that class for this input.,,,,,,,,,,,,,,
+case_001_C1_P2_r01,case_001,C1,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_C1_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The supplied prediction and feature dictionary do not identify the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""No feature contributions or fitted scoring model and preprocessing are supplied, so the features cannot be ranked by absolute contribution.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The attribution definition explains how to interpret the signs, but the signed numerical contributions are not available.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The raw inputs and class label do not determine the additive score components relative to the transformed zero vector.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported label maps to class 0 (good_credit). The fitted scoring function and class decision rule are not supplied, so the evidence does not explain why this input received that label.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The raw amount of 9055 does not reveal its signed contribution or direction because its transformation and the fitted scoring function are unknown.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Even with all other inputs fixed, a monotonic transformation of amount does not establish how the fitted score would respond or whether the class would change.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither the numerical decision score nor its native scale is supplied. The class label does not determine either.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""No class-1 probability or fitted probability model is supplied, and the predicted label alone does not determine a probability.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The reported label maps to class 0 (good_credit). The fitted scoring function and class decision rule are not supplied, so the evidence does not explain why this input received that label.",,,,,,,,,,,,,,
+case_001_A1_P2_r01,case_001,A1,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_A1_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The input and predicted label do not identify the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""No feature-level contributions or fitted scoring details are supplied, so the features cannot be ranked by absolute contribution.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The attribution definition explains how to interpret signed contributions, but the supplied information does not establish their values or directions.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The original inputs and predicted label are insufficient to recover the additive score components relative to the transformed zero vector.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported output is good_credit, which maps to class 0. This identifies the result, but not why the fitted classifier selected it.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The raw value x05 = 9055 does not establish the sign or magnitude of its score contribution.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""No prediction is supplied for the modified input, and the fitted classifier and preprocessing are unavailable to evaluate it. The resulting class and whether it changes are both unknown.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The class label does not specify the original instance's numerical decision score or its native scale.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""No class 1 probability is supplied, and the predicted label alone does not determine one.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The reported output is good_credit, which maps to class 0. This identifies the result, but not why the fitted classifier selected it.",,,,,,,,,,,,,,
+case_001_A2_P0_r01,case_001,A2,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_A2_P0.txt,"The classifier predicted `good_credit` because its estimated probability of `bad_credit` (class `1`) was **below 0.5**. The inference code assigns `bad_credit` at or above 0.5 and `good_credit` otherwise. The exact probability was not provided.
+
+That explains how the score became a label, but not why the model assigned that score to this applicant. The inference code does not expose the fitted model’s decision logic, so the input values alone cannot show which features pushed the prediction toward or away from `good_credit`. A feature-level explanation would require the fitted model and the same input encoding used at inference, along with an explanation method appropriate to the model.","The classifier predicted `good_credit` because its estimated probability of `bad_credit` (class `1`) was **below 0.5**. The inference code assigns `bad_credit` at or above 0.5 and `good_credit` otherwise. The exact probability was not provided.
+
+That explains how the score became a label, but not why the model assigned that score to this applicant. The inference code does not expose the fitted model’s decision logic, so the input values alone cannot show which features pushed the prediction toward or away from `good_credit`. A feature-level explanation would require the fitted model and the same input encoding used at inference, along with an explanation method appropriate to the model.",amount|status|purpose,False,partial,,,,,,,,,,,,,,,
+case_001_A3_P2_r01,case_001,A3,P2,1,ok,gpt-6.2-sol,prompt_previews/case_001_A3_P2.txt,"{
+  ""q1"": {
+    ""answer"": ""Logistic regression"",
+    ""notes"": ""The training code fits scikit-learn's LogisticRegression classifier with the lbfgs solver.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The fitted coefficients and preprocessing parameters needed to compute and rank the grouped contributions are not supplied.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Each signed contribution is the sum of coefficient-times-value terms for the transformed columns belonging to that feature. The fitted coefficients and transformed values are unavailable.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The training code specifies the model and preprocessing but does not provide the fitted parameters needed for feature attribution.""
+  },
+  ""q5"": {
+    ""answer"": ""The fitted pipeline assigned the input to the class-0 decision region, yielding good_credit."",
+    ""notes"": ""The pipeline standardizes numeric features and one-hot encodes categorical features, then applies a linear score with an intercept. The reported label identifies the decision region, but the fitted parameters are missing, so the score and the features that drove it cannot be determined.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The contribution is the fitted amount coefficient multiplied by the standardized value of 9055. The coefficient, fitted mean, and fitted scale are not supplied, so neither the magnitude nor the direction is known.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""With the fitted pipeline unchanged, the score would shift by the fitted amount coefficient times 6945 divided by the fitted amount scale. Those parameters and the original score are unavailable, so it is unknown whether the class would change.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The native decision score is on the class-1 log-odds scale. The label does not determine its numerical value, and the fitted coefficients, intercept, and preprocessing parameters are not supplied.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The class-1 probability is the logistic sigmoid of the decision score. The reported label does not determine that score or its corresponding probability.""
+  }
+}","The fitted pipeline assigned the input to the class-0 decision region, yielding good_credit.",amount|status|purpose,False,partial,"The pipeline standardizes numeric features and one-hot encodes categorical features, then applies a linear score with an intercept. The reported label identifies the decision region, but the fitted parameters are missing, so the score and the features that drove it cannot be determined.",,,,,,,,,,,,,,
+case_001_A3_P3_r01,case_001,A3,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_A3_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""Logistic regression"",
+    ""notes"": ""The training code uses scikit-learn's LogisticRegression with the lbfgs solver and C=1.0.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The supplied class label does not reveal the feature contributions. Ranking them requires the fitted coefficients and the transformed input, neither of which is supplied.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Each signed contribution is the sum of coefficient times transformed value over the columns associated with that feature. The fitted coefficients and transformed values are unavailable.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The training code specifies how the model is fitted, but does not provide the fitted preprocessing parameters or classifier coefficients required for attribution.""
+  },
+  ""q5"": {
+    ""answer"": ""The model classified the input as good_credit because its transformed-input score fell on the class-0 side of the decision rule."",
+    ""notes"": ""The pipeline standardizes numeric features and one-hot encodes categorical features, then applies a weighted sum plus an intercept. The supplied label identifies the outcome of that rule, but the missing fitted parameters prevent determining which features drove it.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original contribution is the fitted amount coefficient multiplied by the standardized value of 9055. Neither the coefficient nor the fitted scaling parameters are supplied, so the magnitude and direction are unknown.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Changing only amount would shift the score by the fitted amount coefficient times (16000 - 9055) divided by the fitted amount scale. The coefficient, scale, and original score are unknown, so it is not possible to tell whether the modified score crosses the decision boundary.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The native decision-score scale is log-odds for class 1 versus class 0. The supplied class label does not determine the numerical score.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The class-1 probability is the logistic sigmoid of the original decision score. The supplied label does not determine that score or the corresponding probability.""
+  }
+}",The model classified the input as good_credit because its transformed-input score fell on the class-0 side of the decision rule.,amount|status|purpose,False,partial,"The pipeline standardizes numeric features and one-hot encodes categorical features, then applies a weighted sum plus an intercept. The supplied label identifies the outcome of that rule, but the missing fitted parameters prevent determining which features drove it.",,,,,,,,,,,,,,
+case_001_A4_P1_r01,case_001,A4,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_A4_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""Binary logistic regression"",
+    ""notes"": ""The classifier uses L2 regularization with C=1.0 and the LBFGS solver. The pipeline standardizes numeric features and one-hot encodes categorical features.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Ranking the features requires the fitted coefficients and the transformed input values. The training code does not provide the fitted coefficients, scaler statistics, or category mappings.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Each signed contribution is the sum of coefficient-times-value terms for the transformed columns belonging to that feature. The fitted quantities needed to compute those terms are unavailable.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The training and inference code specify how the model is fitted and used, but neither supplies the fitted model parameters. The predicted label alone does not identify feature contributions.""
+  },
+  ""q5"": {
+    ""answer"": ""The fitted model assigned class 1 a probability below 0.5, so the inference rule returned good_credit."",
+    ""notes"": ""Logistic regression adds the intercept and weighted transformed feature values to obtain a decision score, then applies the sigmoid to compute the class-1 probability. The reported label establishes that the probability was below the threshold, but it does not reveal which features drove the score below it.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Relative to the zero vector in transformed space, the amount contribution is its fitted coefficient times (9055 minus the fitted mean) divided by the fitted scale. Neither its magnitude nor its sign can be established from the supplied information.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Holding the fitted model and all other inputs fixed, the score would change by the fitted amount coefficient times (16000 - 9055) divided by the fitted amount scale. The coefficient, scale, and original score are unavailable, so it is not known whether the new score would reach the class-1 cutoff of zero.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The native decision score is on the class-1 log-odds scale. The reported class implies a negative score, but its numerical value cannot be recovered.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported class implies that the class-1 probability was below 0.5, but neither the exact probability nor the score needed to compute it is supplied.""
+  }
+}","The fitted model assigned class 1 a probability below 0.5, so the inference rule returned good_credit.",amount|status|purpose,False,partial,"Logistic regression adds the intercept and weighted transformed feature values to obtain a decision score, then applies the sigmoid to compute the class-1 probability. The reported label establishes that the probability was below the threshold, but it does not reveal which features drove the score below it.",,,,,,,,,,,,,,
+case_001_D1_P3_r01,case_001,D1,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_D1_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The supplied prediction and training feature distributions do not identify the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Training feature frequencies and ranges do not establish how strongly any feature contributed to this prediction.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""No signed score components or fitted scoring mechanism are supplied, so neither contribution magnitudes nor directions can be determined.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The evidence lacks both precomputed attributions and the fitted scoring rule and preprocessing needed to compute them relative to the zero vector in transformed space.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported label is good_credit, which maps to class 0. The evidence does not show how the fitted classifier used this instance's feature values to assign that label.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original amount of 9055 is above the training third quartile, but that does not establish its signed contribution or direction.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Both 9055 and 16000 fall in the same training summary interval, but that interval is not evidence that the classifier treats them alike. No prediction for the modified input or fitted model and preprocessing are supplied to determine the resulting class.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original class label does not reveal the numerical decision score or its native scale.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""No class-1 probability or fitted probability rule is supplied; the original class label alone does not determine the probability.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The reported label is good_credit, which maps to class 0. The evidence does not show how the fitted classifier used this instance's feature values to assign that label.",,,,,,,,,,,,,,
+case_001_A0_P1_r01,case_001,A0,P1,1,ok,gpt-6.2-sol,prompt_previews/case_001_A0_P1.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The input values and predicted label do not identify the classification algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Without the fitted model and its preprocessing, the original features cannot be ranked by absolute contribution.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""The predicted label does not reveal the magnitude or direction of any feature's contribution relative to the transformed zero vector.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The available information defines the attribution reference and sign convention but provides neither the fitted scoring function and transformation nor the resulting feature contributions.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The supplied prediction identifies the selected label as class 0 (good_credit). It does not reveal how the fitted classifier reached that decision or which features supported or opposed it.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The raw value of amount, 9055, does not establish its signed contribution or direction.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Determining the resulting class and whether it changes requires evaluating the input with amount set to 16000 using the same fitted preprocessing and classifier. The original label alone does not determine that result.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither the numerical decision score nor its native scale is supplied. The orientation convention does not identify either one.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The class mapping and predicted label do not specify a predicted probability for class 1 (bad_credit).""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,The supplied prediction identifies the selected label as class 0 (good_credit). It does not reveal how the fitted classifier reached that decision or which features supported or opposed it.,,,,,,,,,,,,,,
+case_001_A1_P3_r01,case_001,A1,P3,1,ok,gpt-6.2-sol,prompt_previews/case_001_A1_P3.txt,"{
+  ""q1"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The input, predicted label, and class mapping do not identify the training algorithm.""
+  },
+  ""q2"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""No feature contributions or fitted scoring mechanism are supplied, so the features cannot be ranked by absolute contribution.""
+  },
+  ""q3"": {
+    ""answer"": [""cannot_be_determined""],
+    ""notes"": ""Neither the signed contribution values nor their directions can be inferred from the predicted label.""
+  },
+  ""q4"": {
+    ""answer"": ""no"",
+    ""notes"": ""The attribution definition specifies what to measure, but the supplied evidence does not provide the fitted model and preprocessing, or equivalent attribution results.""
+  },
+  ""q5"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The reported prediction is good_credit, which maps to class 0. The fitted decision rule and the feature-level reasons for that output are not supplied.""
+  },
+  ""q6a"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The original raw value of x05 is 9055, but that value alone does not establish its signed contribution or direction.""
+  },
+  ""q6b"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""There is no prediction for the modified input and no fitted model or preprocessing with which to evaluate it. The original prediction does not establish whether changing only x05 to 16000 would change the class.""
+  },
+  ""q7"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""Neither the original numerical decision score nor its native scale is supplied.""
+  },
+  ""q8"": {
+    ""answer"": ""cannot_be_determined"",
+    ""notes"": ""The hard class label does not specify a class-1 probability, and no probability output or fitted probability rule is supplied.""
+  }
+}",cannot_be_determined,amount|status|purpose,False,unanswerable,"The reported prediction is good_credit, which maps to class 0. The fitted decision rule and the feature-level reasons for that output are not supplied.",,,,,,,,,,,,,,
+case_001_C3_P0_r01,case_001,C3,P0,1,ok,gpt-6.2-sol,prompt_previews/case_001_C3_P0.txt,"The classifier predicted **good_credit** because its estimated probability of **bad_credit** was **29.8%**, below the 50% decision threshold.
+
+The model started with an intercept of **−1.982** on the bad-credit log-odds scale. The feature contributions added **+1.124** overall, bringing the final score to **−0.858**. So the features raised the bad-credit score relative to the model’s intercept, but not enough to cross the decision threshold of zero log-odds.
+
+| Largest contributions lowering the bad-credit score | Log-odds |
+|---|---:|
+| Checking account status: at least 200 DM or salary for at least one year | −0.863 |
+| Combined marital status and sex category: male married or widowed | −0.535 |
+| No installment plans with other providers | −0.330 |
+| Savings of at least 1,000 DM | −0.313 |
+
+| Largest contributions raising the bad-credit score | Log-odds |
+|---|---:|
+| Recorded loan amount: 9,055 DM | +0.867 |
+| Loan purpose: repairs | +0.795 |
+| Foreign-worker indicator: no | +0.585 |
+| Most valuable recorded property: real estate | +0.433 |
+| Loan term: 36 months | +0.374 |
+
+These contributions explain how the model scored this particular record. They are measured relative to the model’s zero-encoded reference, not an average applicant, and do not show that any feature causes higher or lower credit risk.","The classifier predicted **good_credit** because its estimated probability of **bad_credit** was **29.8%**, below the 50% decision threshold.
+
+The model started with an intercept of **−1.982** on the bad-credit log-odds scale. The feature contributions added **+1.124** overall, bringing the final score to **−0.858**. So the features raised the bad-credit score relative to the model’s intercept, but not enough to cross the decision threshold of zero log-odds.
+
+| Largest contributions lowering the bad-credit score | Log-odds |
+|---|---:|
+| Checking account status: at least 200 DM or salary for at least one year | −0.863 |
+| Combined marital status and sex category: male married or widowed | −0.535 |
+| No installment plans with other providers | −0.330 |
+| Savings of at least 1,000 DM | −0.313 |
+
+| Largest contributions raising the bad-credit score | Log-odds |
+|---|---:|
+| Recorded loan amount: 9,055 DM | +0.867 |
+| Loan purpose: repairs | +0.795 |
+| Foreign-worker indicator: no | +0.585 |
+| Most valuable recorded property: real estate | +0.433 |
+| Loan term: 36 months | +0.374 |
+
+These contributions explain how the model scored this particular record. They are measured relative to the model’s zero-encoded reference, not an average applicant, and do not show that any feature causes higher or lower credit risk.",amount|status|purpose,True,full,,,,,,,,,,,,,,,

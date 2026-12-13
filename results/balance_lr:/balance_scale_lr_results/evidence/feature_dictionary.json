@@ -1,0 +1,57 @@
+{
+  "features": [
+    {
+      "feature_id": "left_weight",
+      "description": "left weight",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "feature_id": "left_distance",
+      "description": "left distance",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "feature_id": "right_weight",
+      "description": "right weight",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "feature_id": "right_distance",
+      "description": "right distance",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  },
+  "note": "These descriptions identify physical quantities; they do not supply the labeling formula or fitted model."
+}

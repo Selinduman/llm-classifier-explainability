@@ -1,0 +1,288 @@
+INPUT AND PREDICTION
+{
+  "input": {
+    "left_weight": 4,
+    "left_distance": 5,
+    "right_weight": 2,
+    "right_distance": 5
+  },
+  "predicted_class": "left",
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  }
+}
+
+LOCAL_EVIDENCE
+{
+  "schema_version": "3.0",
+  "scope": "local",
+  "model_type": "xgboost",
+  "representation": "selected_tree_paths_and_leaf_scores",
+  "target_class": 1,
+  "payload": {
+    "method": "exact_observed_tree_traversal",
+    "score_scale": "class_1_log_odds",
+    "base_margin": 0.0,
+    "decision_rule": {
+      "link": "sigmoid",
+      "threshold": 0.5
+    },
+    "aggregation": "base_margin plus sum of supplied leaf scores",
+    "branch_rule": "strict less-than follows yes, otherwise no",
+    "tree_paths": [
+      {
+        "tree_id": 0,
+        "leaf_id": 6,
+        "leaf_score": -0.393377513,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "left_weight",
+            "threshold": 3.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "left_distance",
+            "threshold": 3.0,
+            "next_node_id": 6
+          }
+        ]
+      },
+      {
+        "tree_id": 1,
+        "leaf_id": 5,
+        "leaf_score": -0.139454097,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_distance",
+            "threshold": 3.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "right_weight",
+            "threshold": 3.0,
+            "next_node_id": 5
+          }
+        ]
+      },
+      {
+        "tree_id": 2,
+        "leaf_id": 5,
+        "leaf_score": -0.320240706,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "left_weight",
+            "threshold": 3.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "right_weight",
+            "threshold": 4.0,
+            "next_node_id": 5
+          }
+        ]
+      },
+      {
+        "tree_id": 3,
+        "leaf_id": 6,
+        "leaf_score": -0.104654089,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_distance",
+            "threshold": 3.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "left_distance",
+            "threshold": 4.0,
+            "next_node_id": 6
+          }
+        ]
+      },
+      {
+        "tree_id": 4,
+        "leaf_id": 6,
+        "leaf_score": -0.0595001616,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_weight",
+            "threshold": 2.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "left_distance",
+            "threshold": 3.0,
+            "next_node_id": 6
+          }
+        ]
+      },
+      {
+        "tree_id": 5,
+        "leaf_id": 6,
+        "leaf_score": -0.27731207,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "left_weight",
+            "threshold": 4.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "left_distance",
+            "threshold": 2.0,
+            "next_node_id": 6
+          }
+        ]
+      },
+      {
+        "tree_id": 6,
+        "leaf_id": 4,
+        "leaf_score": -0.271719217,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_weight",
+            "threshold": 3.0,
+            "next_node_id": 1
+          },
+          {
+            "node_id": 1,
+            "feature_id": "left_weight",
+            "threshold": 2.0,
+            "next_node_id": 4
+          }
+        ]
+      },
+      {
+        "tree_id": 7,
+        "leaf_id": 6,
+        "leaf_score": 0.233167127,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_distance",
+            "threshold": 4.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "right_weight",
+            "threshold": 2.0,
+            "next_node_id": 6
+          }
+        ]
+      },
+      {
+        "tree_id": 8,
+        "leaf_id": 4,
+        "leaf_score": -0.186352879,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "right_weight",
+            "threshold": 4.0,
+            "next_node_id": 1
+          },
+          {
+            "node_id": 1,
+            "feature_id": "left_weight",
+            "threshold": 2.0,
+            "next_node_id": 4
+          }
+        ]
+      },
+      {
+        "tree_id": 9,
+        "leaf_id": 6,
+        "leaf_score": -0.25319916,
+        "path": [
+          {
+            "node_id": 0,
+            "feature_id": "left_distance",
+            "threshold": 4.0,
+            "next_node_id": 2
+          },
+          {
+            "node_id": 2,
+            "feature_id": "left_weight",
+            "threshold": 2.0,
+            "next_node_id": 6
+          }
+        ]
+      }
+    ]
+  }
+}
+
+FEATURE_DICTIONARY
+{
+  "features": [
+    {
+      "feature_id": "left_weight",
+      "description": "left weight",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "feature_id": "left_distance",
+      "description": "left distance",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "feature_id": "right_weight",
+      "description": "right weight",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "feature_id": "right_distance",
+      "description": "right distance",
+      "raw_type": "integer",
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "class_mapping": {
+    "0": "left",
+    "1": "right"
+  },
+  "note": "These descriptions identify physical quantities; they do not supply the labeling formula or fitted model."
+}
+
+TASK
+Explain why the trained classifier produced the given prediction for this input instance.
