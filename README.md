@@ -53,7 +53,7 @@ Review the dataset licenses and redistribution conditions before uploading data 
 - `South_German_Credit_LR_Report.docx`
 - `Balance_Scale_LR_Combined_Report.docx`
 - `Balance_Scale_XGBoost_Research_Progress_Report.docx`
-- SGC_Balance_LR_XGBoost.pptx`
+- `SGC_Balance_LR_XGBoost.pptx`
 
 ## Preliminary observations and limitations
 
