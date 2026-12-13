@@ -1,0 +1,37 @@
+{
+  "protocol_version": "3.2",
+  "dataset": "UCI South German Credit 573",
+  "source": "https://doi.org/10.24432/C5QG88",
+  "data_sha256": "47b378266e198075a3256cd448b7c1582845fd95a5db72671852a3ba455df7ce",
+  "training_rows_sha256": "37eb17cdc8119a101aa3a0c14a05c3b121a6b55aa127e2b25b3e4f694f8e5ea3",
+  "training_statistics_sha256": {
+    "training_feature_distributions.json": "cefd4603a704bff63d5c623487ddede9e24db6518fecb39f2312855f3ae08907",
+    "training_feature_target_statistics.json": "dcbd65abaac4685f877b7e46dc42647fe9a27f318d78314985b5d1a810b8b85e"
+  },
+  "reused_v2_model": false,
+  "reference_backend": "sklearn_fitted_pipeline",
+  "counterfactual_feature": "amount",
+  "counterfactual_value": 16000,
+  "seed": 42,
+  "n_cases": 1,
+  "repeats": 1,
+  "n_jobs": 52,
+  "model_sha256": "7db96b4ceac6212f8dd03d0b54633c432a8a1b6262f305e5a0cb55d9e082a149",
+  "python": "3.13.18",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.6.0"
+  },
+  "api": {
+    "model": "gpt-6.2-sol",
+    "max_output_tokens": 4000,
+    "store": false,
+    "openai_sdk": "2.54.0",
+    "temperature": "provider_default",
+    "tools": [],
+    "reasoning_effort": "provider_default"
+  },
+  "supplementary_mask_seed": 42
+}
