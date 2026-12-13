@@ -33,14 +33,6 @@ reports/
 presentations/
 ```
 
-Place the clean code from these packages in the corresponding experiment folders:
-
-- `sgc_v3_2_a7_github_no_smoke_tests.zip`
-- `Balance_Scale_LR_Project_Focused_Stress_Test.zip` (includes main LR and stress-test notebooks)
-- `Balance_Scale_XGBoost_Full_Project.zip`
-
-Keep the original result archives unchanged. For convenient inspection, extract the result folders separately from the executable project files. Each run should retain its recorded configuration, fitted reference, prompt previews, raw API responses, strong masking and chain outputs, source snapshots and evaluation files. Do not overwrite original results during later evaluation revisions.
-
 ## Datasets
 
 - South German Credit: UCI, DOI [10.24432/C5QG88](https://doi.org/10.24432/C5QG88). 1,000 records, 20 input features, 700/300 train/test split.
