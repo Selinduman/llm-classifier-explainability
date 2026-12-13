@@ -50,10 +50,10 @@ Review the dataset licenses and redistribution conditions before uploading data 
 
 ## Current reports
 
-- `Thesis_Chapters_3_4_V3_2_A7_Proofread_2.docx`
-- `Balance_Scale_LR_Combined_Report_Revised.docx`
+- `South_German_Credit_LR_Report.docx`
+- `Balance_Scale_LR_Combined_Report.docx`
 - `Balance_Scale_XGBoost_Research_Progress_Report.docx`
-- `Supervisor_Research_Update_SGC_Balance_LR_XGBoost.pptx`
+- _SGC_Balance_LR_XGBoost.pptx`
 
 ## Preliminary observations and limitations
 
