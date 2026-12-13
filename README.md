@@ -10,8 +10,8 @@ This project investigates which information is sufficient for a large language m
 
 | Experiment | Cases | Recorded API requests | Result archive |
 |---|---:|---:|---|
-| South German Credit — Logistic Regression | 1 | 57 | `sgc_llm_project_v3_2_a7.zip` |
-| Balance Scale — Logistic Regression | 1 | 57 | `balance_scale_lr_results_v2.zip` |
+| South German Credit — Logistic Regression | 1 | 57 | `sgc_llm_lr_results.zip` |
+| Balance Scale — Logistic Regression | 1 | 57 | `balance_scale_lr_results` |
 | Balance Scale — LR misclassification stress test | 1 targeted case | 11 | `balance_scale_lr_stress_results.zip` |
 | Balance Scale — XGBoost | 1 | 57 | `balance_scale_xgboost_results.zip` |
 
