@@ -10,8 +10,9 @@ The objective is not to train a new classifier or independently determine the co
 
 Two central questions guide the experiments:
 
-- **Evidence sufficiency:** Which information components support procedural understanding, numerical reconstruction, instance-specific explanation and counterfactual prediction? Can the LLM recognize when the supplied information is insufficient?
-- **Faithfulness under misclassification:** Can the LLM explain an incorrect classifier prediction according to the actual fitted decision mechanism rather than substituting a domain-correct answer?
+- **RQ1 — Task-dependent evidence sufficiency:** Which information components are sufficient for an LLM to understand the classification procedure, mathematically reconstruct a prediction, generate a model-grounded explanation, and determine the outcome of a counterfactual input? Can the LLM recognize when the supplied information is insufficient for a particular task?
+
+- **RQ2 — Faithfulness under misclassification:** Can an LLM faithfully explain an incorrect classifier prediction according to the actual fitted decision mechanism while distinguishing the classifier's prediction from the domain-correct class?
 
 ## 2. Overall experimental design
 
