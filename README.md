@@ -1,6 +1,5 @@
 # Evaluating LLM-generated explanations of classifier predictions
 
-Master's thesis research — Selin Duman | MSc Scientific Computing, Heidelberg University
 
 ## 1. Research objective
 
