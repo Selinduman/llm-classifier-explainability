@@ -217,4 +217,4 @@ results/
 reports/
 ```
 
-The Balance Scale LR implementation includes the supplementary stress-test code. The result archives retain recorded configurations, prompt previews, raw API responses, fitted-model evidence, reference outputs and sequential/masking outputs. The `reports/` directory contains detailed English research reports for SGC LR, Balance Scale LR (including the stress test) and Balance Scale XGBoost. The original archived results are preserved separately from later analyses.
+The Balance Scale LR implementation includes the supplementary stress-test code. The result archives retain recorded configurations, prompt previews, raw API responses, fitted-model evidence, reference outputs and sequential/masking outputs. The `reports/` directory contains detailed research reports for SGC LR, Balance Scale LR (including the stress test) and Balance Scale XGBoost.
