@@ -182,7 +182,7 @@ The comparison demonstrates why the sufficiency of evidence depends on the speci
 
 | Experiment | Recorded requests | Result archive |
 |---|---:|---|
-| SGC — LR | 57 | `sgc_llm_project_v3_2_a7.zip` |
+| SGC — LR | 57 | `sgc_llm_lr_results.zip` |
 | Balance Scale — LR | 57 | `balance_scale_lr_results_v2.zip` |
 | Balance Scale — XGBoost | 57 | `balance_scale_xgboost_results.zip` |
 | Balance Scale — LR stress test | 11 | `balance_scale_lr_stress_results.zip` |
