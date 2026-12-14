@@ -4,7 +4,9 @@ Master's thesis research — Selin Duman | MSc Scientific Computing, Heidelberg 
 
 ## 1. Research objective
 
-This research investigates **which information an LLM requires to faithfully explain a prediction made by an existing fitted classifier**. The LLM is not asked to train a new classifier or independently decide the correct class. Instead, it is asked to explain the decision of a fixed classifier using different information packages and prompting strategies.
+This research investigates **which information enables a large language model (LLM) to faithfully explain individual predictions made by an existing fitted classifier**. The classifier is held fixed, while the information provided to the LLM and the prompting strategies are systematically varied.
+
+The objective is not to train a new classifier or independently determine the correct class, but to understand and reconstruct the actual decision mechanism of the fitted classifier. The study examines whether the LLM can mathematically reproduce predictions, generate model-grounded explanations, and recognize when the available information is insufficient to support a particular explanation task.
 
 Two central questions guide the experiments:
 
